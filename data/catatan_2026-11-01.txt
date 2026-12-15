@@ -1,0 +1,50 @@
+=== BRIEFING MALAM - RISET VFX & PROMPT AI (2026-11-01 - 19.02.08) ===
+
+Berikut adalah **3 racikan prompt sinematik dan efek AI VFX unik** yang dirancang khusus untuk memaksimalkan kapabilitas model video AI generasi terbaru (seperti **Runway Gen-3 Alpha, Higgsfield, atau Luma Dream Machine**).
+
+*Catatan: Prompt sengaja dibuat dalam bahasa Inggris karena model AI saat ini memproses bahasa Inggris jauh lebih akurat untuk detail teknis kamera dan visual.*
+
+---
+
+### Racikan 1: "Liquid Mirror Reality Shift" (Surreal / Fashion Sci-Fi)
+**Konsep Visual:** Karakter menyentuh atau berjalan menembus dinding/udara yang tiba-tiba mencair seperti air raksa (mercury), memperlihatkan dimensi atau estetika lain di baliknya. Efek ini memadukan *fluid dynamic* dengan pencahayaan *high-fashion*.
+
+*   **Prompt Siap Pakai:**
+    > *"Cinematic high-fashion editorial, extreme slow-motion 120fps. A woman wearing an iridescent haute couture coat walks forward. As she steps, the air in front of her ripples like liquid chrome and liquid mercury. Her reflection distorts organically through the viscous liquid wall. 35mm anamorphic lens, volumetric soft dramatic rim lighting, dark moody studio, shallow depth of field, chromatic aberration, photorealistic 8k render."*
+*   **Pengaturan Kamera & VFX (Runway/Higgsfield):**
+    *   **Camera Motion:** *Dolly In* (lambat) + *Micro Roll* (1-2° untuk memberi kesan disorientasi).
+    *   **Motion Score/Intensity:** 4 atau 5 (agar distorsi cairannya tetap halus dan tidak rusak/morphing berlebihan).
+    *   **Trik Tambahan:** Jika memakai Runway Gen-3, tambahkan kata kunci *"subtle fluid simulation"* di akhir prompt.
+
+---
+
+### Racikan 2: "Bioluminescent Overgrowth" (Dark Fantasy / Macro Time-Lapse)
+**Konsep Visual:** Efek *time-lapse* skala makro di mana kristal bercahaya atau flora alien tumbuh sangat cepat merambat di atas objek mati (seperti patung batu atau mikrochip), menghasilkan transisi tekstur yang memukau.
+
+*   **Prompt Siap Pakai:**
+    > *"Extreme macro shot, time-lapse photography. Glowing bioluminescent crystal moss and translucent neon-blue fungus aggressively growing and spreading over an ancient weathered marble face. Soft pulsating interior light inside the crystals, emitting tiny floating spores into the air. 100mm macro lens, ultra-shallow depth of field, rack focus from the statue's eye to the growing crystal tips, dark organic atmosphere, National Geographic cinematic quality."*
+*   **Pengaturan Kamera & VFX (Runway/Higgsfield):**
+    *   **Camera Motion:** *Static* (Kamera diam) atau *Very Slow Pan Left*. Jangan gunakan kamera yang agresif agar AI fokus merender simulasi pertumbuhannya (*growth simulation*).
+    *   **Motion Score/Intensity:** 7 atau 8 (memaksa AI menghasilkan gerakan/perubahan tekstur yang cepat layaknya *time-lapse*).
+    *   **Trik Tambahan:** Gunakan fitur **Extend Video** untuk melihat pertumbuhan kristal yang semakin meluas secara kontinu.
+
+---
+
+### Racikan 3: "FPV Hyper-Dynamic Speed Ramp" (Cyberpunk / Action Chase)
+**Konsep Visual:** Gerakan kamera drone FPV super cepat yang mendekati objek, lalu seketika masuk ke mode *bullet-time* (gerakan lambat ekstrem di mana partikel air/kaca membeku di udara), kemudian melesat lagi (*speed ramp*).
+
+*   **Prompt Siap Pakai:**
+    > *"FPV dynamic drone crash-zoom shot, transitioning into extreme slow-motion bullet time. A cyberpunk hover-bike skids sideways on wet reflective asphalt in a rain-soaked neon Tokyo alley. Water droplets and neon sparks hang frozen in mid-air. Seamless speed ramp from 100mph fast dive to 240fps slow motion. Dynamic low-angle, anamorphic lens flare, dirty lens with water droplets, volumetric fog, Unreal Engine 5 render, cinematic photorealism."*
+*   **Pengaturan Kamera & VFX (Runway/Higgsfield):**
+    *   **Camera Motion:** *Zoom In* (Fast) + *Tilt Down*.
+    *   **Motion Score/Intensity:** 8 (Runway) atau geser slider kecepatan ke kanan jika di Higgsfield.
+    *   **Trik Tambahan:** Di Higgsfield, gunakan fitur *Camera Controls* dengan kurva kustom jika tersedia, atau mulailah dari *Image-to-Video* dengan gambar motor cyberpunk yang sudah memiliki percikan air untuk hasil deformasi yang akurat.
+
+---
+
+### 💡 Tips Cepat Eksekusi Besok:
+1. **Aturan "Prompt Weighting":** Letakkan efek partikel/VFX (seperti *liquid mercury*, *spores*, *frozen droplets*) di tengah-tengah prompt, bukan di akhir, agar AI memberi bobot perhatian yang cukup pada simulasi fisika tersebut.
+2. **Hindari Noise:** Jika AI menghasilkan visual yang terlalu "berisik" atau berantakan, turunkan kata kunci deskriptif dan kunci pencahayaannya dengan menambahkan: *"clean lighting, cinematic color grading, no artifacts"*.
+
+=======================================================
+

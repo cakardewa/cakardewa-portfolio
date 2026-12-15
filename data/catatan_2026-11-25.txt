@@ -1,0 +1,90 @@
+
+=== [PAGI] BRIEFING PAGI - IDE KONTEN VIDEO AI (2026-11-25 - 08.00.04) ===
+
+Tentu! Berikut adalah 3 ide konsep video pendek (Reels/TikTok/Shorts) berbasis AI yang sedang tren, kreatif, dan bisa Anda buat hari ini:
+
+### 1. "Evolusi Profesi di Masa Depan" (Konsep: Time Travel / Morphing)
+*   **Ide Utama:** Menunjukkan bagaimana sebuah pekerjaan (misalnya: Koki, Desainer, atau Musisi) berevolusi dari zaman dulu, masa kini, hingga tahun 2100 versi AI.
+*   **Cara Membuat dengan AI:**
+    1.  Gunakan **Midjourney** atau **DALL-E 3** untuk membuat gambar profesi tersebut di 3 era berbeda (Prasejarah/Klasik, Modern, dan Cyberpunk/Futuristik).
+    2.  Gunakan fitur *Image-to-Video* di **Runway Gen-2** atau **Pika Labs** untuk memberikan sedikit gerakan (animasi halus) pada gambar-gambar tersebut.
+    3.  Gabungkan videonya dengan transisi *beat-drop* yang cepat.
+*   **Ide Audio:** Musik elektronik yang futuristik dan *upbeat*.
+*   **Text on Screen:** *"Gimana nasib [Profesi] 50 tahun lagi?"*
+
+---
+
+### 2. "Masuk ke Dalam Lukisan Legendaris" (Konsep: Immersive Visual)
+*   **Ide Utama:** Penonton diajak "masuk" ke dalam dunia lukisan terkenal (seperti *Starry Night* karya Van Gogh atau *Mona Lisa*), tetapi dengan sentuhan modern atau surealis.
+*   **Cara Membuat dengan AI:**
+    *   Gunakan **Midjourney** untuk membuat ulang lukisan terkenal dengan tambahan elemen tak terduga (contoh: Van Gogh melukis pemandangan kota cyberpunk, atau astronot berdiri di sebelah Mona Lisa).
+    *   Gunakan **LeiaPix** atau **CapCut (AI 3D Zoom)** untuk membuat efek 3D bergerak dari gambar 2D tersebut.
+*   **Ide Audio:** Musik klasik yang megah (seperti Vivaldi) yang tiba-tiba di-remix menjadi *lo-fi* atau *trap*.
+*   **Text on Screen:** *"POV: Kamu terjebak di dalam lukisan abad ke-19."*
+
+---
+
+### 3. "Hewan Peliharaan Punya Pekerjaan Sampingan" (Konsep: Komedi / Relatable)
+*   **Ide Utama:** Membayangkan apa yang dilakukan kucing atau anjing kita saat kita tidak di rumah—ternyata mereka punya pekerjaan kantoran atau rahasia yang sibuk.
+*   **Cara Membuat dengan AI:**
+    *   Gunakan **Leonardo.ai** atau **Midjourney** untuk membuat gambar hewan peliharaan (kucing/anjing) sedang memakai jas rapi, memegang laptop, atau jadi barista.
+    *   Gunakan **HeyGen** atau **D-ID** jika ingin membuat foto hewan tersebut (atau mulutnya) bergerak seolah sedang curhat tentang "bosnya yang menyebalkan".
+*   **Ide Audio:** Suara *voiceover* AI yang terdengar lelah/stres kantoran, disandingkan dengan ekspresi hewan yang polos.
+*   **Text on Screen:** *"Alasan kenapa anabul kamu tidur terus seharian..."*
+
+---
+
+**Tips Tambahan untuk Hari Ini:** 
+Pilih salah satu yang paling mudah alatnya untuk Anda kuasai (misalnya menggunakan Midjourney + CapCut), lalu tambahkan *hook* (kalimat pembuka) yang kuat di 3 detik pertama agar penonton tidak *scrolling*. Selamat mencoba!
+
+=======================================================
+
+
+=== [MALAM] BRIEFING MALAM - RISET VFX & PROMPT AI (2026-11-25 - 19.00.26) ===
+
+Tentu! Berikut adalah 3 racikan *prompt* sinematik tingkat lanjut yang dirancang khusus untuk AI video generator seperti **Runway Gen-3 Alpha**, **Higgsfield AI**, atau **Luma Dream Machine**. 
+
+Setiap racikan dilengkapi dengan konsep visual, prompt teks, dan panduan pengaturan kamera agar hasil produksinya siap tayang besok.
+
+---
+
+### Racikan 1: "Neon Cyber-Samurai & Glitch VFX" (Sci-Fi / Action)
+*Cocok untuk: Runway Gen-3 Alpha*
+
+* **Konsep Visual:** Seorang samurai modern di tengah distrik Neo-Tokyo saat hujan asam. Saat ia menghunuskan pedang, bukan darah yang muncul, melainkan ledakan data digital (*glitch data stream*) dan hologram kupu-kupu neon.
+* **Prompt Bahasa Inggris (Salin ini):**
+  > **Prompt:** Cinematic 8k resolution, medium shot of a futuristic cyberpunk samurai in a neon-drenched Tokyo alleyway during a heavy acid rain. Slow motion. The samurai draws a glowing katana, and upon the blade clearing the scabbard, a massive burst of digital glitch artifacts, floating holographic neon butterflies, and cyberpunk kanji data-streams erupts into the air. Volumetric lighting, anamorphic lens flare, photorealistic textures, Unreal Engine 5 render style, moody atmosphere.
+* **Camera Movement:** *Slow dolly-in, starting wide on the rain, pushing into an extreme close-up of the samurai’s focused eyes reflecting neon lights.*
+* **Tips Higgsfield/Runway:** Atur *motion slider* (jika ada) ke tingkat sedang agar gerakan katana terlihat mulus dan efek *glitch*-nya tidak terlalu liar.
+
+---
+
+### Racikan 2: "Surreal Liquid Gold Portrait" (Artistic / Fantasy)
+*Cocok untuk: Higgsfield AI (Sangat bagus untuk ekspresi wajah dan metamorfosis)*
+
+* **Konsep Visual:** Wajah seorang wanita bergeser secara mulus (*morphing*). Kulitnya secara perlahan berubah menjadi lelehan emas cair yang mengalir elegan ke bawah, menciptakan efek patung hidup yang mewah dan hipnotis.
+* **Prompt Bahasa Inggris (Salin ini):**
+  > **Prompt:** Close-up cinematic portrait of a mystical woman. Seamless fluid dynamics, her skin slowly morphs and transforms into flowing liquid gold and molten bronze. Elegant, smooth transitions. The gold drips upward defying gravity, sparkling with micro-diamonds. Hyper-detailed, ray-traced reflections, dramatic studio lighting, dark moody background, high fashion commercial aesthetic, 4k.
+* **Camera Movement:** *Static camera with a slight orbital rotation, focusing purely on the facial metamorphosis.*
+* **Tips Higgsfield/Runway:** Gunakan bobot prompt yang tinggi pada kata "seamless fluid dynamics" agar transisi perubahan kulit menjadi emas terlihat organik dan tidak patah-patah.
+
+---
+
+### Racikan 3: "Macro Time-Trap / Macro Cosmos" (Abstract / Cinematic B-Roll)
+*Cocok untuk: Luma Dream Machine atau Runway Gen-3*
+
+* **Konsep Visual:** Menampilkan dunia makro dari tetesan embun di atas kelopak bunga mawar hitam, tetapi di *dalam* tetesan air tersebut terdapat miniatur galaksi berputar lengkap dengan nebula dan bintang-bintang hidup.
+* **Prompt Bahasa Inggris (Salin ini):**
+  > **Prompt:** Extreme macro shot of a single crystal-clear dewdrop resting on a velvety black rose petal. Inside the microscopic dewdrop, a mesmerizing miniature glowing nebula and swirling spiral galaxy rotate slowly in deep space. Cinematic depth of field, macro photography, hyper-realistic water refraction, cosmic dust particles floating, ethereal and dreamy mood, 8k resolution.
+* **Camera Movement:** *Macro micro-zoom, starting from the texture of the rose petal and slowly pushing directly into the center of the dewdrop.*
+* **Tips Higgsfield/Runway:** Prompt ini sangat bergantung pada detail cahaya. Pastikan kata kunci "water refraction" dan "depth of field" disertakan agar efek miniatur galaksi di dalam air terlihat nyata.
+
+---
+
+**Tips Tambahan untuk Produksi Besok:**
+1. **Gunakan Aspect Ratio 16:9** untuk hasil paling sinematik (kecuali untuk TikTok/Reels, gunakan 9:16).
+2. Jika menggunakan **Runway Gen-3**, manfaatkan fitur *Advanced Camera Control* untuk mengatur arah gerak kamera agar sesuai dengan deskripsi di atas.
+3. Selamat mencoba dan semoga hasil eksperimen videonya memukau!
+
+=======================================================
+

@@ -1,0 +1,48 @@
+
+=== [MALAM] BRIEFING MALAM - RISET VFX & PROMPT AI (2026-11-09 - 19.07.52) ===
+
+Berikut adalah 3 racikan prompt sinematik dengan efek VFX unik yang sedang tren dan sangat responsif di model AI video generasi terbaru (Runway Gen-3 Alpha, Kling AI, Luma Dream Machine, atau Higgsfield). 
+
+Prompt sengaja ditulis dalam **bahasa Inggris** karena AI video saat ini memproses bahasa Inggris dengan akurasi visual yang jauh lebih tinggi.
+
+---
+
+### 1. The "Liquid Mercury Phase" (Efek Disolusi Logam Cair)
+*Cocok untuk: Iklan komersial futuristik, high-fashion, atau scene transformasi sci-fi.*
+
+* **Konsep VFX:** Transisi dari objek/manusia padat menjadi cairan krom yang melayang melawan gravitasi (zero-gravity fluid dynamics).
+* **Prompt:**
+  > **Cinematic slow-motion shot, 120fps. A close-up of a high-fashion female model’s face, neutral expression. Suddenly, her skin and eyes smoothly dissolve into reflective liquid mercury, dripping upward into the air defying gravity. Extreme reflections of a futuristic neon city in the liquid metal. Shot on 35mm anamorphic lens, shallow depth of field, dramatic chiaroscuro lighting, photorealistic fluid physics, hyper-detailed, ray-traced reflections.**
+* **Camera Setting/Control:** *Slow Orbit* atau *Static Zoom In* (Motion: Rendah/Sedang agar fluiditasnya tidak patah).
+* **Tool Rekomendasi:** **Runway Gen-3** (Sangat unggul dalam kalkulasi pantulan/refleksi logam).
+
+---
+
+### 2. The "Reality Tear / Spatial Glitch" (Efek Retakan Dimensi)
+*Cocok untuk: Teaser film aksi, scene superpower, atau video musik.*
+
+* **Konsep VFX:** Membelah ruang realitas seperti kaca pecah, memperlihatkan dimensi lain (nebula kosmik) di balik retakan tersebut.
+* **Prompt:**
+  > **FPV fast push-in tracking shot through a dark, rainy alleyway at night. A hooded figure raises their hands, and the empty space in front of them violently shatters like glass, revealing a glowing cosmic galaxy nebula inside the physical tear. Shattered glass shards float in mid-air with volumetric light leaks, chromatic aberration, wet pavement reflections, Blade Runner aesthetic, intense visual punch, 8k resolution.**
+* **Camera Setting/Control:** *Fast Dolly In* / *Push In* (Motion: Agak tinggi untuk memberi efek tubrukan visual).
+* **Tool Rekomendasi:** **Higgsfield** atau **Kling AI** (Sangat baik untuk dynamic motion dan efek distorsi glitch).
+
+---
+
+### 3. The "Reverse Temporal Implosion" (Efek Rekonstruksi Waktu)
+*Cocok untuk: Trailer Dark Fantasy, intro sinematik, atau scene mistis/magis.*
+
+* **Konsep VFX:** Ledakan abu dan puing yang bergerak mundur (reverse entropy) membentuk figur entitas raksasa, dipadukan dengan pencahayaan *God Rays*.
+* **Prompt:**
+  > **Cinematic low-angle, steady wide shot. Inside a ruined ancient cathedral, thousands of burning black embers and shattered stones rapidly implode in reverse motion, gathering in the air to violently reassemble into a colossal glowing stone titan. Volumetric god rays cutting through dense atmospheric smoke, golden hour rim lighting, epic scale, dark fantasy film aesthetic, shot on IMAX 70mm, highly coherent motion physics.**
+* **Camera Setting/Control:** *Pan Up* perlahan atau *Locked Off (Tripod)* untuk membiarkan AI fokus pada pergerakan partikel yang rumit.
+* **Tool Rekomendasi:** **Runway Gen-3** atau **Luma Dream Machine** (Unggul dalam menangani *reverse movement* dan partikel skala besar).
+
+---
+
+### 💡 Tips Eksekusi untuk Besok:
+1. **Gunakan Gambar ke Video (Image-to-Video / I2V):** Jika teks saja hasilnya terlalu acak, buat gambar dasarnya dulu di Midjourney v6, lalu masukkan ke Runway/Higgsfield dengan prompt aksi di atas. Ini menjaga konsistensi visual 80% lebih stabil.
+2. **Kamera yang Tenang:** Efek VFX di atas sudah sangat ramai. Buat gerakan kamera sesederhana mungkin (*slow push*, *pan*, atau *static*) agar AI tidak "kebingungan" merender partikel dan distorsi.
+
+=======================================================
+

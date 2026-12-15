@@ -1,0 +1,48 @@
+=== BRIEFING MALAM - RISET VFX & PROMPT AI (2026-10-24 - 19.01.16) ===
+
+Berikut adalah 3 racikan prompt sinematik dengan efek VFX AI unik yang sedang *trending* dan sangat optimal jika dieksekusi di **Runway Gen-3 Alpha**, **Higgsfield**, atau **Kling AI**. 
+
+Prompt sengaja ditulis dalam **bahasa Inggris** karena sebagian besar model AI video memproses *prompt* bahasa Inggris jauh lebih akurat, lengkap dengan parameter teknisnya.
+
+---
+
+### 1. The "Bioluminescent Glitch Disintegration" (Sci-Fi / Cyberpunk Realism)
+*Efek transisi di mana subjek pecah bukan menjadi api/asap biasa, melainkan pecahan kaca cair bercahaya (liquid-glass embers) yang melawan gravitasi.*
+
+* **Prompt:**
+  > **Cinematic medium close-up, 35mm anamorphic lens.** A stoic female cyber-operative touching a dark glass surface. Suddenly, her hand and shoulder dissolve into floating shards of bioluminescent cyan liquid-glass and floating holographic dust. Atmospheric volumetric haze, Blade Runner 2049 aesthetic, Arri Alexa LF look, photorealistic subsurface scattering, dynamic slow-motion at 60fps, shallow depth of field.
+* **Camera Movement:** *Slow Push-in (Dolly Forward)*.
+* **VFX Highlight:** Transisi material dari kulit manusia menjadi partikel kaca cair bercahaya. AI sangat bagus merender bias cahaya (*refraction*) pada efek ini.
+* **Cocok untuk:** Runway Gen-3 Alpha (manfaatkan fitur *Motion Brush* jika memakai *Image-to-Video* pada bagian tangan).
+
+---
+
+### 2. The "Chrono-Metamorphosis" (A24 / Surreal Art House)
+*Efek penuaan/perubahan material instan (*hyper-decay*) yang puitis, di mana kulit manusia bertransformasi menjadi marmer retak ditumbuhi lumut secara organik.*
+
+* **Prompt:**
+  > **Cinematic portrait shot, 50mm lens, natural golden hour lighting.** A man looking up into the sky; his face and clothes organically crystallize into ancient, cracked Grecian marble. Micro-moss and tiny green ivy rapidly grow out of the cracks within seconds. Highly detailed texture transition, macro realism, subtle wind blowing, A24 aesthetic, melancholic mood, 8k resolution, photorealistic physics.
+* **Camera Movement:** *Static shot with subtle micro-pan* (biarkan AI fokus pada transformasi tekstur tanpa terganggu gerakan kamera yang liar).
+* **VFX Highlight:** *Texture morphing* (kulit -> batu retak -> lumut). Sangat jarang dipakai untuk produksi komersial biasa, memberikan visual yang sangat "mahal".
+* **Cocok untuk:** Higgsfield atau Runway (Gunakan *Text-to-Video* langsung atau unggah foto potret studio yang tajam).
+
+---
+
+### 3. The "Inverted Zero-G Liquid Trap" (High-End Commercial / Action)
+*Efek manipulasi gravitasi pada cairan logam (*ferrofluid*) atau merkuri di ruang tertutup, bergerak dengan lensa makro.*
+
+* **Prompt:**
+  > **Extreme macro probe-lens tracking shot.** Inside a vintage leather interior of a car, gravity suddenly inverts. Drops of dark chrome liquid mercury lift from the dashboard, levitating and merging mid-air into sharp dynamic spikes. Warm cinematic practical lights reflecting intensely on the chrome surface. David Fincher style, high shutter speed, ultra-crisp motion blur, 4k photorealism.
+* **Camera Movement:** *FPV Roll* atau *Slow Pan Right*.
+* **VFX Highlight:** AI sangat ahli dalam simulasi pantulan (*reflection*) logam cair/cermin. Ini memberikan kesan render CGI 3D kelas atas (Houdini/Octane) tanpa waktu *render* berjam-jam.
+* **Cocok untuk:** Runway Gen-3 (Prompt ini bekerja luar biasa baik pada *Text-to-Video*).
+
+---
+
+### 💡 Tips Eksekusi Cepat untuk Besok:
+1. **Gunakan Gambar Awal (Image-to-Video) Jika Memungkinkan:** Jika kamu punya kontrol atas aktor/properti, ambil foto resolusi tinggi besok pagi dengan pencahayaan kontras tinggi, lalu gunakan sebagai *first frame*. Hasilnya 2x lebih realistis daripada *Text-to-Video* murni.
+2. **Kunci Prompt Kamera:** Selalu masukkan istilah teknis kamera (*e.g., "35mm anamorphic", "shallow depth of field", "macro probe lens"*) untuk memaksa AI menghilangkan kesan "kartun/CGI murahan".
+3. **Gerakan Halus:** Di AI video, semakin sedikit instruksi gerakan kamera yang bertabrakan, semakin mulus efek VFX-nya. Jika efeknya kompleks (seperti partikel), buat kameranya lambat (*slow push-in* atau *static*).
+
+=======================================================
+

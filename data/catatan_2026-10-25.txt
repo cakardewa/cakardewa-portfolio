@@ -1,0 +1,56 @@
+=== BRIEFING MALAM - RISET VFX & PROMPT AI (2026-10-25 - 19.01.28) ===
+
+Berikut adalah 3 racikan prompt sinematik dan efek visual (VFX) AI unik yang dirancang khusus untuk memaksimalkan kapabilitas model video AI generasi terbaru seperti **Runway (Gen-3 Alpha)**, **Higgsfield**, atau **Kling AI**. 
+
+*Catatan: Prompt sengaja dibuat dalam bahasa Inggris karena model AI video saat ini memproses nuansa sinematik jauh lebih akurat dalam bahasa Inggris.*
+
+---
+
+### 1. The Chrono-Liquid Shift (Efek Perubahan Wujud Zat & Manipulasi Waktu)
+**Vibe:** Sci-Fi Konseptual / Iklan High-Fashion Surreal
+**Konsep VFX:** Menggabungkan simulasi cairan (*fluid dynamics*) krom metalik dengan efek waktu beku (*bullet time*). Objek padat bertransisi menjadi cairan melayang melawan gravitasi.
+
+* **Prompt:**
+  > *Cinematic extreme macro tracking shot: A sleek obsidian mannequin sculpture standing in a brutalist hall suddenly fractures into floating, zero-gravity beads of liquid mercury. Neon cyan and amber volumetric rim lighting cut through soft atmospheric haze. The liquid droplets reflect a miniature retro-futuristic city. 35mm anamorphic lens, shallow depth of field, 8k resolution, ultra-photorealistic physics, dynamic fluid motion.*
+
+* **Cara Eksekusi & Setting:**
+  * **Tool Cocok:** Runway Gen-3 Alpha atau Luma Dream Machine (sangat kuat di simulasi fisika & refleksi).
+  * **Camera Control:** *Pan Right* perlahan dengan sedikit *Zoom In*.
+  * **Motion Slider:** Setel ke level medium-high (skala 6-7/10) agar cairan memiliki waktu untuk "melawan gravitasi" tanpa merusak anatomi awal secara kasar.
+
+---
+
+### 2. The Micro-to-Cosmic Iris Fracture (Efek Transisi Dimensi Mata)
+**Vibe:** Cosmic Horror / Mind-Bending Mystery (seperti film Nolan/Aronofsky)
+**Konsep VFX:** Transisi *infinite zoom* mulus dari skala makro biologis (pupil mata manusia) langsung meledak menjadi pusaran galaksi bioluminescent.
+
+* **Prompt:**
+  > *Hypnotic seamless continuous zoom-in: Extreme close-up of a terrified human eye, intricate iris details and veins visible. The pupil rapidly dilates and implodes, transforming smoothly into a massive swirling bioluminescent spiral galaxy. Golden cosmic dust, deep purple nebulae, and exploding supernovas inside the void. Shot on Arri Alexa 65, cinematic lighting, surreal photorealism, cosmic scale transition.*
+
+* **Cara Eksekusi & Setting:**
+  * **Tool Cocok:** Higgsfield (sangat bagus untuk kontrol *dolly-in* dinamis) atau Runway Gen-3.
+  * **Camera Control:** *Zoom In (Continuous / Fast)*.
+  * **Tips:** Jika menggunakan fitur *Image-to-Video*, gunakan foto awal berupa *extreme close-up* mata beresolusi tinggi, lalu biarkan prompt teks mengambil alih transisinya ke galaksi.
+
+---
+
+### 3. Kinetic Reality Shards / Temporal Fracture (Efek Pecahan Ruang & Aksi Cepat)
+**Vibe:** Cyberpunk Action / Film Superhero Gritty
+**Konsep VFX:** Subjek yang bergerak cepat merobek ruang di sekitarnya, meninggalkan pecahan udara seperti kaca pecah (*shattered reality*) yang memantulkan dimensi waktu berbeda di belakangnya.
+
+* **Prompt:**
+  > *Dynamic low-angle tracking shot: A cyber-enhanced ninja sprinting at hyper-speed through a rain-slicked Tokyo alleyway. As they slice forward, the fabric of air shatters behind them like fragments of broken glass mirrors, each floating glass shard reflecting a different sunset sky. Kinetic motion blur, glowing sparks, heavy rain, anamorphic lens flares, high-octane cinematic action, photorealistic reflections.*
+
+* **Cara Eksekusi & Setting:**
+  * **Tool Cocok:** Higgsfield (unggul pada adegan aksi berkecepatan tinggi dan pose dinamis) atau Kling AI.
+  * **Camera Control:** *Tracking Shot (Follow forward)* dengan *speed* tinggi.
+  * **Tips Tambahan:** Tambahkan deskripsi pencahayaan kontras tinggi (*rain-slicked*, *sparks*) untuk memaksa AI menghasilkan detail partikel cahaya (*specular highlight*) yang membuat pecahan kaca terlihat sangat nyata.
+
+---
+
+**Tips Pro untuk Eksekusi Besok:**
+* **Jangan lupa seed/variasi:** Jalankan minimal 3-4 variasi (*generations*) per prompt karena simulasi fisika AI (terutama air dan kaca) sering menghasilkan kebetulan visual (*happy accidents*) yang spektakuler pada *roll* ke-3 atau ke-4.
+* **Gunakan *Motion Brush* (jika di Runway):** Warnai area yang ingin diubah menjadi efek (misal: area belakang karakter untuk Recipe 3) agar karakter utamanya tidak ikut terdistorsi/meleleh.
+
+=======================================================
+
