@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#21171e"/><stop offset=".55" stop-color="#171519"/><stop offset="1" stop-color="#45202d"/></linearGradient>
+    <radialGradient id="glow" cx=".82" cy=".18" r=".65"><stop stop-color="#a44b60" stop-opacity=".32"/><stop offset="1" stop-color="#a44b60" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <rect width="1600" height="900" fill="url(#glow)"/>
+  <g fill="none" stroke="#d18a98" stroke-opacity=".22">
+    <path d="M0 690 C280 590 470 770 760 670 S1260 570 1600 670" stroke-width="2"/>
+    <path d="M0 740 C280 640 470 820 760 720 S1260 620 1600 720" stroke-width="2"/>
+    <path d="M0 790 C280 690 470 870 760 770 S1260 670 1600 770" stroke-width="2"/>
+    <path d="M0 840 C280 740 470 920 760 820 S1260 720 1600 820" stroke-width="2"/>
+  </g>
+  <g fill="#f2e9e8" font-family="Arial, Helvetica, sans-serif">
+    <text x="115" y="150" font-size="24" letter-spacing="9" opacity=".72">MBUR CREATIVE STUDIO</text>
+    <text x="110" y="480" font-size="112" font-weight="700" letter-spacing="-5">KELUARGA</text>
+    <text x="110" y="600" font-size="112" font-weight="700" letter-spacing="-5">PETANI</text>
+    <text x="118" y="690" font-size="24" letter-spacing="7" opacity=".75">FILM PENDEK  ·  05:53</text>
+  </g>
+  <path d="M116 740 H1484" stroke="#d18a98" stroke-opacity=".45"/>
+</svg>

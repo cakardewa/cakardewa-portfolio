@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BassLogic AI - Demi Waktu (Ungu)</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,600;1,500&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        display: ['Outfit', 'sans-serif'],
+        serif: ['Playfair Display', 'serif'],
+        body: ['Plus Jakarta Sans', 'sans-serif']
+      },
+      colors: {
+        bronze: { 300: '#dfc4a6', 400: '#c4a484', 500: '#a47e58' },
+        crimson: { 400: '#f87171', 500: '#dc2626', 900: '#450a0a' }
+      }
+    }
+  }
+}
+</script>
+<style>
+body {
+  background: radial-gradient(circle at 80% 0%, #2a0d14 0%, #111118 48%, #070709 100%);
+  color: #f8fafc;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+.glass {
+  background: rgba(255, 255, 255, 0.032);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.085);
+  transition: all 0.35s ease;
+}
+.bento:hover {
+  transform: translateY(-4px);
+  border-color: rgba(196, 164, 132, 0.42);
+  background: rgba(255, 255, 255, 0.055);
+}
+.tg {
+  background: linear-gradient(135deg, #fff 0%, #dfc4a6 50%, #c4a484 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+@keyframes fl { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.fl { animation: fl 6s ease-in-out infinite; }
+.mode-content { display: none; opacity: 0; transition: opacity 0.45s ease-in-out; }
+.mode-content.active { display: block; opacity: 1; }
+.tab-btn {
+  padding: 0.75rem 1.6rem;
+  border-radius: 9999px;
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #94a3b8;
+  transition: all 0.3s ease;
+}
+.tab-btn:hover { color: #ffffff; }
+.tab-btn.tab-on {
+  background: linear-gradient(135deg, #dfc4a6 0%, #c4a484 100%);
+  color: #120b08;
+  box-shadow: 0 6px 22px rgba(196, 164, 132, 0.32);
+}
+.bar { height: 6px; background: rgba(255, 255, 255, 0.09); border-radius: 9999px; overflow: hidden; }
+.bar > div { height: 100%; border-radius: 9999px; }
+</style>
+</head>
+<body class="font-body antialiased pb-20">
+
+<header class="relative pt-14 pb-8 px-6 text-center overflow-hidden">
+  <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[540px] h-64 bg-crimson-500 rounded-full blur-[160px] opacity-15 -z-10"></div>
+  <div class="fl">
+    <span class="inline-block px-4 py-1.5 mb-5 text-xs font-bold tracking-widest uppercase rounded-full border border-bronze-400/35 bg-bronze-400/10 text-bronze-400">BassLogic AI • Tone Architect</span>
+    <h1 class="font-display text-5xl md:text-7xl font-extrabold tracking-tight mb-2"><span class="tg">Demi Waktu</span></h1>
+    <p class="font-serif text-xl md:text-2xl text-bronze-300/80 italic">Ungu · 2005</p>
+  </div>
+  <div class="mt-7 flex flex-wrap justify-center gap-3 text-sm font-semibold">
+    <div class="glass px-5 py-2 rounded-2xl text-bronze-300">≈ 72 BPM (estimasi)</div>
+    <div class="glass px-5 py-2 rounded-2xl text-slate-300">Melancholic Rock Ballad</div>
+    <div class="glass px-5 py-2 rounded-2xl text-slate-300">Dark Resonance</div>
+  </div>
+</header>
+
+<nav class="flex justify-center sticky top-4 z-50 mb-10 px-4">
+  <div class="glass px-2 py-2 rounded-full flex gap-2 shadow-2xl">
+    <button id="btn-art" onclick="switchMode('artistik')" class="tab-btn tab-on">Interpretasi Artistik</button>
+    <button id="btn-eng" onclick="switchMode('engineering')" class="tab-btn">Engineering Detail</button>
+  </div>
+</nav>
+
+<!-- ============ TAB 1: INTERPRETASI ARTISTIK ============ -->
+<main id="artistik" class="mode-content active max-w-5xl mx-auto px-6">
+  <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+
+    <section class="md:col-span-12 glass bento rounded-[2.5rem] p-8 md:p-10">
+      <h3 class="font-display text-2xl font-bold mb-5 flex items-center gap-3 text-bronze-400">
+        <span class="w-8 h-[2px] bg-bronze-400"></span>Filosofi &amp; Makna Suara
+      </h3>
+      <p class="font-serif text-xl md:text-2xl italic text-white/95 leading-relaxed mb-4">
+        "Potret kelam jiwa yang tersesat dalam labirin perasaan—pengakuan lirih atas runtuhnya memori berharga oleh kerapuhan hati."
+      </p>
+      <p class="text-slate-300 leading-relaxed font-light">
+        Frasa <em>"demi waktu"</em> menegaskan betapa berharganya setiap kenangan yang telah diukir bersama, yang kini harus retak oleh ketidakberdayaan memilih. Bass dirancang berkarakter gelap (dark), dalam, dan memanjang—hadir bukan untuk menonjolkan kilau teknik, melainkan sebagai debaran penyesalan abadi di bawah rintihan vokal.
+      </p>
+    </section>
+
+    <section class="md:col-span-6 glass bento rounded-[2rem] p-7">
+      <span class="text-[11px] font-mono uppercase tracking-widest text-bronze-400">Kutipan Kunci • Verse</span>
+      <p class="mt-3 text-slate-300 italic font-light leading-relaxed">
+        "Aku yang tak pernah bisa lupakan dirinya, yang kini hadir di antara kita... namun ku juga tak ingin kehilanganmu."
+      </p>
+    </section>
+
+    <section class="md:col-span-6 glass bento rounded-[2rem] p-7 border-l-4 border-l-crimson-400/70">
+      <span class="text-[11px] font-mono uppercase tracking-widest text-crimson-400">Kutipan Kunci • Chorus</span>
+      <p class="mt-3 text-white font-medium italic leading-relaxed">
+        "Maafkan aku menduakan cintamu, berat rasa hatiku tinggalkan dirinya... demi waktu yang bergulir di sampingmu."
+      </p>
+    </section>
+
+    <section class="md:col-span-7 glass bento rounded-[2rem] p-8">
+      <h4 class="text-bronze-400 font-mono text-xs uppercase tracking-widest mb-4">Atmosfer Bass &amp; Karakter</h4>
+      <p class="text-slate-300 mb-6 text-sm leading-relaxed">
+        Bass berperan sebagai <span class="text-bronze-300 font-semibold">jangkar sub-bass yang kelam dan memeluk</span>—mengisi kehampaan ruang emosional dengan sustain panjang sementara area mid-range dikosongkan bagi vokal.
+      </p>
+      <div class="space-y-4">
+        <div>
+          <div class="flex justify-between text-xs mb-1"><span>Dark Melancholy</span><span class="text-bronze-400 font-mono">91%</span></div>
+          <div class="bar"><div class="bg-bronze-400" style="width:91%"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between text-xs mb-1"><span>Sub-Bass Weight</span><span class="text-crimson-400 font-mono">88%</span></div>
+          <div class="bar"><div class="bg-crimson-400" style="width:88%"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between text-xs mb-1"><span>Spatial Chorus Depth</span><span class="text-bronze-300 font-mono">78%</span></div>
+          <div class="bar"><div class="bg-bronze-300" style="width:78%"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="md:col-span-5 glass bento rounded-[2rem] p-8">
+      <h4 class="text-bronze-400 font-mono text-xs uppercase tracking-widest mb-4">Core Rig</h4>
+      <div class="space-y-5">
+        <div>
+          <p class="font-bold text-white">Fender Precision Bass</p>
+          <p class="text-sm text-slate-400 mt-1">Konfigurasi split-coil pasif memberi fondasi low-end paling gelap, organik, dan kokoh dalam aransemen balada.</p>
+        </div>
+        <div class="pt-4 border-t border-white/5">
+          <p class="font-bold text-bronze-300">Nickel Flatwound .045–.105</p>
+          <p class="text-sm text-slate-400 mt-1">Resonansi panjang tanpa gesekan metalik yang tajam, menjaga nuansa intim dan muram.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="md:col-span-12 grid grid-cols-1 md:grid-cols-4 gap-5 mt-2">
+      <div class="glass bento rounded-[2rem] p-6">
+        <div class="w-9 h-9 rounded-full bg-bronze-400/20 text-bronze-300 font-bold text-xs flex items-center justify-center mb-4">01</div>
+        <h5 class="font-bold uppercase tracking-widest text-sm mb-2">Verse</h5>
+        <p class="text-sm text-slate-400 leading-relaxed">Pizzicato legato lembut antara neck dan pickup depan menggunakan daging jari untuk mengekspresikan keraguan batin.</p>
+      </div>
+      <div class="glass bento rounded-[2rem] p-6">
+        <div class="w-9 h-9 rounded-full bg-crimson-400/20 text-crimson-400 font-bold text-xs flex items-center justify-center mb-4">02</div>
+        <h5 class="font-bold uppercase tracking-widest text-sm mb-2">Chorus</h5>
+        <p class="text-sm text-slate-400 leading-relaxed">Legato penuh dengan sustain maksimum—biarkan ekor nada memudar sendiri sebagai gema kenangan yang sulit lepas.</p>
+      </div>
+      <div class="glass bento rounded-[2rem] p-6">
+        <div class="w-9 h-9 rounded-full bg-bronze-300/20 text-bronze-300 font-bold text-xs flex items-center justify-center mb-4">03</div>
+        <h5 class="font-bold uppercase tracking-widest text-sm mb-2">Bridge</h5>
+        <p class="text-sm text-slate-400 leading-relaxed">Geser petikan sedikit ke arah bridge dengan tenaga lebih mantap untuk memandu drum menuju klimaks emosional.</p>
+      </div>
+      <div class="glass bento rounded-[2rem] p-6">
+        <div class="w-9 h-9 rounded-full bg-white/10 text-white font-bold text-xs flex items-center justify-center mb-4">04</div>
+        <h5 class="font-bold uppercase tracking-widest text-sm mb-2">Outro</h5>
+        <p class="text-sm text-slate-400 leading-relaxed">Kembali ke root note dalam di posisi neck, membiarkan nada tenggelam perlahan bersama decrescendo gitar.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- ============ TAB 2: ENGINEERING DETAIL ============ -->
+<main id="engineering" class="mode-content max-w-5xl mx-auto px-6">
+  <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+
+    <div class="md:col-span-7 space-y-5">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display text-2xl font-bold flex items-center gap-3 text-bronze-400">
+          <span class="w-8 h-[2px] bg-bronze-400"></span>Signal Chain Zoom B6
+        </h3>
+        <span class="text-xs font-mono px-3 py-1 rounded-full bg-bronze-400/15 text-bronze-300 border border-bronze-400/30">6 / 6 Slot • 47% DSP</span>
+      </div>
+
+      <!-- Module 1 -->
+      <div class="glass bento rounded-3xl p-6 border-l-4 border-l-bronze-400">
+        <div class="flex flex-wrap justify-between items-start gap-2 mb-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] font-mono bg-bronze-400/20 text-bronze-300 px-2 py-0.5 rounded font-bold">DYNAMICS</span>
+              <span class="text-[10px] font-mono bg-white/10 text-slate-300 px-2 py-0.5 rounded">4 Param • 1 Slot</span>
+            </div>
+            <h4 class="text-xl font-bold mt-2">DYN Comp</h4>
+          </div>
+          <div class="text-right font-mono">
+            <span class="block text-xs text-slate-400">SLOT 01</span>
+            <span class="text-sm font-bold text-bronze-400">DSP 7%</span>
+          </div>
+        </div>
+        <div class="grid grid-cols-4 gap-2 text-center text-xs mb-3">
+          <div class="bg-black/35 p-3 rounded-xl"><span class="block text-slate-500 text-[10px]">Sense</span><span class="font-mono text-bronze-300">4</span></div>
+          <div class="bg-black/35 p-3 rounded-xl"><span class="block text-slate-500 text-[10px]">ATTCK</span><span class="font-mono text-bronze-300">SLOW</span></div>
+          <div class="bg-black/35 p-3 rounded-xl"><span class="block text-slate-500 text-[10px]">Tone</span><span class="font-mono text-bronze-300">45</span></div>
+          <div class="bg-black/35 p-3 rounded-xl"><span class="block text-slate-500 text-[10px]">VOL</span><span class="font-mono text-bronze-300">70</span></div>
+        </div>
+        <div class="bar"><div class="bg-bronze-400" style="width:7%"></div></div>
+      </div>
+
+      <!-- Module 2 (2 Slots - 8 Param) -->
+      <div class="glass bento rounded-3xl p-6 border-l-4 border-l-crimson-400">
+        <div class="flex flex-wrap justify-between items-start gap-2 mb-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] font-mono bg-crimson-400/20 text-crimson-400 px-2 py-0.5 rounded font-bold">FILTER / 7-BAND GEQ</span>
+              <span class="text-[10px] font-mono bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded font-semibold">8 Param • 2 Slot</span>
+            </div>
+            <h4 class="text-xl font-bold mt-2">BassGEQ</h4>
+          </div>
+          <div class="text-right font-mono">
+            <span class="block text-xs text-slate-400">SLOT 02–03</span>
+            <span class="text-sm font-bold text-crimson-400">DSP 8%</span>
+          </div>
+        </div>
+        <div class="grid grid-cols-4 gap-2 text-center text-xs mb-2">
+          <div class="bg-black/35 p-2.5 rounded-xl"><span class="block text-slate-500 text-[10px]">50 Hz</span><span class="font-mono text-emerald-300">+2.0</span></div>
+          <div class="bg-black/35 p-2.5 rounded-xl"><span class="block text-slate-500 text-[10px]">120 Hz</span><span class="font-mono text-emerald-300">+1.0</span></div>
+          <div class="bg-black/35 p-2.5 rounded-xl"><span class="block text-slate-500 text-[10px]">400 Hz</span><span class="font-mono text-crimson-400">-3.0</span></div>
+          <div class="bg-black/35 p-2.5 rounded-xl"><span class="block text-slate-500 text-[10px]">500 Hz</span><span class="font-mono text-crimson-400">-1.5</span></div>
+        </div>
+        <div class="grid grid-cols-4 gap-2 text-center text-xs mb-3">
+          <div class="bg-black/35 p-2.5 rounded-xl"><span class="block text-slate-500 text-[10px]">800 Hz</span><span class="font-mono text-slate-300">0.0</span></div>
+          <div class="bg-black/35 p-2.5 rounded-xl"><span class="block text-slate-500 text-[10px]">4.5 kHz</span><span class="font-mono text-crimson-400">-1.5</span></div>
+          <div class="bg-black/35 p-2.5 rounded-xl"><span class="block text-slate-500 text-[10px]">10 kHz</span><span class="font-mono text-crimson-400">-2.0</span></div>
+          <div class="bg-black/35 p-2.5 rounded-xl"><span class="block text-slate-500 text-[10px]">VOL</span><span class="font-mono text-bronze-300">50</span></div>
+        </div>
+        <div class="bar"><div class="bg-crimson-400" style="width:8%"></div></div>
+      </div>
+
+      <!-- Module 3 -->
+      <div class="glass bento rounded-3xl p-6 border-l-4 border-l-sky-400">
+        <div class="flex flex-wrap justify-between items-start gap-2 mb-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] font-mono bg-sky-400/20 text-sky-300 px-2 py-0.5 rounded font-bold">MODULATION</span>
+              <span class="text-[10px] font-mono bg-white/10 text-slate-300 px-2 py-0.5 rounded">4 Param • 1 Slot</span>
+            </div>
+            <h4 class="text-xl font-bold mt-2">BassStCho</h4>
+          </div>
+          <div class="text-right font-mono">
+            <span class="block text-xs text-slate-400">SLOT 04</span>
+            <span class="text-sm font-bold text-sky-400">DSP 9%</span>
+          </div>
+        </div>
+        <div class="grid grid-cols-4 gap-2 text-center text-xs mb-3">
+          <div class="bg-black/35 p-3 rounded-xl"><span class="block text-slate-500 text-[10px]">Depth</span><span class="font-mono text-sky-200">25</span></div>
+          <div class="bg-black/35 p-3 rounded-xl"><span class="block text-slate-500 text-[10px]">Rate</span><span class="font-mono text-sky-200">12</span></div>
+          <div class="bg-black/35 p-3 rounded-xl"><span class="block text-slate-500 text-[10px]">LoCut</span><span class="font-mono text-sky-200">120</span></div>
+          <div class="bg-black/35 p-3 rounded-xl"><span class="block text-slate-500 text-[10px]">Mix</span><span class="font-mono text-sky-200">10</span></div>
+        </div>
+        <div class="bar"><div class="bg-sky-400" style="width:9%"></div></div>
+      </div>
+
+      <!-- Module 4 (2 Slots - 7 Param) -->
+      <div class="glass bento rounded-3xl p-6 border-l-4 border-l-emerald-400">
+        <div class="flex flex-wrap justify-between items-start gap-2 mb-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] font-mono bg-emerald-400/20 text-emerald-300 px-2 py-0.5 rounded font-bold">BASS AMP</span>
+              <span class="text-[10px] font-mono bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded font-semibold">7 Param • 2 Slot</span>
+            </div>
+            <h4 class="text-xl font-bold mt-2">FlipTop (Ampeg B-15N)</h4>
+          </div>
+          <div class="text-right font-mono">
+            <span class="block text-xs text-slate-400">SLOT 05–06</span>
+            <span class="text-sm font-bold text-emerald-400">DSP 23%</span>
+          </div>
+        </div>
+        <div class="grid grid-cols-4 gap-2 text-center text-xs mb-2">
+          <div class="bg-black/35 p-2.5 rounded-xl"><span class="block text-slate-500 text-[10px]">BRGHT</span><span class="font-mono text-emerald-200">OFF</span></div>
+          <div class="bg-black/35 p-2.5 rounded-xl"><span class="block text-slate-500 text-[10px]">Treble</span><span class="font-mono text-emerald-200">-4.0</span></div>
+          <div class="bg-black/35 p-2.5 rounded-xl"><span class="block text-slate-500 text-[10px]">MID</span><span class="font-mono text-emerald-200">-1.0</span></div>
+          <div class="bg-black/35 p-2.5 rounded-xl"><span class="block text-slate-500 text-[10px]">Bass</span><span class="font-mono text-emerald-200">4.0</span></div>
+        </div>
+        <div class="grid grid-cols-3 gap-2 text-center text-xs mb-3">
+          <div class="bg-black/35 p-2.5 rounded-xl"><span class="block text-slate-500 text-[10px]">Gain</span><span class="font-mono text-emerald-200">40</span></div>
+          <div class="bg-black/35 p-2.5 rounded-xl"><span class="block text-slate-500 text-[10px]">Ultra</span><span class="font-mono text-emerald-200">LOW</span></div>
+          <div class="bg-black/35 p-2.5 rounded-xl"><span class="block text-slate-500 text-[10px]">VOL</span><span class="font-mono text-emerald-200">65</span></div>
+        </div>
+        <div class="bar"><div class="bg-emerald-400" style="width:23%"></div></div>
+      </div>
+    </div>
+
+    <div class="md:col-span-5 space-y-6">
+      <!-- DI Type -->
+      <div class="rounded-[2rem] p-7 bg-gradient-to-br from-bronze-300 to-bronze-400 text-[#120b08]">
+        <span class="text-[10px] font-mono uppercase tracking-widest font-bold opacity-75">Hardware DI Selector</span>
+        <h4 class="font-display font-black text-2xl mt-1 mb-2">TUBE-1</h4>
+        <p class="text-sm font-medium opacity-85 leading-snug">Menebalkan fondasi sub-bass dengan saturasi tabung gelap dan harmonik hangat yang memperdalam atmosfer melankolis.</p>
+      </div>
+
+      <!-- Cab IR -->
+      <div class="glass bento rounded-[2rem] p-7">
+        <span class="text-[10px] font-mono uppercase tracking-widest text-bronze-400">Cab IR Simulation (Dedicated IR Slot)</span>
+        <h4 class="font-display font-bold text-xl mt-1 mb-2">AM1x15 (IR: AM_D20)</h4>
+        <p class="text-sm text-slate-400 leading-relaxed">Kabinet 60s FlipTop 1x15" via Electro-Voice RE-20 (On Mic). Diaktifkan pada slot IR terdedikasi Zoom B6 karena 6 slot efek fisik sudah terisi penuh oleh 4 modul di samping.</p>
+      </div>
+
+      <!-- EQ & Gain Staging -->
+      <div class="glass bento rounded-[2rem] p-7">
+        <h4 class="font-display font-bold text-lg mb-4 uppercase text-bronze-300">Spectrum &amp; Gain Staging</h4>
+        <div class="space-y-4 mb-5">
+          <div class="pl-3 border-l-2 border-emerald-400">
+            <div class="flex justify-between text-xs"><span class="font-bold">LOW (60–80 Hz)</span><span class="font-mono text-emerald-400">+2.0 dB</span></div>
+            <p class="text-[11px] text-slate-500">Detak jantung lagu mencegah kesan hampa.</p>
+          </div>
+          <div class="pl-3 border-l-2 border-crimson-400">
+            <div class="flex justify-between text-xs"><span class="font-bold">MID (400–500 Hz)</span><span class="font-mono text-crimson-400">-4.0 dB Scoop</span></div>
+            <p class="text-[11px] text-slate-500">Spasi harmonik bagi kejelasan vokal utama.</p>
+          </div>
+          <div class="pl-3 border-l-2 border-slate-400">
+            <div class="flex justify-between text-xs"><span class="font-bold">HIGH (3–5 kHz)</span><span class="font-mono text-slate-300">-2.0 dB</span></div>
+            <p class="text-[11px] text-slate-500">Menjaga watak dark tanpa gesekan mekanis.</p>
+          </div>
+        </div>
+        <div class="pt-4 border-t border-white/10 text-xs space-y-2">
+          <div class="flex justify-between"><span class="text-slate-400">Input / Output</span><span class="font-mono text-bronze-300">-12 dB / -3 dB</span></div>
+          <div class="flex justify-between"><span class="text-slate-400">Comp Ratio</span><span class="font-mono text-bronze-300">4:1 (Slow Attack)</span></div>
+        </div>
+      </div>
+
+      <!-- Slot & DSP Budget Calculator -->
+      <div class="glass bento rounded-[2rem] p-7 border border-bronze-400/30 bg-bronze-400/5">
+        <div class="flex items-center justify-between mb-4">
+          <h4 class="font-display font-bold text-sm uppercase tracking-wider text-bronze-300">Anggaran Slot &amp; DSP</h4>
+          <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">VALIDATED</span>
+        </div>
+        <div class="space-y-3 text-xs mb-5">
+          <div class="flex justify-between text-slate-300"><span>DYN Comp (4 Param)</span><span class="font-mono">1 Slot • 7%</span></div>
+          <div class="flex justify-between text-slate-300"><span>BassGEQ (8 Param)</span><span class="font-mono">2 Slot • 8%</span></div>
+          <div class="flex justify-between text-slate-300"><span>BassStCho (4 Param)</span><span class="font-mono">1 Slot • 9%</span></div>
+          <div class="flex justify-between text-slate-300"><span>FlipTop (7 Param)</span><span class="font-mono">2 Slot • 23%</span></div>
+        </div>
+        <div class="pt-4 border-t border-white/10 space-y-4">
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1">
+              <span>Slot Fisik Terpakai</span>
+              <span class="font-mono text-bronze-300">6 / 6 Slot (4 FX = 6 Slot)</span>
+            </div>
+            <div class="bar"><div class="bg-bronze-400" style="width:100%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1">
+              <span>Total Beban DSP</span>
+              <span class="font-mono text-emerald-300">47% / 100% (Sisa 53%)</span>
+            </div>
+            <div class="bar"><div class="bg-emerald-400" style="width:47%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="md:col-span-12 glass bento rounded-[2.5rem] p-8 text-center">
+      <h4 class="font-display text-xl font-bold mb-3 uppercase text-bronze-400">Justifikasi Teknis</h4>
+      <p class="text-slate-300 leading-relaxed font-light max-w-3xl mx-auto italic">
+        Kompresi <span class="text-bronze-300">DYN Comp (ATTCK: SLOW)</span> mengawetkan transien alami petikan jari, sementara <span class="text-bronze-300">BassGEQ</span> memahat cekungan mid-range agar vokal melankolis tampil jernih (<span class="text-bronze-300">sonic clarity</span>). Chorus stereo dengan <span class="text-bronze-300">LoCut 120 Hz</span> menjaga sub-bass tetap fokus di tengah. Secara perangkat keras, 4 modul ini tepat memenuhi <span class="text-bronze-300">6 dari 6 Slot fisik</span> (karena BassGEQ &amp; FlipTop masing-masing memakai 2 slot) dengan beban ringan <span class="text-emerald-300">47% DSP</span>.
+      </p>
+    </section>
+  </div>
+</main>
+
+<script>
+function switchMode(mode) {
+  var ids = { artistik: 'btn-art', engineering: 'btn-eng' };
+  Object.keys(ids).forEach(function(k) {
+    document.getElementById(k).classList.toggle('active', k === mode);
+    document.getElementById(ids[k]).classList.toggle('tab-on', k === mode);
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>

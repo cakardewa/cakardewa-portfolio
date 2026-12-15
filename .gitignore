@@ -1,0 +1,6 @@
+# Local Netlify folder
+.netlify
+
+# Large local archive & dependencies
+backup_zip/
+node_modules/
