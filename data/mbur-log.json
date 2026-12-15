@@ -1,0 +1,14 @@
+{
+  "2026-12-15": {
+    "pagi": {
+      "title": "Briefing Pagi - Ide Konten Video AI",
+      "updatedAt": "2026-12-15T08:00:00+07:00",
+      "content": "Tulis isi briefing pagi atau salin catatan harianmu di sini..."
+    },
+    "malam": {
+      "title": "Briefing Malam - Riset VFX & Prompt AI",
+      "updatedAt": "2026-12-15T20:00:00+07:00",
+      "content": "Tulis isi riset malam atau salin catatan harianmu di sini..."
+    }
+  }
+}
