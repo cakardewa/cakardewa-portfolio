@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="id" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BassLogic AI | Pusat Komando - 50 Songlist Wedding</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Outfit', 'sans-serif'],
+                        body: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        gold: {
+                            300: '#ebd27f',
+                            400: '#d4af37',
+                            500: '#f5b461',
+                            600: '#b8860b',
+                        },
+                        obsidian: {
+                            950: '#07060a',
+                            900: '#0a0c10',
+                            800: '#13101c',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float-clef': 'floatClef 8s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        floatClef: {
+                            '0%, 100%': { transform: 'translate(-50%, -50%) rotate(-4deg) scale(1)' },
+                            '50%': { transform: 'translate(-50%, -52%) rotate(-1.5deg) scale(1.03)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background: radial-gradient(circle at 18% 0%, #1c1226 0%, #0a0c10 48%, #07060a 100%);
+            color: #f8fafc;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .glass-card:hover {
+            border-color: rgba(212, 175, 55, 0.45);
+            background: rgba(255, 255, 255, 0.055);
+            transform: translateY(-4px);
+            box-shadow: 0 14px 32px -12px rgba(212, 175, 55, 0.18);
+        }
+        .folder-card {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(15, 12, 22, 0.72) 100%);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .folder-card:hover {
+            transform: translateY(-5px) scale(1.015);
+            border-color: rgba(245, 180, 97, 0.45);
+            box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.65);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #ffffff 0%, #ebd27f 55%, #d4af37 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .bass-clef-watermark {
+            position: fixed;
+            top: 52%;
+            left: 50%;
+            width: min(76vw, 620px);
+            height: min(76vw, 620px);
+            transform: translate(-50%, -50%) rotate(-4deg);
+            z-index: 0;
+            pointer-events: none;
+            user-select: none;
+            filter: drop-shadow(0 0 48px rgba(212, 175, 55, 0.08));
+        }
+        .song-card {
+            touch-action: manipulation;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #07060a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #272233;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d4af37;
+        }
+    </style>
+</head>
+<body class="font-body text-slate-300 antialiased min-h-screen pb-24 selection:bg-gold-400/30 selection:text-gold-300">
+
+    <!-- Ambient Orbs -->
+    <div class="fixed inset-0 -z-10 pointer-events-none overflow-hidden">
+        <div class="absolute -top-24 left-1/4 w-80 h-80 bg-gold-400/10 rounded-full blur-[130px] animate-pulse-slow"></div>
+        <div class="absolute bottom-10 right-1/5 w-96 h-96 bg-purple-700/10 rounded-full blur-[140px] animate-pulse-slow"></div>
+    </div>
+
+    <!-- Watermark Bass Clef Besar di Tengah Halaman Muka -->
+    <div id="bassClefWatermark" class="bass-clef-watermark animate-float-clef" aria-hidden="true">
+        <svg viewBox="0 0 320 320" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="clefGoldGrad" x1="50" y1="45" x2="265" y2="275" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#ebd27f" stop-opacity="0.11" />
+                    <stop offset="55%" stop-color="#d4af37" stop-opacity="0.065" />
+                    <stop offset="100%" stop-color="#f5b461" stop-opacity="0.03" />
+                </linearGradient>
+                <linearGradient id="clefStrokeGrad" x1="60" y1="60" x2="250" y2="260" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#ebd27f" stop-opacity="0.16" />
+                    <stop offset="100%" stop-color="#d4af37" stop-opacity="0.05" />
+                </linearGradient>
+            </defs>
+
+            <!-- Lingkaran Ring Tipis & Garis Staf Halus di Belakang Clef -->
+            <circle cx="160" cy="160" r="136" stroke="url(#clefStrokeGrad)" stroke-width="1" stroke-dasharray="6 8" />
+            <g stroke="rgba(255,255,255,0.03)" stroke-width="1">
+                <line x1="36" y1="104" x2="284" y2="104" />
+                <line x1="36" y1="132" x2="284" y2="132" />
+                <line x1="36" y1="160" x2="284" y2="160" />
+                <line x1="36" y1="188" x2="284" y2="188" />
+                <line x1="36" y1="216" x2="284" y2="216" />
+            </g>
+
+            <!-- Simbol Bass Clef (F-Clef) Klasik -->
+            <path d="M92 126C92 98 117 76 149 76C184 76 208 102 208 140C208 192 162 234 94 256"
+                  stroke="url(#clefStrokeGrad)" stroke-width="3" stroke-linecap="round" fill="none" />
+            <path d="M84 126C84 93 113 68 150 68C190 68 216 98 216 140C216 198 166 242 92 264L89 255C156 234 200 192 200 140C200 105 178 82 149 82C122 82 102 101 102 126C102 138 110 146 121 146C132 146 140 138 140 128C140 119 133 113 125 113C118 113 112 118 111 124C104 121 101 115 101 109C101 97 112 88 125 88C141 88 153 101 153 119C153 139 138 156 118 156C98 156 84 142 84 126Z"
+                  fill="url(#clefGoldGrad)" />
+
+            <!-- Dua Titik F-Clef -->
+            <circle cx="238" cy="118" r="10.5" fill="url(#clefGoldGrad)" />
+            <circle cx="238" cy="156" r="10.5" fill="url(#clefGoldGrad)" />
+        </svg>
+    </div>
+
+    <!-- Header Navigasi & Pencarian -->
+    <header class="sticky top-0 z-50 px-6 py-5 glass border-b border-white/10 mb-8 bg-obsidian-950/70">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-5">
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center font-display font-black text-obsidian-950 text-2xl shadow-lg shadow-gold-500/20 shrink-0">
+                    50
+                </div>
+                <div>
+                    <span class="text-[10px] font-mono uppercase tracking-[0.28em] text-gold-400 font-bold block">
+                        BassLogic AI • Tone Architect
+                    </span>
+                    <h1 class="text-xl md:text-2xl font-display font-extrabold text-white tracking-tight mt-0.5">
+                        50 Wedding Songlist <span class="text-gradient font-bold">— Pusat Komando</span>
+                    </h1>
+                </div>
+            </div>
+
+            <div class="w-full md:w-80 relative">
+                <input type="text" id="searchInput" onkeyup="filterSongs()" placeholder="Cari lagu atau artis..."
+                    class="w-full bg-white/[0.04] border border-white/10 rounded-xl px-4 py-3 pr-16 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-gold-400 focus:ring-1 focus:ring-gold-400/60 transition-all">
+                <span class="absolute right-3.5 top-3.5 text-[10px] text-gold-300 bg-gold-400/10 border border-gold-400/25 px-2 py-0.5 rounded font-mono font-bold">
+                    LIVE
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <main class="relative z-10 max-w-6xl mx-auto px-6">
+
+        <!-- Status Panel Ekosistem -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-9">
+            <div class="glass-card p-4 rounded-2xl text-center border-t-2 border-t-gold-400/70">
+                <span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 block">Total Ekosistem</span>
+                <span class="text-xl font-display font-extrabold text-white mt-0.5 block" id="totalCount">50 Lagu</span>
+            </div>
+            <div class="glass-card p-4 rounded-2xl text-center border-t-2 border-t-indigo-400/70">
+                <span class="text-[10px] font-mono uppercase tracking-wider text-indigo-300 block">Optimasi Perangkat</span>
+                <span class="text-xl font-display font-extrabold text-white mt-0.5 block">Matepad 10</span>
+            </div>
+            <div class="glass-card p-4 rounded-2xl text-center border-t-2 border-t-emerald-400/70">
+                <span class="text-[10px] font-mono uppercase tracking-wider text-emerald-300 block">Signal Chain</span>
+                <span class="text-xl font-display font-extrabold text-white mt-0.5 block">Zoom B6 Final</span>
+            </div>
+            <div class="glass-card p-4 rounded-2xl text-center border-t-2 border-t-amber-400/70">
+                <span class="text-[10px] font-mono uppercase tracking-wider text-amber-300 block">Resonansi</span>
+                <span class="text-xl font-display font-extrabold text-white mt-0.5 block">Low Noise</span>
+            </div>
+        </div>
+
+        <!-- Folder Navigasi Utama (Awal) -->
+        <div id="folderSection" class="mb-10">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-xs font-mono uppercase tracking-[0.22em] text-gold-400/90 font-bold font-display">
+                    Pilih Kategori Kinerja Wedding
+                </h2>
+                <span class="text-[11px] font-mono text-slate-500 hidden sm:inline">3 Koleksi • 50 Preset</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Folder 1: Indonesian Hits -->
+                <button onclick="selectCategory('Indonesian Hits')" class="folder-card p-6 rounded-3xl text-left border-t-4 border-t-indigo-400 group">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="w-11 h-11 bg-indigo-500/15 border border-indigo-400/30 rounded-xl flex items-center justify-center text-indigo-300 font-mono font-bold text-xs">
+                            ID
+                        </div>
+                        <span class="text-xs font-mono text-slate-400 group-hover:text-indigo-300 transition-colors px-2.5 py-1 rounded-full bg-white/[0.03] border border-white/5">
+                            20 Songs
+                        </span>
+                    </div>
+                    <h3 class="text-xl font-display font-bold text-white group-hover:text-gold-300 transition-colors mb-1">
+                        Indonesian Hits
+                    </h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Pop, soul &amp; balada romantis Indonesia pilihan untuk momen sakral hingga resepsi.
+                    </p>
+                </button>
+
+                <!-- Folder 2: International Hits -->
+                <button onclick="selectCategory('International Hits')" class="folder-card p-6 rounded-3xl text-left border-t-4 border-t-gold-400 group">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="w-11 h-11 bg-gold-400/15 border border-gold-400/35 rounded-xl flex items-center justify-center text-gold-300 font-mono font-bold text-xs">
+                            INT
+                        </div>
+                        <span class="text-xs font-mono text-slate-400 group-hover:text-gold-300 transition-colors px-2.5 py-1 rounded-full bg-white/[0.03] border border-white/5">
+                            20 Songs
+                        </span>
+                    </div>
+                    <h3 class="text-xl font-display font-bold text-white group-hover:text-gold-300 transition-colors mb-1">
+                        International Hits
+                    </h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Standard jazz, pop barat, dan lagu cinta legendaris dengan nuansa hangat dan elegan.
+                    </p>
+                </button>
+
+                <!-- Folder 3: Upbeat & Fun -->
+                <button onclick="selectCategory('Upbeat & Fun')" class="folder-card p-6 rounded-3xl text-left border-t-4 border-t-emerald-400 group">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="w-11 h-11 bg-emerald-500/15 border border-emerald-400/30 rounded-xl flex items-center justify-center text-emerald-300 font-mono font-bold text-xs">
+                            FUN
+                        </div>
+                        <span class="text-xs font-mono text-slate-400 group-hover:text-emerald-300 transition-colors px-2.5 py-1 rounded-full bg-white/[0.03] border border-white/5">
+                            10 Songs
+                        </span>
+                    </div>
+                    <h3 class="text-xl font-display font-bold text-white group-hover:text-gold-300 transition-colors mb-1">
+                        Upbeat &amp; Fun
+                    </h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Groovy basslines, nu-disco, dan perayaan ceria pemanas suasana pesta.
+                    </p>
+                </button>
+            </div>
+        </div>
+
+        <!-- Bagian Judul Lagu & Tombol Back -->
+        <div id="songHeader" class="hidden mb-6 flex flex-wrap justify-between items-center gap-3 glass p-4 rounded-2xl">
+            <div class="flex items-center gap-3">
+                <button onclick="resetToFolders()" class="px-3.5 py-1.5 bg-white/5 hover:bg-gold-400/15 border border-white/10 hover:border-gold-400/40 text-xs font-semibold text-slate-200 hover:text-gold-300 rounded-xl transition-all flex items-center gap-1.5">
+                    ← Kembali
+                </button>
+                <h2 id="currentCategoryTitle" class="text-lg font-display font-bold text-white tracking-tight">Kategori</h2>
+            </div>
+            <span id="categoryCount" class="text-xs font-mono text-gold-300/90 bg-gold-400/10 border border-gold-400/20 px-3 py-1 rounded-full">
+                0 Lagu Ditampilkan
+            </span>
+        </div>
+
+        <!-- Grid Tampilan Lagu (Hidden di awal, muncul setelah pilih folder/search) -->
+        <div id="songGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 hidden">
+        </div>
+    </main>
+
+    <script>
+        const rawSongs = [
+            // Indonesian Hits
+            { artist: "Tulus", title: "Teman Hidup", cat: "Indonesian Hits" },
+            { artist: "Tulus", title: "Sewindu", cat: "Indonesian Hits" },
+            { artist: "Mocca", title: "I Will", cat: "Indonesian Hits" },
+            { artist: "Glenn Fredly", title: "Kisah Romantis", cat: "Indonesian Hits" },
+            { artist: "Glenn Fredly", title: "Januari", cat: "Indonesian Hits" },
+            { artist: "Yura Yunita", title: "Cinta dan Rahasia", file: "Yura Yunita - Cinta Dan Rahasia.html", cat: "Indonesian Hits" },
+            { artist: "Isyana Sarasvati", title: "Tetap Dalam Jiwa", cat: "Indonesian Hits" },
+            { artist: "Maliq & D'Essentials", title: "Pilihanku", cat: "Indonesian Hits" },
+            { artist: "Maliq & D'Essentials", title: "Untitled", cat: "Indonesian Hits" },
+            { artist: "Kahitna", title: "Cantik", cat: "Indonesian Hits" },
+            { artist: "Kahitna", title: "Menikahimu", cat: "Indonesian Hits" },
+            { artist: "Yovie & Nuno", title: "Janji Suci", cat: "Indonesian Hits" },
+            { artist: "Sheila on 7", title: "Anugerah Terindah yang Pernah Kumiliki", file: "Sheila on 7 - Anugerah Terindah yang pernah kumiliki.html", cat: "Indonesian Hits" },
+            { artist: "Ungu", title: "Demi Waktu", cat: "Indonesian Hits" },
+            { artist: "Hivi!", title: "Siapkah Kau 'Tuk Jatuh Cinta Lagi", file: "Hivi! - Siapkah Kau 'Tuk Jatuh cinta Lagi.html", cat: "Indonesian Hits" },
+            { artist: "Raisa", title: "Teristimewa", cat: "Indonesian Hits" },
+            { artist: "Raisa", title: "Could It Be", cat: "Indonesian Hits" },
+            { artist: "Andmesh", title: "Cinta Luar Biasa", file: "Andmesh - Cinta luar biasa.html", cat: "Indonesian Hits" },
+            { artist: "Marcell", title: "Firasat", cat: "Indonesian Hits" },
+            { artist: "Ten2Five", title: "You", cat: "Indonesian Hits" },
+
+            // International Hits
+            { artist: "Ed Sheeran", title: "Perfect", cat: "International Hits" },
+            { artist: "Ed Sheeran", title: "Thinking Out Loud", cat: "International Hits" },
+            { artist: "John Legend", title: "All of Me", cat: "International Hits" },
+            { artist: "Bruno Mars", title: "Marry You", cat: "International Hits" },
+            { artist: "Bruno Mars", title: "Just The Way You Are", cat: "International Hits" },
+            { artist: "Christina Perri", title: "A Thousand Years", cat: "International Hits" },
+            { artist: "Adele", title: "Make You Feel My Love", cat: "International Hits" },
+            { artist: "Frank Sinatra", title: "Fly Me To The Moon", cat: "International Hits" },
+            { artist: "Elvis Presley", title: "Can't Help Falling In Love", cat: "International Hits" },
+            { artist: "Coldplay", title: "Yellow", cat: "International Hits" },
+            { artist: "Coldplay", title: "Fix You", cat: "International Hits" },
+            { artist: "Michael Bublé", title: "Everything", cat: "International Hits" },
+            { artist: "Michael Bublé", title: "Home", cat: "International Hits" },
+            { artist: "Jason Mraz", title: "I'm Yours", cat: "International Hits" },
+            { artist: "Jack Johnson", title: "Better Together", cat: "International Hits" },
+            { artist: "Norah Jones", title: "Come Away With Me", cat: "International Hits" },
+            { artist: "Lauv", title: "Paris in the Rain", cat: "International Hits" },
+            { artist: "The Beatles", title: "All You Need Is Love", cat: "International Hits" },
+            { artist: "Bee Gees", title: "How Deep Is Your Love", cat: "International Hits" },
+            { artist: "Lonestar", title: "Amazed", cat: "International Hits" },
+
+            // Upbeat & Fun
+            { artist: "Earth, Wind & Fire", title: "September", cat: "Upbeat & Fun" },
+            { artist: "Dua Lipa", title: "Levitating", cat: "Upbeat & Fun" },
+            { artist: "Pharrell Williams", title: "Happy", cat: "Upbeat & Fun" },
+            { artist: "Maroon 5", title: "Sugar", cat: "Upbeat & Fun" },
+            { artist: "Justin Timberlake", title: "Can't Stop The Feeling!", cat: "Upbeat & Fun" },
+            { artist: "Taylor Swift", title: "Love Story", cat: "Upbeat & Fun" },
+            { artist: "Katy Perry", title: "Firework", cat: "Upbeat & Fun" },
+            { artist: "ABBA", title: "Dancing Queen", cat: "Upbeat & Fun" },
+            { artist: "DNCE", title: "Cake By The Ocean", cat: "Upbeat & Fun" },
+            { artist: "Spice Girls", title: "Wannabe", cat: "Upbeat & Fun" }
+        ];
+
+        let currentActiveCategory = null;
+
+        function setWatermarkVisibility(show) {
+            const wm = document.getElementById('bassClefWatermark');
+            if (!wm) return;
+            wm.style.opacity = show ? '1' : '0.28';
+        }
+
+        // Render semua data ke DOM sekali saja saat load awal
+        function initRender() {
+            const grid = document.getElementById('songGrid');
+            grid.innerHTML = '';
+
+            rawSongs.forEach(song => {
+                const fileName = song.file || `${song.artist} - ${song.title}.html`;
+                const fileHref = encodeURIComponent(fileName);
+                let tagColor = "text-indigo-300 bg-indigo-500/15 border border-indigo-400/25";
+                if (song.cat === "International Hits") tagColor = "text-gold-300 bg-gold-400/15 border border-gold-400/30";
+                if (song.cat === "Upbeat & Fun") tagColor = "text-emerald-300 bg-emerald-500/15 border border-emerald-400/25";
+
+                const cardHTML = `
+                    <a href="${fileHref}" class="song-card glass-card p-5 rounded-2xl flex flex-col justify-between"
+                       data-category="${song.cat}"
+                       data-search="${song.artist.toLowerCase()} ${song.title.toLowerCase()}">
+                        <div>
+                            <span class="text-[9px] font-mono uppercase tracking-widest ${tagColor} font-bold px-2.5 py-0.5 rounded-md inline-block">${song.cat}</span>
+                            <h3 class="text-lg font-display font-bold text-white mt-3 leading-tight">${song.title}</h3>
+                            <p class="text-xs text-slate-400 font-medium mt-1">${song.artist}</p>
+                        </div>
+                        <div class="flex justify-between items-center mt-6 pt-3 border-t border-white/[0.07] text-[11px] text-slate-400 font-mono">
+                            <span class="text-emerald-300/90">DSP OK</span>
+                            <span class="text-gold-300 font-semibold">Buka Setup →</span>
+                        </div>
+                    </a>
+                `;
+                grid.innerHTML += cardHTML;
+            });
+        }
+
+        // Eksekusi saat user memilih Folder Kategori
+        function selectCategory(categoryName) {
+            currentActiveCategory = categoryName;
+            document.getElementById('folderSection').classList.add('hidden');
+            document.getElementById('songHeader').classList.remove('hidden');
+            document.getElementById('songGrid').classList.remove('hidden');
+            setWatermarkVisibility(false);
+
+            document.getElementById('currentCategoryTitle').innerText = categoryName;
+            document.getElementById('searchInput').value = '';
+
+            filterDisplay();
+        }
+
+        // Kembali ke tampilan Folder Utama
+        function resetToFolders() {
+            currentActiveCategory = null;
+            document.getElementById('folderSection').classList.remove('hidden');
+            document.getElementById('songHeader').classList.add('hidden');
+            document.getElementById('songGrid').classList.add('hidden');
+            document.getElementById('searchInput').value = '';
+            setWatermarkVisibility(true);
+        }
+
+        // Aturan filter gabungan untuk kategori dan pencarian LIVE
+        function filterDisplay() {
+            const filterText = document.getElementById('searchInput').value.toLowerCase();
+            const cards = document.getElementsByClassName('song-card');
+            let visibleCount = 0;
+
+            for (let i = 0; i < cards.length; i++) {
+                const cardCat = cards[i].getAttribute('data-category');
+                const searchContent = cards[i].getAttribute('data-search') || '';
+
+                // Kondisi 1: Jika user sedang berada di dalam folder tertentu
+                if (currentActiveCategory && cardCat !== currentActiveCategory) {
+                    cards[i].style.display = "none";
+                    continue;
+                }
+
+                // Kondisi 2: Filter berdasarkan teks pencarian input
+                if (searchContent.includes(filterText)) {
+                    cards[i].style.display = "";
+                    visibleCount++;
+                } else {
+                    cards[i].style.display = "none";
+                }
+            }
+
+            document.getElementById('categoryCount').innerText = `${visibleCount} Lagu Ditampilkan`;
+        }
+
+        // Fungsi pencarian LIVE langsung di kolom input
+        function filterSongs() {
+            const filterText = document.getElementById('searchInput').value.toLowerCase();
+
+            // Jika user mengetik sesuatu tapi masih di folder luar, otomatis buka mode pencarian global
+            if (filterText.length > 0 && currentActiveCategory === null) {
+                document.getElementById('folderSection').classList.add('hidden');
+                document.getElementById('songHeader').classList.remove('hidden');
+                document.getElementById('songGrid').classList.remove('hidden');
+                document.getElementById('currentCategoryTitle').innerText = "Hasil Pencarian Global";
+                setWatermarkVisibility(false);
+            }
+            // Jika pencarian dihapus bersih dan tidak di dalam folder, balikkan ke folder utama
+            else if (filterText.length === 0 && currentActiveCategory === null) {
+                resetToFolders();
+                return;
+            }
+
+            filterDisplay();
+        }
+
+        // Jalankan inisialisasi render saat halaman dimuat
+        window.onload = initRender;
+    </script>
+</body>
+</html>

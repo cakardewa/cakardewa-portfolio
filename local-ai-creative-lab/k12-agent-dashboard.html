@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="K12-Agent Dashboard — dokumentasi visual personal creative command center berbasis web server lokal untuk GMKtec NucBox K12, bagian dari MBUR Creative Studio.">
+  <meta name="theme-color" content="#111315">
+  <title>K12-Agent Dashboard — Local AI Creative Lab | MBUR Creative Studio</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #111315;
+      --panel: #1B1E21;
+      --panel-soft: #24282c;
+      --line: rgba(232,225,211,.13);
+      --line-strong: rgba(232,225,211,.23);
+      --text: #E8E1D3;
+      --muted: #b9b8b3;
+      --dim: #92979a;
+      --burgundy: #742432;
+      --burgundy-hi: #8d3545;
+      --orange: #F08A24;
+      --green: #88c5a0;
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background: radial-gradient(ellipse at 88% 0%, rgba(116,36,50,.22), transparent 38rem), var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; border-radius: 4px; }
+    .shell { width: min(var(--max), calc(100% - 48px)); margin: 0 auto; }
+    .topbar { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:22px 0; border-bottom:1px solid var(--line); }
+    .brand { display:inline-flex; align-items:center; gap:11px; text-decoration:none; min-width:0; }
+    .brand-mark { width:42px; height:42px; display:grid; place-items:center; border-radius:11px; color:#111315; background:var(--orange); font-weight:950; letter-spacing:-.07em; }
+    .brand-name { display:block; font-size:.88rem; font-weight:850; letter-spacing:.12em; }
+    .brand-sub { display:block; color:var(--muted); font-size:.67rem; letter-spacing:.09em; }
+    .back-link { color:#e7c9ce; font-size:.85rem; text-decoration:none; white-space:nowrap; }
+    .back-link:hover { color:#fff; }
+    .intro { padding:clamp(54px,8vw,92px) 0 34px; }
+    .eyebrow { display:flex; align-items:center; gap:10px; color:var(--orange); font-size:.7rem; font-weight:850; letter-spacing:.17em; text-transform:uppercase; }
+    .eyebrow::before { content:""; width:23px; height:2px; background:var(--orange); }
+    h1 { max-width:900px; margin:15px 0 13px; font-size:clamp(2.65rem,7vw,5.7rem); line-height:.97; letter-spacing:-.07em; font-weight:850; }
+    h1 span { color:var(--orange); }
+    .lead { max-width:780px; margin:0; color:var(--muted); font-size:clamp(1rem,2vw,1.15rem); line-height:1.8; }
+    .meta { display:flex; flex-wrap:wrap; gap:9px; margin-top:24px; }
+    .chip { border:1px solid var(--line-strong); border-radius:999px; padding:6px 11px; background:rgba(255,255,255,.025); color:#e1d8ca; font-size:.72rem; letter-spacing:.035em; }
+    .chip.status { border-color:rgba(136,197,160,.34); color:var(--green); }
+    .screen-section { padding:22px 0 44px; }
+    .screen-frame { overflow:hidden; border:1px solid rgba(240,138,36,.24); border-radius:17px; background:#0c0e10; box-shadow:0 25px 80px rgba(0,0,0,.38); }
+    .screen-frame img { display:block; width:100%; height:auto; }
+    .screen-caption { display:flex; justify-content:space-between; align-items:center; gap:15px; padding:12px 3px 0; color:var(--dim); font-size:.73rem; }
+    .section { padding:44px 0; }
+    .section-heading { display:flex; justify-content:space-between; align-items:end; gap:28px; margin-bottom:22px; }
+    .section-heading h2 { margin:9px 0 0; font-size:clamp(1.8rem,4vw,2.8rem); line-height:1.04; letter-spacing:-.055em; }
+    .section-heading p { max-width:470px; margin:0; color:var(--muted); font-size:.87rem; line-height:1.75; }
+    .kicker { color:var(--orange); font-size:.66rem; font-weight:850; letter-spacing:.15em; text-transform:uppercase; }
+    .module-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+    .module { min-height:172px; padding:19px; border:1px solid var(--line); border-radius:13px; background:linear-gradient(145deg,rgba(36,40,44,.92),rgba(27,30,33,.94)); }
+    .module-icon { display:grid; place-items:center; width:37px; height:37px; margin-bottom:17px; border:1px solid rgba(240,138,36,.22); border-radius:10px; background:rgba(240,138,36,.1); color:var(--orange); font-size:1.05rem; }
+    .module h3 { margin:0 0 7px; font-size:.96rem; letter-spacing:-.025em; }
+    .module p { margin:0; color:var(--muted); font-size:.77rem; line-height:1.65; }
+    .story-grid { display:grid; grid-template-columns:1.1fr .9fr; gap:14px; }
+    .story-card { padding:25px; border:1px solid var(--line); border-radius:14px; background:rgba(27,30,33,.86); }
+    .story-card h3 { margin:0 0 10px; font-size:1.08rem; }
+    .story-card p { margin:0; color:var(--muted); font-size:.87rem; line-height:1.8; }
+    .specs { display:grid; gap:11px; margin:0; }
+    .specs div { display:flex; justify-content:space-between; align-items:flex-start; gap:14px; border-bottom:1px solid var(--line); padding-bottom:9px; }
+    .specs div:last-child { border:0; padding-bottom:0; }
+    .specs dt { color:var(--muted); font-size:.8rem; }
+    .specs dd { margin:0; text-align:right; font-size:.81rem; font-weight:700; }
+    .future { margin:20px 0 70px; padding:clamp(22px,4vw,34px); border:1px solid rgba(240,138,36,.28); border-radius:15px; background:linear-gradient(120deg,rgba(116,36,50,.24),rgba(27,30,33,.95) 60%); }
+    .future h2 { margin:8px 0 10px; font-size:clamp(1.45rem,3vw,2.1rem); letter-spacing:-.045em; }
+    .future p { max-width:860px; margin:0; color:var(--muted); font-size:.88rem; line-height:1.8; }
+    .future-note { display:inline-flex; margin-top:16px; border:1px solid var(--line-strong); border-radius:999px; padding:6px 10px; color:#e4c6a3; font-size:.69rem; }
+    .note { margin:19px 0 0; padding:14px 16px; border-left:3px solid var(--burgundy-hi); background:rgba(255,255,255,.025); color:var(--muted); font-size:.76rem; line-height:1.7; }
+    footer { border-top:1px solid var(--line); padding:22px 0 30px; color:var(--dim); font-size:.75rem; }
+    .footer-row { display:flex; justify-content:space-between; gap:18px; }
+    @media(max-width:850px) { .module-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .story-grid { grid-template-columns:1fr; } .section-heading { align-items:flex-start; flex-direction:column; gap:10px; } }
+    @media(max-width:600px) { .shell { width:min(var(--max),calc(100% - 30px)); } .topbar { padding:16px 0; } .brand-mark { width:38px;height:38px; } .back-link { font-size:.74rem; white-space:normal; text-align:right; } .intro { padding-top:54px; } .screen-frame { border-radius:11px; } .screen-caption,.footer-row { flex-direction:column; align-items:flex-start; gap:4px; } .module-grid { grid-template-columns:1fr; } .module { min-height:0; } .section { padding:34px 0; } .future { margin-bottom:48px; } }
+    @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="../index.html" aria-label="MBUR Creative Studio, beranda">
+        <span class="brand-mark">MB.</span>
+        <span><span class="brand-name">MBUR</span><span class="brand-sub">CREATIVE STUDIO</span></span>
+      </a>
+      <a class="back-link" href="../index.html#portfolio">← Kembali ke Portfolio</a>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div class="eyebrow">Portfolio / AI Lab / Local AI Creative Lab</div>
+        <h1>K12-Agent <span>Dashboard</span></h1>
+        <p class="lead">Personal creative command center yang dikembangkan untuk GMKtec NucBox K12. Satu antarmuka web lokal untuk menghubungkan workflow studio, AI lokal, pemantauan perangkat, jaringan, dan modul multimedia dalam lingkungan kerja yang terpusat.</p>
+        <div class="meta" aria-label="Informasi proyek">
+          <span class="chip">LOCAL WEB SERVER</span>
+          <span class="chip">PYTHON · HTML · CSS · JAVASCRIPT</span>
+          <span class="chip">STUDIO NOIR INTERFACE</span>
+          <span class="chip status">VISUAL SHOWCASE</span>
+        </div>
+      </section>
+
+      <section class="screen-section" aria-label="Tampilan utama K12-Agent Dashboard">
+        <figure style="margin:0">
+          <div class="screen-frame">
+            <img src="media/k12-agent-dashboard-overview.webp" alt="Screenshot K12-Agent Dashboard pada layar desktop, menampilkan navigasi modul, panel hardware dan network sensors, serta kartu Quick Launch." width="2047" height="1150" fetchpriority="high">
+          </div>
+          <figcaption class="screen-caption">
+            <span>K12-AGENT DASHBOARD · TAMPILAN UTAMA · 17 NOVEMBER 2026</span>
+            <span>Alamat dan detail lokasi lokal tidak ditampilkan.</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="section" aria-labelledby="modules-title">
+        <div class="section-heading">
+          <div><span class="kicker">Inside the workspace</span><h2 id="modules-title">Satu dashboard.<br>Beragam workflow.</h2></div>
+          <p>Antarmuka dirancang sebagai titik masuk ke berbagai alat dan panel yang digunakan dalam lingkungan kerja K12. Modul berikut merangkum area yang tampak pada implementasi dashboard.</p>
+        </div>
+        <div class="module-grid">
+          <article class="module"><div class="module-icon" aria-hidden="true">◈</div><h3>Hardware &amp; Network</h3><p>Panel pemantauan CPU, RAM, GPU, storage, uptime, dan lalu lintas jaringan.</p></article>
+          <article class="module"><div class="module-icon" aria-hidden="true">⌘</div><h3>Quick Launch</h3><p>Akses terorganisasi menuju aplikasi studio, folder kerja, website, dan modul pendukung.</p></article>
+          <article class="module"><div class="module-icon" aria-hidden="true">✧</div><h3>AI Workspace</h3><p>Ruang akses menuju perangkat dan model AI yang menjadi bagian dari eksperimen kreatif lokal.</p></article>
+          <article class="module"><div class="module-icon" aria-hidden="true">▶</div><h3>Live Media</h3><p>Area pemantauan dan pemutaran sumber media seperti radio, TV, YouTube, dan stream HLS.</p></article>
+          <article class="module"><div class="module-icon" aria-hidden="true">⌖</div><h3>Map &amp; Monitoring</h3><p>Navigasi menuju panel peta, cuaca, CCTV, penerbangan, dan pemantauan maritim.</p></article>
+          <article class="module"><div class="module-icon" aria-hidden="true">♫</div><h3>Music Studio</h3><p>Pintasan alat produksi musik, recording, editing, dan perangkat pendukung studio.</p></article>
+          <article class="module"><div class="module-icon" aria-hidden="true">▧</div><h3>Creative Tools</h3><p>Akses ke alat visual, video, generasi konten, dan utilitas kreatif.</p></article>
+          <article class="module"><div class="module-icon" aria-hidden="true">⌂</div><h3>System &amp; Home</h3><p>Kategori launcher untuk utilitas sistem dan perangkat yang digunakan di lingkungan kerja.</p></article>
+        </div>
+      </section>
+
+      <section class="section" aria-label="Konsep dan teknologi">
+        <div class="story-grid">
+          <article class="story-card">
+            <span class="kicker">Project concept</span>
+            <h3>Dari mini PC menjadi creative command center</h3>
+            <p>K12-Agent dibangun untuk merapikan akses ke perangkat lunak, layanan, dan pemantauan yang tersebar di lingkungan kerja kreatif. Dashboard berjalan melalui web server pada mini PC dan dapat dibuka dari browser perangkat lain yang terhubung ke jaringan lokal. Fokus proyek ini adalah integrasi alur kerja dan pengalaman antarmuka, bukan menjadikan dashboard sebagai produk SaaS.</p>
+          </article>
+          <aside class="story-card">
+            <span class="kicker">Project profile</span>
+            <h3>Implementation snapshot</h3>
+            <dl class="specs">
+              <div><dt>Host</dt><dd>GMKtec NucBox K12</dd></div>
+              <div><dt>Server</dt><dd>Python local web server</dd></div>
+              <div><dt>Interface</dt><dd>HTML · CSS · JavaScript</dd></div>
+              <div><dt>Access</dt><dd>Browser on local network</dd></div>
+              <div><dt>Portfolio format</dt><dd>Visual case study</dd></div>
+            </dl>
+          </aside>
+        </div>
+        <p class="note">Halaman ini merupakan dokumentasi visual proyek. Dashboard yang ditampilkan berjalan di lingkungan lokal; halaman portfolio ini tidak terhubung ke server K12, API sensor, shortcut perangkat, atau konfigurasi privat.</p>
+      </section>
+
+      <section class="future" aria-labelledby="future-title">
+        <span class="kicker">Future direction · exploratory</span>
+        <h2 id="future-title">A portable window into the local AI workstation.</h2>
+        <p>Pengembangan berikutnya dapat mengeksplorasi akses jarak jauh ke lingkungan AI lokal melalui smartphone dan layar portable. Ide ini masih berupa arah pengembangan; realisasinya bergantung pada perangkat pendukung, akselerasi GPU eksternal, koneksi yang memadai, serta rancangan akses jarak jauh yang aman.</p>
+        <span class="future-note">Konsep masa depan · belum diimplementasikan</span>
+      </section>
+    </main>
+
+    <footer><div class="footer-row"><span>© 2026 MBUR Creative Studio · Local AI Creative Lab</span><a class="back-link" href="../index.html#portfolio">Kembali ke daftar karya ↑</a></div></footer>
+  </div>
+</body>
+</html>

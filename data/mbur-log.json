@@ -1,14 +1,30 @@
 {
-  "2026-12-15": {
-    "pagi": {
-      "title": "Briefing Pagi - Ide Konten Video AI",
-      "updatedAt": "2026-12-15T08:00:00+07:00",
-      "content": "Tulis isi briefing pagi atau salin catatan harianmu di sini..."
-    },
-    "malam": {
-      "title": "Briefing Malam - Riset VFX & Prompt AI",
-      "updatedAt": "2026-12-15T20:00:00+07:00",
-      "content": "Tulis isi riset malam atau salin catatan harianmu di sini..."
+  "schema_version": "1.0",
+  "log_type": "daily_ai_content_log",
+  "date": "2026-12-15",
+  "timezone": "Asia/Jakarta",
+  "generated_by": "mbur-bot",
+  "summary": {
+    "headline": "Ringkasan singkat fokus aktivitas hari ini",
+    "total_entries": 2,
+    "status": "completed"
+  },
+  "entries": [
+    {
+      "id": "2026-12-15-01",
+      "time": "09:15",
+      "category": "ai_workflow",
+      "tool_or_project": "Suno / Google Flow / K12 Studio",
+      "title": "Judul singkat aktivitas atau hasil eksperimen",
+      "points": [
+        "Poin utama pertama yang ringkas dan jelas.",
+        "Poin utama kedua atau catatan teknis penting."
+      ],
+      "artifacts": [],
+      "tags": ["daily-log", "ai-content"]
     }
-  }
+  ],
+  "next_actions": [
+    "Langkah lanjutan yang belum selesai untuk besok"
+  ]
 }

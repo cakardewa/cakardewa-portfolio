@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pedang Nabi — Pameran Museum Digital | MBUR Creative Studio</title>
+  <meta name="description" content="Pameran Museum Digital Koleksi Pedang Nabi & Sahabat — 28 Koleksi Terkurasi dengan Pratinjau Foto & Naskah Sejarah oleh MBUR Creative Studio." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0d0d0f;
+      --bg-secondary: #141418;
+      --bg-card: rgba(25, 25, 31, 0.82);
+      --accent-burgundy: #7a1c24;
+      --accent-burgundy-glow: rgba(122, 28, 36, 0.38);
+      --accent-gold: #c89d54;
+      --accent-gold-light: #f3e5ab;
+      --accent-gold-soft: rgba(200, 157, 84, 0.14);
+      --text-primary: #f2ede4;
+      --text-secondary: #a8a298;
+      --text-muted: #78736b;
+      --border-subtle: rgba(200, 157, 84, 0.22);
+      --border-card: rgba(255, 255, 255, 0.08);
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.7;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(122, 28, 36, 0.18) 0%, transparent 42%),
+        radial-gradient(circle at 88% 25%, rgba(200, 157, 84, 0.09) 0%, transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(122, 28, 36, 0.10) 0%, transparent 50%);
+    }
+
+    h1, h2, h3, .serif-display {
+      font-family: 'Cinzel', serif;
+      letter-spacing: 0.03em;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #f7f1e6 15%, #e5c483 55%, #c89d54 95%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .glass-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-card);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-subtle);
+      box-shadow: 0 18px 38px -12px rgba(0, 0, 0, 0.72), 0 0 24px rgba(200, 157, 84, 0.10);
+    }
+
+    .filter-btn {
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-card);
+      transition: all 0.25s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--border-subtle);
+      color: var(--text-primary);
+    }
+
+    .filter-btn.active {
+      background: linear-gradient(135deg, #7a1c24 0%, #581218 100%);
+      color: #fff;
+      border-color: rgba(200, 157, 84, 0.55);
+      box-shadow: 0 4px 18px var(--accent-burgundy-glow);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent-gold);
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: var(--accent-gold);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0d0d0f; }
+    ::-webkit-scrollbar-thumb { background: #2c2a32; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #c89d54; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-amber-500/30 selection:text-amber-100">
+
+  <!-- Sticky Topbar -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-[#0d0d0f]/85 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <a href="https://cakardewa.netlify.app/#portfolio" class="inline-flex items-center gap-2.5 text-xs sm:text-sm text-[#a8a298] hover:text-[#c89d54] transition">
+          <span class="bg-[#7a1c24] text-white px-2.5 py-1 rounded font-semibold text-[11px] tracking-widest uppercase border border-amber-400/30">
+            MBUR STUDIO
+          </span>
+          <span class="hidden sm:inline">← Portfolio Utama (02 / Visual &amp; Film)</span>
+        </a>
+      </div>
+
+      <nav class="flex items-center gap-5 sm:gap-7 text-xs sm:text-sm text-[#a8a298]">
+        <a href="#konsep" class="hover:text-[#c89d54] transition">Konsep Kuratorial</a>
+        <a href="#koleksi" class="hover:text-[#c89d54] transition">Ruang Pamer (28)</a>
+        <a href="#visual-atmosfer" class="hover:text-[#c89d54] transition">Atmosfer Galeri</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative border-b border-amber-500/20 pt-12 pb-14 sm:pt-16 sm:pb-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="eyebrow mb-4">02 / VISUAL &amp; FILM — PAMERAN MUSEUM DIGITAL</div>
+
+      <h1 class="serif-display text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-5 max-w-4xl">
+        <span class="gold-gradient-text">Pedang Nabi: Warisan Sejarah &amp; Eksibisi Digital</span>
+      </h1>
+
+      <p class="text-[#a8a298] text-base sm:text-lg font-light max-w-3xl leading-relaxed mb-8">
+        Rekonstruksi visual dan katalog kuratorial bernuansa pameran museum mengenai <strong class="text-[#f2ede4] font-medium">28 materi artefak</strong> pedang pusaka Rasulullah SAW dan para Sahabat utama. Dirancang dengan tata cahaya galeri sinematik dan naskah sejarah yang telah disunting ulang untuk memaknai nilai keadilan, amanah, dan keluhuran akhlak.
+      </p>
+
+      <!-- Metadata Editorial Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 bg-[#141418] border border-white/10 border-l-4 border-l-[#7a1c24] p-5 rounded-xl mb-8">
+        <div>
+          <span class="block text-[11px] uppercase tracking-widest text-[#78736b] mb-1">Kategori Karya</span>
+          <strong class="text-sm font-medium text-[#f2ede4]">Visual Storytelling &amp; Museum Digital</strong>
+        </div>
+        <div>
+          <span class="block text-[11px] uppercase tracking-widest text-[#78736b] mb-1">Referensi Kuratorial</span>
+          <strong class="text-sm font-medium text-[#f2ede4]">Museum Islam Indonesia &amp; Istana Topkapi</strong>
+        </div>
+        <div>
+          <span class="block text-[11px] uppercase tracking-widest text-[#78736b] mb-1">Total Koleksi Terverifikasi</span>
+          <strong class="text-sm font-medium text-[#c89d54]">28 Materi Foto &amp; Panel Narasi</strong>
+        </div>
+        <div>
+          <span class="block text-[11px] uppercase tracking-widest text-[#78736b] mb-1">Produksi &amp; Kurasi</span>
+          <strong class="text-sm font-medium text-[#f2ede4]">MBUR Creative Studio (Paviliun Kasih)</strong>
+        </div>
+      </div>
+
+      <!-- Quick Stats Strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+        <div class="glass-card rounded-xl p-4">
+          <div class="serif-display text-2xl sm:text-3xl font-bold text-[#c89d54]">28</div>
+          <div class="text-xs text-[#a8a298] mt-0.5">Total Materi Foto Galeri</div>
+        </div>
+        <div class="glass-card rounded-xl p-4">
+          <div class="serif-display text-2xl sm:text-3xl font-bold text-[#c89d54]">3</div>
+          <div class="text-xs text-[#a8a298] mt-0.5">Panel Pusaka Rasulullah SAW</div>
+        </div>
+        <div class="glass-card rounded-xl p-4">
+          <div class="serif-display text-2xl sm:text-3xl font-bold text-[#c89d54]">10</div>
+          <div class="text-xs text-[#a8a298] mt-0.5">Koleksi Khulafa &amp; Sahabat</div>
+        </div>
+        <div class="glass-card rounded-xl p-4">
+          <div class="serif-display text-2xl sm:text-3xl font-bold text-emerald-400">15</div>
+          <div class="text-xs text-[#a8a298] mt-0.5">Zona Foto &amp; Arsip Vitrin</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 01: Curatorial Concept -->
+  <section id="konsep" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 border-b border-white/10">
+    <div class="mb-8">
+      <span class="mono text-xs text-[#c89d54] tracking-widest block mb-1.5">01 // CURATORIAL BRIEF &amp; VISUAL DIRECTION</span>
+      <h2 class="serif-display text-2xl sm:text-3xl font-bold text-[#f2ede4] mb-2.5">Konsep Pameran &amp; Bahasa Visual</h2>
+      <p class="text-[#a8a298] max-w-3xl text-sm sm:text-base">
+        Menjembatani arsip sejarah klasik dengan tata cahaya galeri digital modern agar setiap bilah pedang terbaca sebagai simbol kepemimpinan, keadilan, dan keluhuran akhlak.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 bg-[#141418] border border-white/10 rounded-2xl p-6 sm:p-8">
+      <div class="lg:col-span-7 flex flex-col justify-between space-y-4 text-sm sm:text-[15px] text-[#a8a298]">
+        <div class="space-y-4">
+          <p>
+            Dalam tradisi peradaban Arab dan sejarah Islam, setiap pedang memiliki nama, silsilah, serta peristiwa bersejarah yang melekat padanya. Pameran digital <strong class="text-[#f2ede4]">"Pedang Nabi: Warisan Sejarah Nusantara"</strong> menghimpun secara utuh <strong class="text-[#c89d54]">28 aset visual</strong> yang terinspirasi dari dokumentasi koleksi pusaka bersejarah—mulai dari pusaka milik Rasulullah SAW hingga para Khulafaur Rasyidin dan panglima sahabat.
+          </p>
+          <p>
+            Seluruh materi dikemas dalam format <strong class="text-[#f2ede4]">Katalog Digital Interaktif</strong> yang memadukan pratinjau langsung foto artefak dari arsip galeri, lencana ukiran pusaka, spesifikasi sejarah, serta naskah kuratorial bersih dalam bahasa Indonesia yang telah disunting ulang agar jernih dibaca pengunjung.
+          </p>
+        </div>
+
+        <blockquote class="border-l-2 border-[#c89d54] pl-4 py-1 italic text-[#f2ede4] text-sm sm:text-[15px]">
+          "Craft first, technology second. Visual sejarah membutuhkan kekhidmatan tata cahaya, disiplin tipografi, dan penghormatan terhadap nilai cerita di balik setiap artefak."
+        </blockquote>
+      </div>
+
+      <div class="lg:col-span-5 bg-[#19191f] border border-amber-500/20 rounded-xl p-5 sm:p-6 flex flex-col justify-between space-y-4">
+        <div class="border-b border-white/10 pb-3.5">
+          <h4 class="text-xs uppercase tracking-widest text-[#c89d54] font-semibold mb-1">Lighting &amp; Atmosphere</h4>
+          <p class="text-xs sm:text-sm text-[#a8a298]">Low-key museum spotlighting dengan warm golden rim-light untuk menonjolkan tekstur bilah baja dan ornamen kuningan di atas latar gelap ruang pamer.</p>
+        </div>
+        <div class="border-b border-white/10 pb-3.5">
+          <h4 class="text-xs uppercase tracking-widest text-[#c89d54] font-semibold mb-1">Palet Warna Editorial</h4>
+          <p class="text-xs sm:text-sm text-[#a8a298]">Deep Obsidian Charcoal (#0D0D0F), Royal Burgundy (#7A1C24), Antique Brass Gold (#C89D54), dan Parchment Cream (#F2EDE4).</p>
+        </div>
+        <div>
+          <h4 class="text-xs uppercase tracking-widest text-[#c89d54] font-semibold mb-1">Standar Kurasi Naskah</h4>
+          <p class="text-xs sm:text-sm text-[#a8a298]">Penyuntingan ulang seluruh teks plakat pameran agar bebas dari distorsi visual dan akurat secara historis bagi pengunjung digital.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Embedded YouTube reference video: stays on this page -->
+    <div class="mt-6 bg-[#141418] border border-amber-500/20 rounded-2xl p-5 sm:p-7">
+      <div class="mb-4">
+        <span class="mono text-xs text-[#c89d54] tracking-widest block mb-1.5">VISUAL REFERENCE // CINEMATIC FILM</span>
+        <h3 class="serif-display text-xl sm:text-2xl font-bold text-[#f2ede4] mb-2">Referensi Atmosfer Sinematik</h3>
+        <p class="text-[#a8a298] text-sm max-w-3xl">Video referensi visual untuk melihat pendekatan suasana, pencahayaan, dan skala sinematik. Putar langsung melalui pemutar di bawah tanpa meninggalkan halaman pameran.</p>
+      </div>
+      <div class="relative w-full aspect-video overflow-hidden rounded-xl border border-amber-500/20 bg-black">
+        <iframe
+          class="absolute inset-0 w-full h-full"
+          src="https://www.youtube-nocookie.com/embed/M1wtXQslQUk?rel=0"
+          title="Jerusalem has come | 8K Ultra HD Cinematic | Kingdom of Heaven"
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <p class="text-xs text-[#78736b] mt-3">Pemutaran dilakukan setelah pengunjung menekan tombol Play. Video disediakan oleh YouTube.</p>
+    </div>
+  </section>
+
+  <!-- Section 02: Digital Museum Gallery (All 28 Photos + Curatorial Plaques) -->
+  <section id="koleksi" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 border-b border-white/10">
+    <div class="mb-8">
+      <span class="mono text-xs text-[#c89d54] tracking-widest block mb-1.5">02 // DIGITAL MUSEUM ARCHIVE — 28 KOLEKSI</span>
+      <h2 class="serif-display text-2xl sm:text-3xl font-bold text-[#f2ede4] mb-2.5">Ruang Pamer Koleksi Pusaka &amp; Arsip Foto</h2>
+      <p class="text-[#a8a298] max-w-3xl text-sm sm:text-base">
+        Jelajahi seluruh 28 materi foto pameran berdasarkan kategori kuratorial atau pencarian kata kunci. Klik pada kartu artefak untuk membaca catatan sejarah lengkap, spesifikasi penyimpanan, nilai keteladanan, serta membuka foto resolusi penuh.
+      </p>
+    </div>
+
+    <!-- Filter & Search Bar -->
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
+      <div class="flex flex-wrap gap-2" id="filterBar">
+        <button class="filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-medium" data-filter="all">
+          Semua Koleksi (28)
+        </button>
+        <button class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium" data-filter="nabi">
+          Pusaka Rasulullah SAW (3)
+        </button>
+        <button class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium" data-filter="sahabat">
+          Khulafa &amp; Sahabat (10)
+        </button>
+        <button class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium" data-filter="interaktif">
+          Zona Foto Publik (2)
+        </button>
+        <button class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium" data-filter="arsip">
+          Arsip Visual Galeri (13)
+        </button>
+      </div>
+
+      <!-- Search Input -->
+      <div class="relative w-full lg:w-80">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Cari nama pedang, sahabat, nilai, file..."
+          class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#141418] border border-white/10 text-sm text-[#f2ede4] placeholder-[#78736b] focus:outline-none focus:border-[#c89d54] transition"
+        />
+        <svg class="w-4 h-4 text-[#78736b] absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- Counter Info -->
+    <div class="flex items-center justify-between text-xs text-[#78736b] mb-6">
+      <p id="resultCounter">Menampilkan 28 dari 28 materi koleksi</p>
+      <p class="hidden sm:block">Navigasi Modal: Gunakan tombol panah ← / → atau klik kartu untuk telaah</p>
+    </div>
+
+    <!-- Museum Grid -->
+    <div id="museumGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden text-center py-16 bg-[#141418] border border-white/10 rounded-2xl">
+      <p class="serif-display text-lg text-[#c89d54] mb-2">Artefak Tidak Ditemukan</p>
+      <p class="text-sm text-[#a8a298] mb-5">Tidak ada koleksi yang cocok dengan kata kunci pencarian Anda.</p>
+      <button onclick="resetFilters()" class="px-4 py-2 rounded-lg bg-[#7a1c24] text-white text-xs font-medium hover:opacity-90 transition">
+        Tampilkan Semua 28 Koleksi
+      </button>
+    </div>
+  </section>
+
+  <!-- Section 03: Visual Presentation & Exhibition Atmosphere (Audio/Zoom B6 Removed) -->
+  <section id="visual-atmosfer" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+    <div class="mb-8">
+      <span class="mono text-xs text-[#c89d54] tracking-widest block mb-1.5">03 // DIGITAL EXHIBITION DESIGN</span>
+      <h2 class="serif-display text-2xl sm:text-3xl font-bold text-[#f2ede4] mb-2.5">Tata Pamer &amp; Pengalaman Pengunjung Virtual</h2>
+      <p class="text-[#a8a298] max-w-3xl text-sm sm:text-base">
+        Standar penyajian visual dan arsitektur informasi pada ruang pamer digital "Pedang Nabi" untuk menjaga kekhidmatan narasi sejarah.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 bg-gradient-to-br from-[#151419] to-[#1d1417] border border-amber-500/25 rounded-2xl p-6 sm:p-8">
+      <div class="bg-[#0d0d0f]/70 border border-white/10 rounded-xl p-5">
+        <h4 class="text-xs uppercase tracking-widest text-[#c89d54] font-semibold mb-2.5">Visual Movement &amp; Mood</h4>
+        <ul class="space-y-2 text-xs sm:text-sm text-[#a8a298] list-disc pl-4">
+          <li><strong class="text-[#f2ede4]">Fokus Artefak:</strong> Pembingkaian foto galeri dengan sorotan kontras tinggi pada ukiran gagang &amp; bilah pedang.</li>
+          <li><strong class="text-[#f2ede4]">Nuansa Ruang:</strong> Atmosfer hangat beraksen emas antik dan merah marun klasik khas museum pusaka.</li>
+          <li><strong class="text-[#f2ede4]">Mood:</strong> Khidmat, edukatif, kontemplatif, dan penuh wibawa sejarah.</li>
+        </ul>
+      </div>
+
+      <div class="bg-[#0d0d0f]/70 border border-white/10 rounded-xl p-5">
+        <h4 class="text-xs uppercase tracking-widest text-[#c89d54] font-semibold mb-2.5">Struktur Plakat Kuratorial</h4>
+        <ul class="space-y-2 text-xs sm:text-sm text-[#a8a298] list-disc pl-4">
+          <li><strong class="text-[#f2ede4]">Identitas &amp; Era:</strong> Nomor katalog (<span class="mono text-xs">ART-01</span> s.d. <span class="mono text-xs">ART-28</span>), pemilik pusaka, dan konteks abad ke-7 M.</li>
+          <li><strong class="text-[#f2ede4]">Catatan Sejarah:</strong> Konteks peristiwa hijrah, kepemimpinan Khulafaur Rasyidin, hingga ekspedisi sahabat.</li>
+          <li><strong class="text-[#f2ede4]">Nilai Utama:</strong> Intisari akhlak yang dapat diteladani pengunjung masa kini.</li>
+        </ul>
+      </div>
+
+      <div class="bg-[#0d0d0f]/70 border border-white/10 rounded-xl p-5">
+        <h4 class="text-xs uppercase tracking-widest text-[#c89d54] font-semibold mb-2.5">Aksesibilitas Arsip Digital</h4>
+        <ul class="space-y-2 text-xs sm:text-sm text-[#a8a298] list-disc pl-4">
+          <li><strong class="text-[#f2ede4]">Pratinjau Terintegrasi:</strong> Seluruh 28 file gambar PNG dimuat langsung pada kartu galeri maupun jendela telaah.</li>
+          <li><strong class="text-[#f2ede4]">Tautan File Asli:</strong> Akses satu klik menuju file resolusi penuh di repositori Google Drive.</li>
+          <li><strong class="text-[#f2ede4]">Responsif:</strong> Optimal diakses melalui layar desktop galeri, tablet, maupun ponsel pengunjung.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 bg-[#09090b] py-8 px-4 sm:px-6 lg:px-8 text-center text-xs sm:text-sm text-[#78736b]">
+    <p>
+      <strong class="text-[#f2ede4]">Pedang Nabi — Digital Exhibition Case Study</strong> &middot; Bagian dari <a href="https://cakardewa.netlify.app/#portfolio" class="text-[#c89d54] hover:underline">MBUR Creative Studio</a> (Visual &amp; Film)
+    </p>
+    <p class="mt-1.5 text-xs">Katalog Kuratorial 28 Koleksi Terverifikasi &middot; Bandung, Indonesia</p>
+  </footer>
+
+  <!-- Detail Modal (Lightbox + Full Historical Plaque) -->
+  <div id="artifactModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-black/85 backdrop-blur-md" aria-hidden="true">
+    <div class="bg-[#16161b] border border-[#c89d54]/60 rounded-2xl max-w-5xl w-full max-h-[92vh] overflow-y-auto shadow-2xl relative">
+      <!-- Close Button -->
+      <button id="closeModal" class="absolute top-3.5 right-3.5 z-20 w-9 h-9 rounded-full bg-black/75 hover:bg-[#7a1c24] border border-white/15 text-[#f2ede4] flex items-center justify-center text-lg transition" aria-label="Tutup">
+        &times;
+      </button>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12">
+        <!-- Left: Photo Preview Pane -->
+        <div class="lg:col-span-6 bg-[#0b0b0e] p-4 sm:p-6 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/10">
+          <div class="w-full aspect-[4/5] rounded-xl overflow-hidden bg-[#111115] border border-white/10 flex items-center justify-center relative">
+            <img id="modalImg" src="" alt="" class="w-full h-full object-contain" />
+          </div>
+
+          <div class="mt-3.5 flex items-center justify-between gap-2 text-[11px] text-[#a8a298]">
+            <span id="modalFileName" class="mono truncate bg-white/5 px-2.5 py-1.5 rounded border border-white/5"></span>
+            <a id="modalDriveLink" href="#" target="_blank" rel="noopener noreferrer" class="shrink-0 px-3 py-1.5 rounded-lg bg-[#c89d54]/20 hover:bg-[#c89d54]/30 border border-[#c89d54]/50 text-[#f3e5ab] font-medium transition">
+              Buka File Asli ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: Curatorial Plaque Details -->
+        <div class="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="mono text-xs text-[#c89d54] uppercase tracking-widest mb-1.5" id="modalCatalog">
+              ART-01 · PUSAKA RASULULLAH SAW
+            </div>
+            <h3 class="serif-display text-2xl sm:text-3xl font-bold text-[#f2ede4] leading-snug mb-1" id="modalTitle">
+              Nama Pedang
+            </h3>
+            <div class="text-sm text-[#c89d54] font-medium pb-4 mb-5 border-b border-white/10" id="modalOwner">
+              Pemilik Pusaka
+            </div>
+
+            <!-- Virtue Highlight -->
+            <div class="bg-[#c89d54]/10 border-l-2 border-[#c89d54] px-3.5 py-2.5 rounded-r-lg text-xs sm:text-sm text-[#f3e5ab] mb-5" id="modalVirtue">
+              Nilai Utama
+            </div>
+
+            <div class="space-y-4 text-sm">
+              <div>
+                <h5 class="text-xs uppercase tracking-widest text-[#c89d54] font-semibold mb-1">Ringkasan Sejarah &amp; Konteks</h5>
+                <p class="text-[#d8d2c7] leading-relaxed" id="modalHistory"></p>
+              </div>
+
+              <div>
+                <h5 class="text-xs uppercase tracking-widest text-[#c89d54] font-semibold mb-1">Karakteristik &amp; Lokasi Pameran</h5>
+                <p class="text-[#d8d2c7] leading-relaxed" id="modalSpecs"></p>
+                <p class="text-xs text-[#a8a298] mt-1"><strong>Zona Galeri:</strong> <span id="modalLocation"></span></p>
+              </div>
+
+              <div>
+                <h5 class="text-xs uppercase tracking-widest text-[#c89d54] font-semibold mb-1">Makna Simbolis &amp; Keteladanan</h5>
+                <p class="text-[#d8d2c7] leading-relaxed" id="modalMeaning"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Modal Prev/Next Controls -->
+          <div class="mt-7 pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+            <button id="prevBtn" class="px-4 py-2 rounded-lg bg-[#19191f] hover:bg-[#25252e] border border-white/10 text-xs sm:text-sm text-[#f2ede4] transition">
+              ← Artefak Sebelumnya
+            </button>
+            <button id="nextBtn" class="px-4 py-2 rounded-lg bg-[#19191f] hover:bg-[#25252e] border border-white/10 text-xs sm:text-sm text-[#f2ede4] transition">
+              Artefak Selanjutnya →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const COLLECTIONS = [
+  {
+    "id": 1,
+    "code": "ART-01",
+    "category": "nabi",
+    "categoryLabel": "Pusaka Rasulullah SAW",
+    "title": "Pedang Al-Ma'thur",
+    "owner": "Nabi Muhammad SAW",
+    "era": "Abad ke-6 / ke-7 M · Warisan Ayahanda",
+    "location": "Museum Islam Indonesia KH. Hasyim Asy'ari / Istana Topkapi, Istanbul",
+    "file": "ChatGPT Image 3 Jul 2026, 21.24.34.png",
+    "drive_id": "1dblO_9GW-akTTUWqD-6SfLmUvWyhr8kW",
+    "summary": "Pedang pertama yang dimiliki Rasulullah SAW sebelum menerima wahyu kenabian, diwariskan dari ayahanda beliau, Abdullah bin Abdul Muthalib, dan mendampingi beliau selama kurang lebih 15 tahun hingga peristiwa hijrah.",
+    "history": "Al-Ma'thur merupakan pedang pusaka keluarga yang telah dimiliki Nabi Muhammad SAW sejak masa muda di Makkah dan beliau gunakan selama sekitar 15 tahun. Ketika peristiwa hijrah menuju Madinah berlangsung, pedang ini turut dibawa bersama beliau dan tetap berada dalam penjagaan beliau hingga wafat, sebelum kemudian diwariskan kepada Ali bin Abi Thalib RA.",
+    "specs": "Panjang bilah sekitar 99 cm dengan gagang berlapis emas berukir motif dua ular serta hiasan batu mulia zamrud dan pirus. Kini tersimpan sebagai relik sejarah di Museum Istana Topkapi, Istanbul, Turki.",
+    "meaning": "Melambangkan kesinambungan amanah, keteguhan prinsip sejak sebelum masa kenabian, kewibawaan kepemimpinan, serta semangat menegakkan keadilan dan tauhid dengan penuh rahmat.",
+    "virtue": "Nilai Utama: Amanah, Kemuliaan Akhlak & Keteguhan Prinsip"
+  },
+  {
+    "id": 2,
+    "code": "ART-02",
+    "category": "nabi",
+    "categoryLabel": "Pusaka Rasulullah SAW",
+    "title": "Pedang Al-Qadib",
+    "owner": "Nabi Muhammad SAW",
+    "era": "Abad ke-7 M · Periode Kenabian & Madinah",
+    "location": "Koleksi Museum Topkapi, Istanbul",
+    "file": "ChatGPT Image 3 Jul 2026, 21.21.44.png",
+    "drive_id": "1AypQcpN0kEwslM2fVYcRTbXQbaELKZRQ",
+    "summary": "Pedang ramping berbilah tipis memanjang dengan ornamen kuningan/perak pada sarungnya yang biasa dibawa Rasulullah SAW dalam perjalanan dan aktivitas harian sebagai simbol wibawa dan perlindungan umat.",
+    "history": "Al-Qadib dikenal sebagai pedang ringan yang sering mendampingi perjalanan Rasulullah SAW. Dalam catatan sejarah, pedang ini tidak digunakan dalam peperangan terbuka, melainkan sebagai kelengkapan perjalanan, simbol kehormatan seorang pemimpin umat, dan perlindungan diri dari kezaliman.",
+    "specs": "Memiliki bilah ramping memanjang sekitar 100 cm dengan sarung kulit berhias logam kuningan serta perak berukir kaligrafi kalimat syahadat. Saat ini menjadi bagian dari koleksi relik suci di Museum Topkapi, Istanbul.",
+    "meaning": "Mengajarkan bahwa kekuatan dan wibawa seorang pemimpin tidak hadir dalam bentuk agresi, melainkan ketenangan, kesiapsiagaan, pengorbanan, dan kedamaian dalam keseharian.",
+    "virtue": "Nilai Utama: Kewibawaan, Kedamaian & Kesahajaan"
+  },
+  {
+    "id": 3,
+    "code": "ART-03",
+    "category": "nabi",
+    "categoryLabel": "Pusaka Rasulullah SAW",
+    "title": "Galeri Utama: Al-Qadib & Al-Ma'thur",
+    "owner": "Koleksi Utama Museum Islam Indonesia",
+    "era": "Instalasi Pameran Tetap",
+    "location": "Aula Utama Museum Islam Indonesia",
+    "file": "ChatGPT Image 3 Jul 2026, 21.36.52.png",
+    "drive_id": "1T0_2obzAAOuEmr0RrOuoYMDdvU7MbDM7",
+    "summary": "Tampilan ruang utama galeri Museum Islam Indonesia yang menyandingkan narasi dan replika dua pedang pusaka Rasulullah SAW, Al-Qadib dan Al-Ma'thur.",
+    "history": "Instalasi ruang pamer utama di Museum Islam Indonesia yang menghadirkan visual dan catatan sejarah dua pedang pusaka utama Rasulullah SAW secara berdampingan untuk memberikan konteks menyeluruh bagi pengunjung.",
+    "specs": "Tata ruang galeri bergaya interior klasik dengan panel informasi pameran tetap dan pencahayaan terarah pada vitrin pusaka.",
+    "meaning": "Menghadirkan ruang refleksi sejarah agar pengunjung dapat memahami dimensi kemanusiaan, keadilan, dan keluhuran akhlak di balik peninggalan sejarah Islam.",
+    "virtue": "Nilai Utama: Edukasi Sejarah, Kehormatan & Keteladanan"
+  },
+  {
+    "id": 4,
+    "code": "ART-04",
+    "category": "sahabat",
+    "categoryLabel": "Khulafaur Rasyidin",
+    "title": "Pedang Al-Qal'i (Umar bin Khattab)",
+    "owner": "Khalifah Umar bin Khattab RA (Al-Faruq)",
+    "era": "581 M – 644 M · Era Khulafaur Rasyidin",
+    "location": "Galeri Khulafaur Rasyidin",
+    "file": "ChatGPT Image 3 Jul 2026, 19.55.14.png",
+    "drive_id": "1VUCBEE--mXnjui3tpIysAarongJGOEn3",
+    "summary": "Pedang bersejarah milik Amirul Mukminin Umar bin Khattab RA (Al-Faruq), sang pemisah antara kebenaran dan kebatilan, dengan bentuk ujung bilah yang khas.",
+    "history": "Pedang Al-Qal'i merupakan salah satu pedang bersejarah yang dikaitkan dengan Umar bin Khattab RA dari suku Bani Adi (Quraisy). Setelah memeluk Islam, Umar menjadi pilar kekuatan dakwah di Makkah dan memimpin perluasan peradaban Islam (634–644 M) dengan prinsip keadilan tanpa pandang bulu.",
+    "specs": "Berbilah lebar dengan lengkungan halus khas tempaan klasik Jazirah Arab dan sarung logam berukir. Nama Al-Qal'i dikaitkan dengan pusat penempaan logam kuno yang menghasilkan baja tangguh.",
+    "meaning": "Simbol ketegasan hukum, keberanian membela rakyat kecil, serta tanggung jawab besar pemimpin dalam menegakkan kebenaran.",
+    "virtue": "Nilai Utama: Keadilan (Al-Faruq), Ketegasan & Amanah"
+  },
+  {
+    "id": 5,
+    "code": "ART-05",
+    "category": "sahabat",
+    "categoryLabel": "Khulafaur Rasyidin",
+    "title": "Panel Keadilan Umar bin Khattab",
+    "owner": "Khalifah Umar bin Khattab RA",
+    "era": "Periode Kekhalifahan (634–644 M)",
+    "location": "Galeri Khulafaur Rasyidin",
+    "file": "ChatGPT Image 3 Jul 2026, 20.16.01.png",
+    "drive_id": "1OpBqYEWvgcqQoVbJgqHs3HsZpjLqpNcb",
+    "summary": "Panel kuratorial tentang pedang sebagai lambang amanah pemerintahan yang bijaksana, tertib, merata, dan berpihak pada kesejahteraan rakyat kecil.",
+    "history": "Selama masa pemerintahannya, Umar bin Khattab RA dikenal dengan sistem administrasi pemerintahan yang tertib, pembangunan merata, dan perhatian besar terhadap kesejahteraan rakyat kecil. Beliau adalah pemimpin yang sederhana dalam kehidupan pribadi, namun agung dalam visi dan pengorbanan.",
+    "specs": "Panel narasi dinding pameran dengan ilustrasi artefak pedang pusaka berlatar ruang galeri bersejarah.",
+    "meaning": "Menegaskan bahwa kekuasaan dan senjata hanyalah instrumen untuk menjaga keutuhan umat serta menegakkan keadilan sosial.",
+    "virtue": "Nilai Utama: Kesederhanaan, Kebijaksanaan & Pemerataan"
+  },
+  {
+    "id": 6,
+    "code": "ART-06",
+    "category": "sahabat",
+    "categoryLabel": "Khulafaur Rasyidin",
+    "title": "Pedang Abu Hasan (Ali bin Abi Thalib)",
+    "owner": "Khalifah Ali bin Abi Thalib RA (Abu Hasan / Asadullah)",
+    "era": "Abad ke-7 M · Badr, Uhud & Khandaq",
+    "location": "Galeri Khulafaur Rasyidin",
+    "file": "ChatGPT Image 3 Jul 2026, 18.39.43.png",
+    "drive_id": "1O_QA0iYwLKWpkjGbRUmEYgx-X501Cj5l",
+    "summary": "Pusaka milik sepupu sekaligus menantu Rasulullah SAW, Ali bin Abi Thalib RA (Abu Hasan / Asadullah), yang dikenal atas keluasan ilmu dan keberaniannya di barisan terdepan.",
+    "history": "Ali bin Abi Thalib RA senantiasa berdiri di garis depan dalam membela dakwah Islam sejak masa muda. Dijuluki Abu Hasan, Asadullah (Singa Allah), dan Bab al-Ilm (Pintu Ilmu), beliau selalu menempatkan Al-Qur'an, amanah, dan keadilan di atas kepentingan pribadi.",
+    "specs": "Ditempa dari baja tempa berkualitas tinggi dengan gagang ergonomis berlapis logam kuningan serta ornamen kaligrafi klasik pada sarung pelindungnya.",
+    "meaning": "Representasi kesatuan antara kecerdasan intelektual, keberanian moral, dan ketulusan pengorbanan demi menegakkan kebenaran.",
+    "virtue": "Nilai Utama: Keberanian, Keluasan Ilmu & Ketulusan Hati"
+  },
+  {
+    "id": 7,
+    "code": "ART-07",
+    "category": "sahabat",
+    "categoryLabel": "Khulafaur Rasyidin",
+    "title": "Biografi & Panel Kehormatan Ali bin Abi Thalib",
+    "owner": "Khalifah Ali bin Abi Thalib RA (Wafat 661 M di Kufah)",
+    "era": "600 M – 661 M",
+    "location": "Ruang Biografi Tokoh",
+    "file": "ChatGPT Image 3 Jul 2026, 18.48.25.png",
+    "drive_id": "1ja6ONzJY0XEO6xaqfVVqEDiIw0Cz01Qt",
+    "summary": "Panel kuratorial yang mengulas perjalanan hidup, kedalaman ilmu fikih serta tafsir Al-Qur'an, hingga kepemimpinan Amirul Mukminin Ali bin Abi Thalib.",
+    "history": "Lahir di Makkah dari keluarga Bani Hasyim, Ali bin Abi Thalib tumbuh langsung dalam asuhan akhlak Rasulullah SAW. Beliau dikenal luas sebagai cendekiawan sahabat yang menguasai tafsir Al-Qur'an, hadis, dan hukum Islam hingga wafat pada tahun 661 M di Kufah, Irak.",
+    "specs": "Panel biografi interior museum yang memadukan catatan kronologis kehidupan tokoh dengan visual ruang pamer.",
+    "meaning": "Menginspirasi generasi penerus untuk memadukan ketakwaan spiritual dengan kedalaman ilmu pengetahuan dan keadilan sosial.",
+    "virtue": "Nilai Utama: Bab al-Ilm (Pintu Ilmu), Integritas & Ketakwaan"
+  },
+  {
+    "id": 8,
+    "code": "ART-08",
+    "category": "sahabat",
+    "categoryLabel": "Panglima & Sahabat",
+    "title": "Pedang Ja'far Ath-Tayyar",
+    "owner": "Ja'far bin Abi Thalib RA",
+    "era": "Abad ke-7 M · Hijrah Habasyah & Perang Mu'tah",
+    "location": "Galeri Syuhada & Sahabat",
+    "file": "ChatGPT Image 3 Jul 2026, 18.54.15.png",
+    "drive_id": "1OSsA6T-U0FD9s-5I5aLu4vuKoseKfvj4",
+    "summary": "Pusaka milik Ja'far bin Abi Thalib RA yang gugur sebagai syahid setelah mempertahankan panji Islam hingga titik darah penghabisan.",
+    "history": "Ja'far bin Abi Thalib RA dikenal sebagai diplomat ulung saat hijrah ke Habasyah sekaligus panglima pemberani. Ketika kedua tangannya terluka saat memegang panji pasukan, ia tetap mendekap panji tersebut demi menjaga semangat kaum Muslimin hingga Rasulullah SAW bersabda: 'Terbanglah di surga, wahai Ja'far, dengan kedua sayapmu' (HR. Bukhari & Muslim).",
+    "specs": "Pedang bergaya Arab klasik dengan bilah lurus bermata ganda yang seimbang untuk pertahanan pasukan infantri.",
+    "meaning": "Teladan kesetiaan memegang amanah hingga akhir hayat serta pengorbanan tulus demi melindungi kaum Muslimin.",
+    "virtue": "Nilai Utama: Kesetiaan pada Amanah & Pengorbanan"
+  },
+  {
+    "id": 9,
+    "code": "ART-09",
+    "category": "sahabat",
+    "categoryLabel": "Panglima & Sahabat",
+    "title": "Pedang Saifullah (Khalid bin Walid)",
+    "owner": "Panglima Khalid bin Walid RA (Saifullah al-Maslul)",
+    "era": "Abad ke-7 M · Yarmuk & Pembebasan Syam (Wafat 642 M)",
+    "location": "Galeri Panglima Islam",
+    "file": "ChatGPT Image 3 Jul 2026, 20.27.29.png",
+    "drive_id": "1od7DGZIBuZE7pb-xpq-z5PMq93LMGwYs",
+    "summary": "Pedang milik panglima legendaris bergelar Saifullah al-Maslul (Pedang Allah yang Terhunus), ahli strategi militer yang tak pernah terkalahkan hingga wafat di Homs.",
+    "history": "Khalid bin Walid RA memimpin berbagai ekspedisi strategis untuk melindungi perbatasan umat Islam, termasuk Pertempuran Yarmuk yang menentukan. Dalam riwayatnya, beberapa pedang bahkan patah di tangannya karena dahsyatnya pertempuran yang ia hadapi. Beliau wafat pada tahun 642 M di Homs, Suriah.",
+    "specs": "Bilah baja berat yang dirancang untuk ketahanan benturan tinggi pada pertempuran kavaleri maupun infantri jarak dekat.",
+    "meaning": "Menunjukkan bahwa keberanian sejati lahir dari kecerdasan strategi, disiplin tinggi, dan kepasrahan penuh kepada Sang Pencipta.",
+    "virtue": "Nilai Utama: Strategi, Disiplin & Dedikasi Tanpa Pamrih"
+  },
+  {
+    "id": 10,
+    "code": "ART-10",
+    "category": "sahabat",
+    "categoryLabel": "Panglima & Sahabat",
+    "title": "Pedang Sa'ad bin Ubaidah",
+    "owner": "Sa'ad bin Ubaidah RA",
+    "era": "Abad ke-7 M · Perang Uhud",
+    "location": "Galeri Sahabat Anshar",
+    "file": "ChatGPT Image 3 Jul 2026, 18.41.41.png",
+    "drive_id": "1CTv3TmM30w8ZDcRztO6hblL_UEZE5mWE",
+    "summary": "Pedang milik pemuka kaum Anshar dari kabilah Khazraj dan pemanah ulung yang teguh mempertahankan posisi pada Perang Uhud.",
+    "history": "Sa'ad bin Ubaidah RA merupakan salah satu pemimpin kaum Anshar yang dikenal karena loyalitas dan keteguhannya menaati perintah Rasulullah SAW di medan Perang Uhud. Meskipun mengalami luka-luka berat saat mempertahankan barisan, beliau tidak bergeser sedikit pun dari posisinya.",
+    "specs": "Pedang tempa klasik Arab yang dilengkapi pelindung gagang logam kokoh, merepresentasikan ketangguhan barisan pertahanan Madinah.",
+    "meaning": "Mengingatkan bahwa kejayaan sebuah peradaban ditopang oleh kesetiaan, ketaatan pada pimpinan, dan keteguhan dalam ujian berat.",
+    "virtue": "Nilai Utama: Loyalitas, Ketaatan & Keteguhan Hati"
+  },
+  {
+    "id": 11,
+    "code": "ART-11",
+    "category": "sahabat",
+    "categoryLabel": "Panglima & Sahabat",
+    "title": "Pedang Dhirar bin Azwar (Panel Sejarah)",
+    "owner": "Dhirar bin Azwar RA",
+    "era": "Abad ke-7 M · Ekspedisi Syam & Romawi",
+    "location": "Galeri Panglima Islam",
+    "file": "ChatGPT Image 3 Jul 2026, 20.31.03.png",
+    "drive_id": "1lqmIktzvM769KGv26T587OZ037EbZvtj",
+    "summary": "Poster narasi keberanian ksatria berkuda Dhirar bin Azwar RA bersama 240 pasukan dalam misi pengintaian menghadapi pasukan Romawi.",
+    "history": "Dhirar bin Azwar RA dikenal sebagai ksatria berkuda yang sangat tangguh saat bertugas bersama Khalid bin Walid di front Syam dan Romawi. Dalam misi pengintaian bersama 240 pasukan berkuda di musim dingin yang keras, ketangkasan dan keberaniannya menjadi titik balik kemenangan pasukan Muslimin.",
+    "specs": "Panel narasi museum yang menampilkan pedang kavaleri berbilah kokoh bersama perlengkapan zirah tempur klasik.",
+    "meaning": "Menjadi teladan bagi generasi penerus bahwa keberanian individu, ketekunan, dan keimanan yang kuat mampu mengatasi rintangan besar.",
+    "virtue": "Nilai Utama: Keberanian Kavaleri, Ketekunan & Keimanan"
+  },
+  {
+    "id": 12,
+    "code": "ART-12",
+    "category": "sahabat",
+    "categoryLabel": "Panglima & Sahabat",
+    "title": "Pedang Dhirar bin Azwar (Edisi Poster Galeri)",
+    "owner": "Dhirar bin Azwar RA",
+    "era": "Warisan Sejarah Umat",
+    "location": "Galeri Panglima Islam",
+    "file": "ChatGPT Image 3 Jul 2026, 20.34.36.png",
+    "drive_id": "1QvyPeLflfbjAqX-Vt_7CW7sKNxLXavki",
+    "summary": "Variasi poster pameran bertajuk Peninggalan Bersejarah Warisan Umat untuk koleksi kepahlawanan Dhirar bin Azwar.",
+    "history": "Bagian dari seri publikasi visual pameran yang mendokumentasikan kisah kepahlawanan Dhirar bin Azwar dalam ekspedisi pembebasan wilayah Syam.",
+    "specs": "Desain poster vertikal bergaya editorial museum dengan tipografi judul pusaka dan ilustrasi artefak.",
+    "meaning": "Memperkuat narasi edukasi publik mengenai kontribusi para sahabat dalam menjaga kehormatan peradaban Islam.",
+    "virtue": "Nilai Utama: Kepahlawanan & Pelestarian Memori Sejarah"
+  },
+  {
+    "id": 13,
+    "code": "ART-13",
+    "category": "sahabat",
+    "categoryLabel": "Panglima & Sahabat",
+    "title": "Instalasi Dinding Pedang & Perisai Dhirar bin Azwar",
+    "owner": "Dhirar bin Azwar RA",
+    "era": "Tata Pamer Galeri",
+    "location": "Dinding Pameran Utama",
+    "file": "ChatGPT Image 3 Jul 2026, 20.37.28.png",
+    "drive_id": "1PlJkCP1xa25om3RFAUZscAidjjzuYrjp",
+    "summary": "Tampilan instalasi dinding ruang pamer yang memadukan bilah pedang, perisai pelindung, dan keterangan kisah Dhirar bin Azwar.",
+    "history": "Dokumentasi instalasi dinding museum yang menampilkan perangkat tempur sahabat Dhirar bin Azwar lengkap dengan perisai pelindung di ruang galeri.",
+    "specs": "Komposisi pajangan dinding yang menggabungkan replika senjata, perisai logam berukir, dan plakat informasi kuratorial.",
+    "meaning": "Menggambarkan kesiapan mempertahankan agama dan perlindungan bagi masyarakat dari ancaman penindasan.",
+    "virtue": "Nilai Utama: Perlindungan, Kesiapsiagaan & Kehormatan"
+  },
+  {
+    "id": 14,
+    "code": "ART-14",
+    "category": "interaktif",
+    "categoryLabel": "Zona Foto Publik",
+    "title": "Zona Foto Pusaka — Plakat Warisan Sejarah Nusantara",
+    "owner": "Area Interaktif Pengunjung",
+    "era": "Koleksi Pameran Publik",
+    "location": "Zona Foto Museum Islam Indonesia",
+    "file": "ChatGPT Image 3 Jul 2026, 18.13.28.png",
+    "drive_id": "15heU-EhAGhjNBjpaTX9Ay7TSERbqVlNu",
+    "summary": "Replika pedang pusaka yang disediakan khusus bagi pengunjung untuk berfoto bersama plakat narasi Warisan Sejarah Nusantara.",
+    "history": "Bagian dari program edukasi interaktif museum di mana pengunjung diperkenankan memegang dan berfoto dengan replika pedang pusaka yang merepresentasikan kekayaan sejarah, seni, dan nilai-nilai luhur Nusantara.",
+    "specs": "Replika pedang logam berornamen kuningan yang ditempatkan di area publik dengan papan keterangan 'Pedang Ini Bisa Dipakai Untuk Berfoto'.",
+    "meaning": "Mendekatkan generasi muda dan masyarakat umum dengan sejarah Islam melalui pengalaman interaksi langsung yang berkesan.",
+    "virtue": "Nilai Utama: Edukasi Interaktif & Apresiasi Budaya"
+  },
+  {
+    "id": 15,
+    "code": "ART-15",
+    "category": "interaktif",
+    "categoryLabel": "Zona Foto Publik",
+    "title": "Zona Foto Pusaka — Sudut Detail Bilah",
+    "owner": "Area Interaktif Pengunjung",
+    "era": "Koleksi Pameran Publik",
+    "location": "Zona Foto Museum Islam Indonesia",
+    "file": "ChatGPT Image 3 Jul 2026, 18.24.32.png",
+    "drive_id": "15eRsAdWHCe1CD5RD_hkxkoFXYTkPpiVk",
+    "summary": "Tampilan sudut pandang kedua dari properti pedang pusaka pada area foto pengunjung.",
+    "history": "Dokumentasi sudut alternatif pada zona interaktif pameran Koleksi Pedang Nabi — Warisan Sejarah Nusantara.",
+    "specs": "Menampilkan detail kelengkungan bilah, sarung, dan gagang replika pedang koleksi pameran dalam pencahayaan ruang galeri.",
+    "meaning": "Memberikan apresiasi visual terhadap estetika kriya senjata tradisional dalam tradisi sejarah Islam dan Nusantara.",
+    "virtue": "Nilai Utama: Pengalaman Imersif & Estetika Kriya"
+  },
+  {
+    "id": 16,
+    "code": "ART-16",
+    "category": "arsip",
+    "categoryLabel": "Arsip Visual Galeri",
+    "title": "Arsip Visual Koleksi Pedang #01",
+    "owner": "Koleksi Pedang Nabi & Sahabat",
+    "era": "Dokumentasi Galeri",
+    "location": "Vitrin Pameran Museum",
+    "file": "ChatGPT Image 3 Jul 2026, 19.51.42.png",
+    "drive_id": "1ED2wlhEipALJPjCok4-DgzYpGz1a8p2U",
+    "summary": "Dokumentasi visual detail artefak pedang bersejarah dalam koleksi museum.",
+    "history": "Bagian dari 28 arsip produksi visual pameran yang mendokumentasikan variasi bentuk bilah dan gagang pedang pusaka.",
+    "specs": "Aset visual PNG beresolusi tinggi untuk studi bentuk, material logam, dan estetika kriya pedang klasik.",
+    "meaning": "Melestarikan detail visual artefak sebagai bahan rujukan kuratorial dan pameran digital.",
+    "virtue": "Nilai Utama: Dokumentasi Visual & Presisi Detail"
+  },
+  {
+    "id": 17,
+    "code": "ART-17",
+    "category": "arsip",
+    "categoryLabel": "Arsip Visual Galeri",
+    "title": "Arsip Visual Koleksi Pedang #02",
+    "owner": "Koleksi Pedang Nabi & Sahabat",
+    "era": "Dokumentasi Galeri",
+    "location": "Vitrin Pameran Museum",
+    "file": "ChatGPT Image 3 Jul 2026, 19.56.54.png",
+    "drive_id": "1ELqEJ2RimlPZAR_4pNH6h3_cw5ENpuW9",
+    "summary": "Dokumentasi tata cahaya ruang pamer untuk koleksi pedang pusaka.",
+    "history": "Rekaman atmosfer ruang pamer dengan sorotan lampu terarah yang menonjolkan tekstur baja dan ornamen gagang.",
+    "specs": "Komposisi pencahayaan low-key museum spotlighting pada vitrin pameran.",
+    "meaning": "Menghadirkan nuansa khidmat dan kontemplatif dalam penyajian artefak sejarah.",
+    "virtue": "Nilai Utama: Atmosfer Galeri & Tata Cahaya"
+  },
+  {
+    "id": 18,
+    "code": "ART-18",
+    "category": "arsip",
+    "categoryLabel": "Arsip Visual Galeri",
+    "title": "Arsip Visual Koleksi Pedang #03",
+    "owner": "Koleksi Pedang Nabi & Sahabat",
+    "era": "Dokumentasi Galeri",
+    "location": "Vitrin Pameran Museum",
+    "file": "3 Jul 2026, 20.10.28.png",
+    "drive_id": "1DYHG21QYDmvX5N4lugRL7vWlgxRiD6h-",
+    "summary": "Dokumentasi bagian gagang dan pangkal bilah pedang pusaka dari jarak dekat.",
+    "history": "Studi visual komponen hulu (gagang), pelindung tangan (guard), serta pangkal bilah pada koleksi pedang sejarah Islam.",
+    "specs": "Pengambilan sudut close-up untuk memperlihatkan detail ukiran logam dan sambungan gagang.",
+    "meaning": "Menunjukkan tingginya keterampilan seni kriya logam pada era peradaban Islam klasik.",
+    "virtue": "Nilai Utama: Seni Kriya Logam & Detail Anatomi Bilah"
+  },
+  {
+    "id": 19,
+    "code": "ART-19",
+    "category": "arsip",
+    "categoryLabel": "Arsip Visual Galeri",
+    "title": "Arsip Visual Koleksi Pedang #04",
+    "owner": "Koleksi Pedang Nabi & Sahabat",
+    "era": "Dokumentasi Galeri",
+    "location": "Vitrin Pameran Museum",
+    "file": "ChatGPT Image 3 Jul 2026, 20.23.05.png",
+    "drive_id": "1-rNLSFmAtx7WE-EtSbWlCba6frnBvQW0",
+    "summary": "Dokumentasi artefak pedang dan perlengkapan sejarah di dalam ruang pamer.",
+    "history": "Visual pelengkap yang merekam suasana vitrin pameran senjata tradisional dan pusaka sejarah peradaban Islam.",
+    "specs": "Aset dokumentasi galeri berformat PNG dengan tata letak vitrin klasik.",
+    "meaning": "Melengkapi rangkaian narasi visual pameran dari berbagai sudut pandang ruang.",
+    "virtue": "Nilai Utama: Konteks Ruang & Perlengkapan Sejarah"
+  },
+  {
+    "id": 20,
+    "code": "ART-20",
+    "category": "arsip",
+    "categoryLabel": "Arsip Visual Galeri",
+    "title": "Arsip Visual Koleksi Pedang #05",
+    "owner": "Koleksi Pedang Nabi",
+    "era": "Dokumentasi Galeri",
+    "location": "Vitrin Pameran Museum",
+    "file": "ChatGPT Image 3 Jul 2026, 20.45.10.png",
+    "drive_id": "1nir4Y0oitVhNfEsMrkaAHEeL4CQ8354z",
+    "summary": "Visual detail artefak pedang dalam seri pameran Koleksi Pedang Nabi.",
+    "history": "Dokumentasi fotografis bagian tengah hingga ujung bilah pedang pusaka dalam seri kurasi galeri.",
+    "specs": "Tampilan detail bilah baja dengan kilau refleksi cahaya hangat.",
+    "meaning": "Menegaskan karakter ketangguhan dan keanggunan proporsi bilah pedang pusaka.",
+    "virtue": "Nilai Utama: Proporsi Klasik & Keanggunan Bentuk"
+  },
+  {
+    "id": 21,
+    "code": "ART-21",
+    "category": "arsip",
+    "categoryLabel": "Arsip Visual Galeri",
+    "title": "Arsip Visual Koleksi Pedang #06 (Sarung Kuningan)",
+    "owner": "Koleksi Pedang Nabi",
+    "era": "Dokumentasi Galeri",
+    "location": "Vitrin Pameran Museum",
+    "file": "ChatGPT Image 3 Jul 2026, 20.48.56.png",
+    "drive_id": "1y1-7RJ714wY8R6cuBAkIBoqq7tUWEZ9l",
+    "summary": "Visual bilah pedang bersarung kulit dan ornamen kuningan/emas dengan tema perjuangan membela umat.",
+    "history": "Menampilkan harmonisasi antara sarung pedang beraksen kuningan/emas dan bilah baja dalam seri pameran Koleksi Pedang Nabi.",
+    "specs": "Kombinasi tekstur kulit tua, logam kuningan berukir, dan bilah baja tempa.",
+    "meaning": "Merefleksikan nilai kehormatan, perlindungan terhadap umat, serta keluhuran budi pekerti.",
+    "virtue": "Nilai Utama: Kehormatan & Perlindungan Umat"
+  },
+  {
+    "id": 22,
+    "code": "ART-22",
+    "category": "arsip",
+    "categoryLabel": "Arsip Visual Galeri",
+    "title": "Arsip Visual Koleksi Pedang #07 (Keteladanan Kebenaran)",
+    "owner": "Koleksi Pedang Nabi",
+    "era": "Dokumentasi Galeri",
+    "location": "Vitrin Pameran Museum",
+    "file": "ChatGPT Image 3 Jul 2026, 20.54.53.png",
+    "drive_id": "1NNKmFx7Xrq0Nosk88FfAkwleF4JDyyWI",
+    "summary": "Visual pedang pusaka Rasulullah SAW dengan narasi keteladanan kebenaran dan kesejukan akhlak.",
+    "history": "Representasi visual dari semangat perjuangan Rasulullah SAW yang mengedepankan kebenaran dan kesejukan bagi semesta alam.",
+    "specs": "Panel visual pameran dengan bingkai artefak pedang dan sarung berornamen klasik.",
+    "meaning": "Mengajak pengunjung menjadikan semangat perjuangan dan akhlak Rasulullah SAW sebagai teladan dalam kehidupan sehari-hari.",
+    "virtue": "Nilai Utama: Keteladanan Kebenaran & Kesejukan Akhlak"
+  },
+  {
+    "id": 23,
+    "code": "ART-23",
+    "category": "arsip",
+    "categoryLabel": "Arsip Visual Galeri",
+    "title": "Arsip Visual Koleksi Pedang #08",
+    "owner": "Koleksi Pedang Nabi",
+    "era": "Dokumentasi Galeri",
+    "location": "Vitrin Pameran Museum",
+    "file": "ChatGPT Image 3 Jul 2026, 20.57.46.png",
+    "drive_id": "1v72EsU3Yol9gj53CPw-ZDrIDPVO1A1oo",
+    "summary": "Dokumentasi visual lanjutan dari rangkaian pameran pedang pusaka.",
+    "history": "Rekaman visual artefak pedang pusaka dalam seri kurasi galeri digital Museum Islam Indonesia.",
+    "specs": "Aset visual PNG beresolusi tinggi bagian dari arsip pameran.",
+    "meaning": "Menjaga kelengkapan dokumentasi seluruh seri artefak dalam ruang pamer virtual.",
+    "virtue": "Nilai Utama: Kelengkapan Arsip Kuratorial"
+  },
+  {
+    "id": 24,
+    "code": "ART-24",
+    "category": "arsip",
+    "categoryLabel": "Arsip Visual Galeri",
+    "title": "Arsip Visual Koleksi Pedang #09",
+    "owner": "Koleksi Pedang Nabi",
+    "era": "Dokumentasi Galeri",
+    "location": "Vitrin Pameran Museum",
+    "file": "ChatGPT Image 3 Jul 2026, 21.00.31.png",
+    "drive_id": "11schsA2LGk6Sy9rHHgBm3x8S838bm1O9",
+    "summary": "Visual artefak pedang dalam tata ruang pamer museum.",
+    "history": "Dokumentasi tata letak pameran artefak pedang pusaka untuk kebutuhan katalogisasi digital.",
+    "specs": "Penyajian visual bilah pedang dalam komposisi simetris galeri.",
+    "meaning": "Memudahkan pengamatan bentuk dan perbandingan antar-artefak dalam pameran.",
+    "virtue": "Nilai Utama: Katalogisasi & Tata Pamer"
+  },
+  {
+    "id": 25,
+    "code": "ART-25",
+    "category": "arsip",
+    "categoryLabel": "Arsip Visual Galeri",
+    "title": "Arsip Visual Koleksi Pedang #10",
+    "owner": "Koleksi Pedang Nabi",
+    "era": "Dokumentasi Galeri",
+    "location": "Vitrin Pameran Museum",
+    "file": "ChatGPT Image 3 Jul 2026, 21.07.28.png",
+    "drive_id": "1LwpXl76onqIPzf-cWxGNjCFNTTFOacr1",
+    "summary": "Visual detail bagian gagang dan bilah pedang koleksi pameran.",
+    "history": "Tampilan jarak dekat pada detail ukiran dan sambungan gagang pedang koleksi pameran sejarah.",
+    "specs": "Fokus visual pada tekstur logam tempa dan ornamen hulu pedang.",
+    "meaning": "Menampilkan kehalusan detail pengerjaan artefak bersejarah.",
+    "virtue": "Nilai Utama: Kehalusan Kriya & Tekstur Material"
+  },
+  {
+    "id": 26,
+    "code": "ART-26",
+    "category": "arsip",
+    "categoryLabel": "Arsip Visual Galeri",
+    "title": "Arsip Visual Koleksi Pedang #11",
+    "owner": "Koleksi Pedang Nabi",
+    "era": "Dokumentasi Galeri",
+    "location": "Vitrin Pameran Museum",
+    "file": "ChatGPT Image 3 Jul 2026, 21.09.38.png",
+    "drive_id": "1kD2bpeveTkFDFuP7by4xB3etEaZtx0M5",
+    "summary": "Visual artefak pedang dalam seri dokumentasi galeri.",
+    "history": "Dokumentasi arsip foto koleksi pedang bersejarah untuk melengkapi database pameran virtual.",
+    "specs": "Aset visual PNG dengan pencahayaan galeri hangat.",
+    "meaning": "Mendukung pengalaman penjelajahan arsip secara utuh dan sistematis.",
+    "virtue": "Nilai Utama: Sistematika Arsip Digital"
+  },
+  {
+    "id": 27,
+    "code": "ART-27",
+    "category": "arsip",
+    "categoryLabel": "Arsip Visual Galeri",
+    "title": "Arsip Visual Koleksi Pedang #12",
+    "owner": "Koleksi Pedang Nabi",
+    "era": "Dokumentasi Galeri",
+    "location": "Vitrin Pameran Museum",
+    "file": "ChatGPT Image 3 Jul 2026, 21.13.03.png",
+    "drive_id": "1BIr_iU1ZSxH6G-eLTzWwpLrsBTRzi1Iv",
+    "summary": "Visual artefak pedang dalam seri dokumentasi pameran.",
+    "history": "Dokumentasi visual ke-12 dari rangkaian arsip foto koleksi pedang pusaka.",
+    "specs": "Aset visual PNG beresolusi tinggi dalam katalog galeri.",
+    "meaning": "Menjaga kesinambungan dokumentasi visual dari seluruh sesi kurasi pameran.",
+    "virtue": "Nilai Utama: Dokumentasi Berkelanjutan"
+  },
+  {
+    "id": 28,
+    "code": "ART-28",
+    "category": "arsip",
+    "categoryLabel": "Arsip Visual Galeri",
+    "title": "Arsip Visual Koleksi Pedang #13",
+    "owner": "Koleksi Pedang Nabi",
+    "era": "Dokumentasi Galeri",
+    "location": "Vitrin Pameran Museum",
+    "file": "0a424681-67ab-4194-b7c4-d38ad1ec19cd.png",
+    "drive_id": "1bd4ubEEn7mY-2-5mwb8sPSUhFWinCwnn",
+    "summary": "Aset visual pelengkap pameran Koleksi Pedang Nabi.",
+    "history": "Aset dokumentasi visual pelengkap dalam folder koleksi pameran Museum Islam Indonesia.",
+    "specs": "File visual PNG pelengkap arsip ruang pamer.",
+    "meaning": "Menyempurnakan total 28 koleksi visual pameran Museum Digital.",
+    "virtue": "Nilai Utama: Kelengkapan Koleksi Pameran"
+  }
+];
+
+    let currentFilter = 'all';
+    let currentSearch = '';
+    let filteredItems = [...COLLECTIONS];
+    let currentModalIdx = 0;
+
+    const gridEl = document.getElementById('museumGrid');
+    const emptyEl = document.getElementById('emptyState');
+    const counterEl = document.getElementById('resultCounter');
+    const searchInput = document.getElementById('searchInput');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const modal = document.getElementById('artifactModal');
+
+    function getDriveThumbUrl(id) {
+      return `https://drive.google.com/thumbnail?id=${id}&sz=w1000`;
+    }
+
+    function getDriveViewUrl(id) {
+      return `https://drive.google.com/file/d/${id}/view`;
+    }
+
+    function renderCards() {
+      const q = currentSearch.trim().toLowerCase();
+      filteredItems = COLLECTIONS.filter(item => {
+        const matchFilter = currentFilter === 'all' || item.category === currentFilter;
+        const matchQuery = !q ||
+          item.title.toLowerCase().includes(q) ||
+          item.owner.toLowerCase().includes(q) ||
+          item.summary.toLowerCase().includes(q) ||
+          item.history.toLowerCase().includes(q) ||
+          item.virtue.toLowerCase().includes(q) ||
+          item.file.toLowerCase().includes(q) ||
+          item.code.toLowerCase().includes(q);
+        return matchFilter && matchQuery;
+      });
+
+      counterEl.textContent = `Menampilkan ${filteredItems.length} dari ${COLLECTIONS.length} materi koleksi`;
+
+      if (filteredItems.length === 0) {
+        gridEl.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      gridEl.innerHTML = filteredItems.map((item, index) => `
+        <article class="glass-card rounded-2xl overflow-hidden flex flex-col group cursor-pointer" onclick="openModal(${index})">
+          <!-- Photo + Museum Plaque Header -->
+          <div class="relative aspect-[4/3] bg-[#111114] border-b border-amber-500/20 overflow-hidden">
+            <img
+              src="${getDriveThumbUrl(item.drive_id)}"
+              alt="${item.title}"
+              loading="lazy"
+              onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23141418%22/><text x=%2250%25%22 y=%2246%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23c89d54%22 font-family=%22serif%22 font-size=%2216%22>${item.code} — ${item.title}</text><text x=%2250%25%22 y=%2258%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23a8a298%22 font-family=%22sans-serif%22 font-size=%2211%22>Klik untuk membuka foto arsip</text></svg>';"
+              class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0d0d0f] via-transparent to-black/40 opacity-85"></div>
+
+            <!-- Top Badges -->
+            <span class="mono absolute top-3.5 left-3.5 text-[11px] font-medium px-2.5 py-0.5 rounded bg-black/75 text-[#c89d54] border border-amber-500/30 backdrop-blur-md">
+              ${item.code}
+            </span>
+            <span class="absolute top-3.5 right-3.5 text-[10px] uppercase tracking-wider px-2.5 py-1 rounded bg-[#7a1c24]/85 text-[#f3e6d3] border border-amber-400/30 backdrop-blur-md">
+              ${item.categoryLabel}
+            </span>
+
+            <!-- Bottom Overlay Title & Sword Emblem -->
+            <div class="absolute bottom-3 left-4 right-4">
+              <div class="flex items-center gap-2 mb-1">
+                <svg class="w-16 h-3.5 opacity-90 shrink-0" viewBox="0 0 220 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 20H46" stroke="#C89D54" stroke-width="2.5" stroke-linecap="round"/>
+                  <circle cx="10" cy="20" r="3.5" fill="#7A1C24" stroke="#C89D54" stroke-width="1.5"/>
+                  <path d="M48 11V29" stroke="#C89D54" stroke-width="2.5" stroke-linecap="round"/>
+                  <path d="M51 17.5H194L210 20L194 22.5H51V17.5Z" fill="#F2EDE4" stroke="#C89D54" stroke-width="0.9"/>
+                </svg>
+                <span class="text-[11px] text-[#e5c483] truncate">${item.owner}</span>
+              </div>
+              <h3 class="serif-display text-lg font-bold text-[#f2ede4] group-hover:text-[#c89d54] transition line-clamp-1">
+                ${item.title}
+              </h3>
+            </div>
+          </div>
+
+          <!-- Card Body -->
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="mono text-[11px] text-[#78736b] pb-2.5 mb-3 border-b border-white/10 flex items-center justify-between gap-2">
+                <span class="truncate">${item.era}</span>
+              </div>
+
+              <p class="text-xs sm:text-sm text-[#a8a298] leading-relaxed line-clamp-3 mb-4">
+                ${item.summary}
+              </p>
+            </div>
+
+            <div>
+              <div class="bg-[#c89d54]/10 border-l-2 border-[#c89d54] px-3 py-2 rounded-r text-xs text-[#e9decb] mb-4">
+                ${item.virtue}
+              </div>
+
+              <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/5">
+                <span class="mono text-[10px] text-[#78736b] truncate max-w-[155px]" title="${item.file}">${item.file}</span>
+                <span class="text-xs font-medium text-[#c89d54] group-hover:translate-x-0.5 transition">
+                  Telaah Catatan &amp; Foto →
+                </span>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function openModal(index) {
+      currentModalIdx = index;
+      updateModal();
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    function updateModal() {
+      const item = filteredItems[currentModalIdx];
+      if (!item) return;
+
+      document.getElementById('modalImg').src = getDriveThumbUrl(item.drive_id);
+      document.getElementById('modalImg').alt = item.title;
+      document.getElementById('modalFileName').textContent = item.file;
+      document.getElementById('modalDriveLink').href = getDriveViewUrl(item.drive_id);
+
+      document.getElementById('modalCatalog').textContent = `${item.code} · ${item.categoryLabel} · ${item.era}`;
+      document.getElementById('modalTitle').textContent = item.title;
+      document.getElementById('modalOwner').textContent = item.owner;
+      document.getElementById('modalVirtue').textContent = item.virtue;
+      document.getElementById('modalHistory').textContent = item.history;
+      document.getElementById('modalSpecs').textContent = item.specs;
+      document.getElementById('modalLocation').textContent = item.location;
+      document.getElementById('modalMeaning').textContent = item.meaning;
+    }
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        renderCards();
+      });
+    });
+
+    searchInput.addEventListener('input', (e) => {
+      currentSearch = e.target.value;
+      renderCards();
+    });
+
+    function resetFilters() {
+      currentFilter = 'all';
+      currentSearch = '';
+      searchInput.value = '';
+      filterBtns.forEach(b => b.classList.remove('active'));
+      document.querySelector('[data-filter="all"]').classList.add('active');
+      renderCards();
+    }
+
+    document.getElementById('prevBtn').addEventListener('click', () => {
+      currentModalIdx = (currentModalIdx - 1 + filteredItems.length) % filteredItems.length;
+      updateModal();
+    });
+
+    document.getElementById('nextBtn').addEventListener('click', () => {
+      currentModalIdx = (currentModalIdx + 1) % filteredItems.length;
+      updateModal();
+    });
+
+    document.getElementById('closeModal').addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (modal.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeModal();
+      if (e.key === 'ArrowLeft') document.getElementById('prevBtn').click();
+      if (e.key === 'ArrowRight') document.getElementById('nextBtn').click();
+    });
+
+    renderCards();
+  </script>
+</body>
+</html>

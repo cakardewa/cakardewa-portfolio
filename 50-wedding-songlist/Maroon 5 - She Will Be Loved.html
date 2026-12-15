@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Teknis Bassist: She Will Be Loved</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        deepSlate: '#0f172a',
+                        warmAmber: '#f59e0b',
+                        mutedGold: '#d97706',
+                        tubeWarmth: '#ff4d00',
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+        }
+        .text-gradient {
+            background: linear-gradient(to right, #f59e0b, #fbbf24, #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .noise-bg {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3ExternalLink %3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.05;
+        }
+        body {
+            background-color: #020617;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+        @media (max-width: 1024px) {
+            .bento-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 640px) {
+            .bento-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <div class="fixed inset-0 noise-bg pointer-events-none"></div>
+
+    <!-- Header Section -->
+    <header class="relative min-h-[60vh] flex flex-col items-center justify-center px-6 pt-20 pb-12 overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-warmAmber/10 rounded-full blur-[120px] animate-pulse-slow"></div>
+            <div class="absolute top-1/4 right-1/4 w-[400px] h-[400px] bg-blue-500/5 rounded-full blur-[100px]"></div>
+        </div>
+        
+        <div class="relative z-10 text-center max-w-4xl mx-auto">
+            <span class="inline-block px-4 py-1.5 mb-6 text-xs font-bold tracking-[0.2em] uppercase bg-warmAmber/20 text-warmAmber border border-warmAmber/30 rounded-full">
+                Technical Bassist Report
+            </span>
+            <h1 class="text-6xl md:text-8xl font-serif font-bold mb-4 tracking-tight leading-tight">
+                She Will Be <span class="italic text-gradient">Loved</span>
+            </h1>
+            <p class="text-2xl md:text-3xl font-light text-slate-400 mb-8 italic">Maroon 5</p>
+            
+            <div class="flex flex-wrap justify-center gap-4 text-sm font-medium">
+                <div class="px-6 py-3 glass-card flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.6)]"></span>
+                    Tone: Warm & Round
+                </div>
+                <div class="px-6 py-3 glass-card flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-blue-500 shadow-[0_0_8px_rgba(59,130,246,0.6)]"></span>
+                    Gear: Zoom B6
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="relative z-10 max-w-7xl mx-auto px-6 pb-24 space-y-24">
+        
+        <!-- Emotional Analysis Section -->
+        <section class="grid lg:grid-cols-2 gap-12 items-center">
+            <div class="space-y-6">
+                <h2 class="text-4xl font-serif font-bold leading-snug">Analisis <br><span class="text-warmAmber">Emosional & Atmosfer</span></h2>
+                <div class="w-20 h-1 bg-gradient-to-right from-warmAmber to-transparent"></div>
+                <p class="text-lg text-slate-300 leading-relaxed font-light">
+                    Lagu ini melukiskan pengabdian cinta yang tak kenal lelah, sebuah penerimaan tulus bahwa cinta sejati justru semakin nyata di dalam kompromi dan kesabaran untuk merengkuh jiwa yang rapuh.
+                </p>
+                <div class="p-6 border-l-2 border-warmAmber/30 bg-warmAmber/5 rounded-r-2xl italic text-slate-400">
+                    "Bass harus mengambil peran sebagai sauh yang menenangkan di tengah badai aransemen, memancarkan resonansi hangat laksana pelukan erat dan gema langkah kaki di atas aspal basah."
+                </div>
+            </div>
+            <div class="glass-card p-8 grid grid-cols-2 gap-6">
+                <div class="space-y-2">
+                    <span class="text-warmAmber font-bold block">TEXTURE</span>
+                    <p class="text-3xl font-semibold">Low-Mid</p>
+                    <p class="text-xs text-slate-500">Dominasi melimpah</p>
+                </div>
+                <div class="space-y-2">
+                    <span class="text-warmAmber font-bold block">CHARACTER</span>
+                    <p class="text-3xl font-semibold">Vintage</p>
+                    <p class="text-xs text-slate-500">Warm & Round</p>
+                </div>
+                <div class="space-y-2">
+                    <span class="text-warmAmber font-bold block">VIBE</span>
+                    <p class="text-3xl font-semibold">Sustain</p>
+                    <p class="text-xs text-slate-500">Panjang & Stabil</p>
+                </div>
+                <div class="space-y-2">
+                    <span class="text-warmAmber font-bold block">JUSTIFICATION</span>
+                    <p class="text-3xl font-semibold">TUBE-1</p>
+                    <p class="text-xs text-slate-500">Vacuum Tube DI</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Signal Chain Section -->
+        <section class="space-y-12">
+            <div class="text-center">
+                <h2 class="text-4xl font-serif font-bold mb-4">Zoom B6 Signal Chain</h2>
+                <p class="text-slate-400">Pemetaan Presisi Digital untuk Karakter Analog</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Effect 1 -->
+                <div class="glass-card p-6 border-t-4 border-t-warmAmber/50 hover:bg-white/5 transition-colors group">
+                    <div class="text-xs font-bold text-slate-500 mb-4 tracking-widest uppercase">01 Dynamics</div>
+                    <h3 class="text-xl font-bold mb-4 flex items-center justify-between">
+                        OptComp
+                        <span class="text-[10px] bg-slate-800 px-2 py-0.5 rounded">Optical</span>
+                    </h3>
+                    <div class="space-y-3">
+                        <div class="flex justify-between text-sm">
+                            <span class="text-slate-400">Drive</span>
+                            <span class="font-mono text-warmAmber">4</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-slate-400">Lo / Hi</span>
+                            <span class="font-mono text-warmAmber">60 / 40</span>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-4 leading-relaxed group-hover:text-slate-300 transition-colors">
+                            Menjaga dinamika legato stabil tanpa memotong transien secara ekstrem.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Effect 2 -->
+                <div class="glass-card p-6 border-t-4 border-t-tubeWarmth/50 hover:bg-white/5 transition-colors group">
+                    <div class="text-xs font-bold text-slate-500 mb-4 tracking-widest uppercase">02 Preamp</div>
+                    <h3 class="text-xl font-bold mb-4 flex items-center justify-between">
+                        Bass BB
+                        <span class="text-[10px] bg-slate-800 px-2 py-0.5 rounded">Saturator</span>
+                    </h3>
+                    <div class="space-y-3">
+                        <div class="flex justify-between text-sm">
+                            <span class="text-slate-400">Gain</span>
+                            <span class="font-mono text-tubeWarmth">20</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-slate-400">Bass / Treble</span>
+                            <span class="font-mono text-tubeWarmth">5 / -2</span>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-4 leading-relaxed group-hover:text-slate-300 transition-colors">
+                            Menambahkan saturasi tabung hangat untuk memberikan "tubuh" pada nada dasar.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Effect 3 -->
+                <div class="glass-card p-6 border-t-4 border-t-blue-400/50 hover:bg-white/5 transition-colors group">
+                    <div class="text-xs font-bold text-slate-500 mb-4 tracking-widest uppercase">03 Modulation</div>
+                    <h3 class="text-xl font-bold mb-4 flex items-center justify-between">
+                        CloneCho
+                        <span class="text-[10px] bg-slate-800 px-2 py-0.5 rounded">Chorus</span>
+                    </h3>
+                    <div class="space-y-3">
+                        <div class="flex justify-between text-sm">
+                            <span class="text-slate-400">Depth / Rate</span>
+                            <span class="font-mono text-blue-400">1 / 20</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-slate-400">Mix</span>
+                            <span class="font-mono text-blue-400">12</span>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-4 leading-relaxed group-hover:text-slate-300 transition-colors">
+                            Menyuntikkan getaran emosional halus yang mereplika imajinasi tekstur aspal basah.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Effect 4 -->
+                <div class="glass-card p-6 border-t-4 border-t-purple-400/50 hover:bg-white/5 transition-colors group">
+                    <div class="text-xs font-bold text-slate-500 mb-4 tracking-widest uppercase">04 Spatial</div>
+                    <h3 class="text-xl font-bold mb-4 flex items-center justify-between">
+                        Room
+                        <span class="text-[10px] bg-slate-800 px-2 py-0.5 rounded">Reverb</span>
+                    </h3>
+                    <div class="space-y-3">
+                        <div class="flex justify-between text-sm">
+                            <span class="text-slate-400">Decay</span>
+                            <span class="font-mono text-purple-400">5</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-slate-400">Mix / Tail</span>
+                            <span class="font-mono text-purple-400">10 / ON</span>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-4 leading-relaxed group-hover:text-slate-300 transition-colors">
+                            Menciptakan kedalaman ruang (spatial depth) yang subtil agar bass tidak terdengar kering.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EQ & Gain Section - Bento Style -->
+        <section class="grid lg:grid-cols-3 gap-6">
+            <!-- EQ Details -->
+            <div class="lg:col-span-2 glass-card p-8">
+                <h3 class="text-2xl font-serif font-bold mb-8 flex items-center gap-4">
+                    <svg class="w-6 h-6 text-warmAmber" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
+                    Detailed EQ Shaping
+                </h3>
+                <div class="space-y-8">
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="font-bold">Low (80 Hz)</span>
+                            <span class="text-warmAmber font-mono">+2.0dB</span>
+                        </div>
+                        <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                            <div class="bg-warmAmber h-full w-[65%]"></div>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-2 italic">Menebalkan pondasi dasar; kesan pelukan hangat.</p>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="font-bold">Mid (400 Hz)</span>
+                            <span class="text-warmAmber font-mono">+3.0dB</span>
+                        </div>
+                        <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                            <div class="bg-warmAmber h-full w-[75%]"></div>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-2 italic">Menonjolkan karakter P-Bass agar presisi di tengah tumpukan instrumen.</p>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="font-bold">High (2.5 kHz)</span>
+                            <span class="text-slate-400 font-mono">-3.0dB</span>
+                        </div>
+                        <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                            <div class="bg-slate-700 h-full w-[30%]"></div>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-2 italic">Membuang artikulasi tajam; memastikan nada tetap "round".</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cab & Gear -->
+            <div class="glass-card p-8 flex flex-col justify-between bg-gradient-to-br from-warmAmber/10 to-transparent">
+                <div class="space-y-6">
+                    <div>
+                        <h4 class="text-xs font-bold text-slate-500 tracking-widest uppercase mb-2">Cabinet Simulation</h4>
+                        <p class="text-2xl font-bold">AM1x15</p>
+                        <p class="text-sm text-slate-400 mt-1">60s FlipTop 1x15" IR: AM_D20</p>
+                    </div>
+                    <div>
+                        <h4 class="text-xs font-bold text-slate-500 tracking-widest uppercase mb-2">Instrument</h4>
+                        <p class="text-xl font-bold">Fender P-Bass</p>
+                        <p class="text-sm text-slate-400">Flatwound .045-.105</p>
+                    </div>
+                </div>
+                <div class="mt-8 pt-8 border-t border-white/10">
+                    <h4 class="text-xs font-bold text-slate-500 tracking-widest uppercase mb-4">Gain Staging</h4>
+                    <div class="flex items-center gap-4 text-xs font-mono">
+                        <div class="flex-1 p-3 bg-slate-900 rounded-lg text-center">
+                            IN: -18/-12dBFS
+                        </div>
+                        <div class="flex-1 p-3 bg-slate-900 rounded-lg text-center">
+                            OUT: 0dB
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Playback Techniques -->
+        <section class="space-y-8">
+            <h3 class="text-3xl font-serif font-bold text-center">Panduan Teknik Bermain</h3>
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Verse -->
+                <div class="p-8 rounded-[32px] bg-slate-900/50 border border-slate-800 hover:border-warmAmber/50 transition-all duration-500 group">
+                    <div class="w-12 h-12 rounded-full bg-warmAmber/20 flex items-center justify-center mb-6 text-warmAmber group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path d="M10 12a2 2 0 100-4 2 2 0 000 4z"></path><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm0-2a6 6 0 100-12 6 6 0 000 12z" clip-rule="evenodd"></path></svg>
+                    </div>
+                    <h4 class="text-xl font-bold mb-4">Verse</h4>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                        Fingerstyle dengan dinamika konsisten & lembut (Legato). Fokus pada sustain panjang yang melambangkan kesetiaan sang pelindung di tengah hujan.
+                    </p>
+                    <div class="text-[10px] font-bold tracking-widest text-warmAmber uppercase">Soft Touch & No Improv</div>
+                </div>
+
+                <!-- Chorus -->
+                <div class="p-8 rounded-[32px] bg-slate-900/50 border border-slate-800 hover:border-warmAmber/50 transition-all duration-500 group">
+                    <div class="w-12 h-12 rounded-full bg-warmAmber/20 flex items-center justify-center mb-6 text-warmAmber group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"></path></svg>
+                    </div>
+                    <h4 class="text-xl font-bold mb-4">Chorus</h4>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                        Injeksi tenaga ekstra untuk penekanan (accent) punchy tepat di ketukan pertama. Melambangkan kekuatan kompromi yang menggerakkan hubungan.
+                    </p>
+                    <div class="text-[10px] font-bold tracking-widest text-warmAmber uppercase">Power Accent & Bone Structure</div>
+                </div>
+
+                <!-- Bridge -->
+                <div class="p-8 rounded-[32px] bg-slate-900/50 border border-slate-800 hover:border-warmAmber/50 transition-all duration-500 group">
+                    <div class="w-12 h-12 rounded-full bg-warmAmber/20 flex items-center justify-center mb-6 text-warmAmber group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z"></path></svg>
+                    </div>
+                    <h4 class="text-xl font-bold mb-4">Bridge</h4>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                        Eksekusi slide-down halus dan melambat di akhir frasa transisi. Berfungsi sebagai desahan napas merespons lirik "broken smile".
+                    </p>
+                    <div class="text-[10px] font-bold tracking-widest text-warmAmber uppercase">Emotional Resonances & Slides</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Custom Cursor / Interaction Script -->
+    <script>
+        document.addEventListener('mousemove', (e) => {
+            const blobs = document.querySelectorAll('.animate-pulse-slow');
+            blobs.forEach(blob => {
+                const x = (e.clientX - window.innerWidth / 2) / 25;
+                const y = (e.clientY - window.innerHeight / 2) / 25;
+                blob.style.transform = `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`;
+            });
+        });
+    </script>
+</body>
+</html>

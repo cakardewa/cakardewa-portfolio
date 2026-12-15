@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "log_type": "sasi_family_log",
+  "date": "2026-12-15",
+  "timezone": "Asia/Jakarta",
+  "generated_by": "mbur-bot",
+  "assistant": "SASI",
+  "entries": [
+    {
+      "id": "kel-2026-12-15-01",
+      "time": "08:30",
+      "recipient": "Ibu",
+      "topic": "Kesehatan & Aktivitas Ringan",
+      "channel": "WhatsApp",
+      "title": "Ringkasan pesan atau informasi yang dikirim/dicatat",
+      "points": [
+        "Isi poin utama yang disampaikan atau dicatat.",
+        "Catatan tambahan atau respons bila ada."
+      ],
+      "follow_up": null
+    },
+    {
+      "id": "kel-2026-12-15-02",
+      "time": "10:00",
+      "recipient": "Bapak",
+      "topic": "Hobi & Info Harian",
+      "channel": "WhatsApp",
+      "title": "Ringkasan topik untuk Bapak",
+      "points": [
+        "Poin informasi utama yang rapi dan mudah dibaca."
+      ],
+      "follow_up": null
+    }
+  ],
+  "notes_for_family": []
+}
