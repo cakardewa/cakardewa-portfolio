@@ -4,3 +4,13 @@
 # Large local archive & dependencies
 backup_zip/
 node_modules/
+
+# Environment variables & API Keys
+.env
+.env.*
+
+# Python & OS/Editor cache
+__pycache__/
+Thumbs.db
+.vscode/
+data/catatan_keluarga_*.txt
