@@ -1,0 +1,5057 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZOOM B6 — Complete Effect Types, Parameters & DSP Reference</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #070a12;
+      --bg-panel: rgba(15, 22, 38, 0.78);
+      --bg-card: rgba(20, 29, 49, 0.72);
+      --bg-card-hover: rgba(28, 40, 66, 0.9);
+      --border-subtle: rgba(148, 163, 184, 0.15);
+      --border-glow: rgba(56, 189, 248, 0.38);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --accent-cyan: #38bdf8;
+      --accent-amber: #f59e0b;
+      --accent-orange: #ff8c1a;
+      --accent-emerald: #10b981;
+      --accent-violet: #a78bfa;
+      --accent-rose: #fb7185;
+      --shadow-card: 0 12px 32px -8px rgba(0, 0, 0, 0.55);
+      --sidebar-w: 290px;
+    }
+
+    html.light {
+      --bg-base: #f4f6fb;
+      --bg-panel: rgba(255, 255, 255, 0.9);
+      --bg-card: rgba(255, 255, 255, 0.95);
+      --bg-card-hover: #ffffff;
+      --border-subtle: rgba(15, 23, 42, 0.11);
+      --border-glow: rgba(2, 132, 199, 0.38);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-dim: #64748b;
+      --accent-cyan: #0284c7;
+      --accent-amber: #d97706;
+      --accent-orange: #ea580c;
+      --accent-emerald: #059669;
+      --accent-violet: #7c3aed;
+      --accent-rose: #e11d48;
+      --shadow-card: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.09), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(167, 139, 250, 0.08), transparent 40%),
+        radial-gradient(circle at 50% 95%, rgba(245, 158, 11, 0.06), transparent 42%);
+      background-attachment: fixed;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 18px;
+    }
+    .eq-bars span {
+      width: 3px;
+      background: linear-gradient(to top, var(--accent-cyan), var(--accent-violet));
+      border-radius: 2px;
+      animation: eqPulse 1.2s ease-in-out infinite alternate;
+    }
+    .eq-bars span:nth-child(1) { height: 45%; animation-delay: 0.1s; }
+    .eq-bars span:nth-child(2) { height: 95%; animation-delay: 0.35s; }
+    .eq-bars span:nth-child(3) { height: 60%; animation-delay: 0.2s; }
+    .eq-bars span:nth-child(4) { height: 85%; animation-delay: 0.5s; }
+    .eq-bars span:nth-child(5) { height: 40%; animation-delay: 0.15s; }
+
+    @keyframes eqPulse {
+      0% { transform: scaleY(0.45); opacity: 0.75; }
+      100% { transform: scaleY(1); opacity: 1; }
+    }
+
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+      max-width: 1640px;
+      margin: 0 auto;
+    }
+
+    /* Left Sticky Sidebar (Contents) */
+    .sidebar {
+      width: var(--sidebar-w);
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      background: var(--bg-panel);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-right: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      padding: 1.25rem 1rem;
+      z-index: 40;
+      overflow-y: auto;
+    }
+
+    .brand-box {
+      padding-bottom: 0.95rem;
+      margin-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .brand-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+      margin-bottom: 0.3rem;
+    }
+
+    .brand-title {
+      font-size: 1.28rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+    }
+
+    .contents-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.67rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      padding: 0 0.6rem;
+      margin-bottom: 0.45rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      flex: 1;
+    }
+
+    .nav-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.44rem 0.7rem;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.16s ease;
+    }
+
+    .nav-btn:hover {
+      background: var(--bg-card);
+      color: var(--text-main);
+    }
+
+    .nav-btn.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(167, 139, 250, 0.12));
+      border-color: var(--border-glow);
+      color: var(--text-main);
+      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.12);
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .cat-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .nav-count {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      padding: 0.08rem 0.42rem;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.13);
+      color: var(--text-muted);
+    }
+
+    .nav-btn.active .nav-count {
+      background: var(--accent-cyan);
+      color: #06101d;
+      font-weight: 700;
+    }
+
+    .sidebar-footer {
+      margin-top: 0.85rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.7rem;
+      color: var(--text-dim);
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .legend-row {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .badge-icon {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.63rem;
+      font-weight: 700;
+      padding: 0.1rem 0.36rem;
+      border-radius: 5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.2rem;
+    }
+    .badge-p {
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--accent-amber);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+    .badge-t {
+      background: rgba(16, 185, 129, 0.16);
+      color: var(--accent-emerald);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+    .badge-dsp {
+      background: rgba(255, 140, 26, 0.14);
+      color: var(--accent-orange);
+      border: 1px solid rgba(255, 140, 26, 0.38);
+    }
+
+    /* Right Main Content Area */
+    .main-area {
+      flex: 1;
+      min-width: 0;
+      padding: 1.4rem 2rem 3.5rem;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0.85rem;
+      z-index: 30;
+      background: var(--bg-panel);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 0.72rem 1.05rem;
+      margin-bottom: 1.65rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      max-width: 500px;
+    }
+
+    .search-wrap svg {
+      position: absolute;
+      left: 0.85rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-dim);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 0.52rem 0.9rem 0.52rem 2.35rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(15, 23, 42, 0.38);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.84rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    html.light .search-input {
+      background: rgba(241, 245, 249, 0.9);
+    }
+    .search-input:focus {
+      border-color: var(--accent-cyan);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .stat-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      background: rgba(148, 163, 184, 0.11);
+      padding: 0.36rem 0.68rem;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .icon-btn {
+      padding: 0.42rem 0.72rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.2s;
+    }
+    .icon-btn:hover {
+      border-color: var(--accent-cyan);
+    }
+
+    /* Section Header */
+    .category-section {
+      margin-bottom: 2.5rem;
+      scroll-margin-top: 5.5rem;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .section-title-group {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .section-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      font-size: 1.22rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .section-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* FX Grid & Cards */
+    .fx-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(390px, 1fr));
+      gap: 1rem;
+    }
+
+    .fx-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 1rem 1.1rem;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .fx-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 3px;
+      height: 100%;
+      background: var(--cat-color, var(--accent-cyan));
+      opacity: 0.88;
+    }
+
+    .fx-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-glow);
+      background: var(--bg-card-hover);
+    }
+
+    .fx-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .fx-name {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: -0.01em;
+    }
+
+    .fx-meta-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-shrink: 0;
+    }
+
+    .fx-model-tag {
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 0.13rem 0.46rem;
+      border-radius: 6px;
+      background: rgba(148, 163, 184, 0.13);
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .fx-dsp-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.71rem;
+      font-weight: 700;
+      color: var(--accent-orange);
+      background: rgba(255, 140, 26, 0.12);
+      border: 1px solid rgba(255, 140, 26, 0.34);
+      padding: 0.12rem 0.44rem;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .fx-summary {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 0.78rem;
+      line-height: 1.45;
+    }
+
+    /* Compact Parameter Table */
+    .param-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.75rem;
+    }
+
+    .param-table tr {
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .param-table td, .param-table th {
+      padding: 0.34rem 0.25rem;
+      vertical-align: middle;
+    }
+
+    .param-table th {
+      text-align: left;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-dim);
+      padding-bottom: 0.45rem;
+    }
+
+    .param-table th:last-child {
+      text-align: right;
+    }
+
+    .p-name {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+      color: var(--accent-cyan);
+      width: 22%;
+      white-space: nowrap;
+    }
+
+    .p-desc {
+      color: var(--text-muted);
+      width: 48%;
+      padding-right: 0.4rem !important;
+    }
+
+    .p-range {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      text-align: right;
+      color: var(--text-main);
+      width: 30%;
+      white-space: nowrap;
+    }
+
+    .range-pill {
+      display: inline-block;
+      padding: 0.1rem 0.38rem;
+      border-radius: 5px;
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px solid var(--border-subtle);
+    }
+    html.light .range-pill {
+      background: rgba(241, 245, 249, 0.95);
+    }
+
+    .mini-flag {
+      display: inline-block;
+      margin-left: 3px;
+      font-size: 0.64rem;
+      font-weight: 700;
+      padding: 0.04rem 0.28rem;
+      border-radius: 4px;
+    }
+    .flag-p {
+      background: rgba(245, 158, 11, 0.2);
+      color: var(--accent-amber);
+    }
+    .flag-t {
+      background: rgba(16, 185, 129, 0.2);
+      color: var(--accent-emerald);
+    }
+
+    /* Additional Tables Grid */
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 1.1rem;
+      margin-top: 0.75rem;
+    }
+
+    .ref-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 1.1rem 1.2rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .ref-box h4 {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88rem;
+      color: var(--accent-amber);
+      margin-bottom: 0.7rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+    }
+
+    @media (max-width: 960px) {
+      .sidebar {
+        position: fixed;
+        left: -100%;
+        transition: left 0.28s ease;
+        box-shadow: 20px 0 50px rgba(0, 0, 0, 0.65);
+      }
+      .sidebar.open {
+        left: 0;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .main-area {
+        padding: 1rem 1rem 3rem;
+      }
+      .fx-grid, .ref-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- LEFT SIDEBAR: CONTENTS -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-box">
+        <div class="brand-tag">
+          <span>ZOOM B6 DSP MANUAL</span>
+          <div class="eq-bars" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+        <div class="brand-title">
+          <span>FX &amp; Parameters</span>
+        </div>
+        <p class="brand-sub">E_B6_FX-list_2 &amp; DSP Load Reference</p>
+      </div>
+
+      <div class="contents-label">
+        <span>CONTENTS</span>
+        <span id="total-fx-badge">120 MODULES</span>
+      </div>
+
+      <ul class="nav-list" id="nav-list">
+        <!-- Populated dynamically by JS -->
+      </ul>
+
+      <div class="sidebar-footer">
+        <div class="legend-row">
+          <span class="badge-icon badge-dsp">DSP % = Beban Prosesor</span>
+          <span class="badge-icon">Bypass = 0%</span>
+        </div>
+        <div class="legend-row">
+          <span class="badge-icon badge-p">P = Pedal Control</span>
+          <span class="badge-icon badge-t">♪ = Tempo Sync</span>
+        </div>
+        <div>© 2021 ZOOM CORPORATION • Z2I-4452-02</div>
+      </div>
+    </aside>
+
+    <!-- RIGHT PANEL: COMPLETE FX, CABINET, PEDAL, SND-RTN, IR & ADDITIONAL TABLES -->
+    <main class="main-area">
+      <header class="topbar">
+        <button class="icon-btn mobile-menu-btn" id="menu-toggle" aria-label="Buka Daftar Contents">
+          ☰ Contents
+        </button>
+
+        <div class="search-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="search-input" class="search-input" placeholder="Cari efek, kabinet (SVT8x10, MkB2x8TW), parameter, atau DSP..." />
+        </div>
+
+        <div class="topbar-actions">
+          <span class="stat-pill" id="visible-count">Menampilkan 120 modul</span>
+          <button class="icon-btn" id="reset-filter-btn" title="Tampilkan Semua Kategori">Semua</button>
+          <button class="icon-btn" id="theme-toggle" title="Ganti Tema Studio">☀ / ☾</button>
+        </div>
+      </header>
+
+      <div id="content-container">
+        <!-- Rendered dynamically from complete PDF & DSP dataset -->
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const FX_CATALOG = [
+  {
+    "id": "dynamics",
+    "title": "DYNAMICS",
+    "color": "#38bdf8",
+    "subtitle": "Compressor, Limiter, Noise Reduction & Attack Shaper (Hal. 3–4)",
+    "items": [
+      {
+        "name": "SlowATTCK",
+        "tag": "Swell / Violin",
+        "dsp": "6%",
+        "desc": "Memperlambat attack tiap nada sehingga menghasilkan karakter permainan seperti gesekan biola.",
+        "params": [
+          [
+            "Time",
+            "Mengatur waktu kecepatan attack",
+            "1 – 50"
+          ],
+          [
+            "Curve",
+            "Mengatur kurva perubahan volume selama attack",
+            "0 – 10"
+          ],
+          [
+            "Tone",
+            "Mengatur karakter tone",
+            "0 – 100"
+          ],
+          [
+            "VOL",
+            "Mengatur volume output",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "ZNR",
+        "tag": "ZOOM Noise Reduction",
+        "dsp": "4%",
+        "desc": "Peredam noise khas ZOOM yang memotong noise saat jeda permainan tanpa memengaruhi tone asli.",
+        "params": [
+          [
+            "DETCT",
+            "Mengatur sumber deteksi sinyal kontrol",
+            "GTRIN, EFXIN"
+          ],
+          [
+            "Depth",
+            "Mengatur kedalaman peredaman noise",
+            "0 – 100"
+          ],
+          [
+            "THRSH",
+            "Mengatur sensitivitas ambang batas efek",
+            "0 – 100"
+          ],
+          [
+            "Decay",
+            "Mengatur kecepatan pelepasan (envelope release)",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "OptComp",
+        "tag": "Optical Compressor",
+        "dsp": "20%",
+        "desc": "Kompresor optik dengan respons kompresi yang halus dan musikal.",
+        "params": [
+          [
+            "Drive",
+            "Mengatur kedalaman kompresi",
+            "0 – 10"
+          ],
+          [
+            "Lo",
+            "Mengatur volume frekuensi rendah",
+            "0 – 100"
+          ],
+          [
+            "Hi",
+            "Mengatur volume frekuensi tinggi",
+            "0 – 100"
+          ],
+          [
+            "VOL",
+            "Mengatur volume output",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "BlackOpt",
+        "tag": "Demeter COMP-1",
+        "dsp": "20%",
+        "desc": "Simulasi Demeter COMP-1 Compulator dengan parameter tambahan untuk mengatur tone Low & High.",
+        "params": [
+          [
+            "Comp",
+            "Mengatur kedalaman kompresi",
+            "0 – 100"
+          ],
+          [
+            "Lo",
+            "Mengatur volume frekuensi rendah",
+            "0 – 100"
+          ],
+          [
+            "Hi",
+            "Mengatur volume frekuensi tinggi",
+            "0 – 100"
+          ],
+          [
+            "VOL",
+            "Mengatur volume output",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "LMT-76",
+        "tag": "UREI 1176LN",
+        "dsp": "22%",
+        "desc": "Simulasi limiter FET legendaris UREI 1176LN untuk menahan puncak sinyal di atas level referensi.",
+        "params": [
+          [
+            "Input",
+            "Mengatur level sinyal input",
+            "0 – 80"
+          ],
+          [
+            "Ratio",
+            "Mengatur rasio kompresi",
+            "4:1, 8:1, 12:1, 20:1"
+          ],
+          [
+            "REL",
+            "Waktu release limiter dalam menahan puncak sinyal",
+            "10 – 70"
+          ],
+          [
+            "Output",
+            "Mengatur level sinyal output",
+            "0 – 80"
+          ]
+        ]
+      },
+      {
+        "name": "160 Comp",
+        "tag": "dbx 160A Style",
+        "dsp": "21%",
+        "desc": "Kompresor punchy bergaya dbx 160A dengan pilihan kurva Soft dan Hard knee.",
+        "params": [
+          [
+            "THRSH",
+            "Mengatur ambang batas aktifnya efek kompresi",
+            "-60 – 0"
+          ],
+          [
+            "Ratio",
+            "Mengatur rasio kompresi",
+            "1.0 – 10.0"
+          ],
+          [
+            "Knee",
+            "Mengatur tipe knee kompresor",
+            "SOFT, HARD"
+          ],
+          [
+            "VOL",
+            "Mengatur volume output",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "DualComp",
+        "tag": "2-Band Compressor",
+        "dsp": "10%",
+        "desc": "Kompresor dual-band dengan pengaturan kompresi terpisah untuk rentang frekuensi rendah dan tinggi.",
+        "params": [
+          [
+            "FREQ",
+            "Titik frekuensi crossover antara Low dan High",
+            "300 – 1.5k"
+          ],
+          [
+            "LoCMP",
+            "Kedalaman kompresi pada rentang frekuensi rendah",
+            "0 – 50"
+          ],
+          [
+            "HiCMP",
+            "Kedalaman kompresi pada rentang frekuensi tinggi",
+            "0 – 50"
+          ],
+          [
+            "VOL",
+            "Mengatur volume output",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "MB Comp",
+        "tag": "MultiComp (MODE:MB)",
+        "dsp": "34%",
+        "desc": "Simulasi kompresor multi-band MultiComp (MODE:MB) dengan threshold terpisah untuk Low dan High.",
+        "params": [
+          [
+            "Comp",
+            "Mengatur kedalaman kompresi",
+            "0 – 100"
+          ],
+          [
+            "LoTHR",
+            "Ambang batas pemicu efek frekuensi rendah",
+            "0 – 100"
+          ],
+          [
+            "HiTHR",
+            "Ambang batas pemicu efek frekuensi tinggi",
+            "0 – 100"
+          ],
+          [
+            "VOL",
+            "Mengatur volume output",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "DYN Comp",
+        "tag": "MXR Dyna Comp",
+        "dsp": "7%",
+        "desc": "Simulasi MXR Dyna Comp dengan parameter tambahan untuk mengatur Tone dan kecepatan Attack.",
+        "params": [
+          [
+            "Sense",
+            "Mengatur sensitivitas efek kompresi",
+            "0 – 10"
+          ],
+          [
+            "ATTCK",
+            "Mengatur kecepatan attack kompresor",
+            "SLOW, FAST"
+          ],
+          [
+            "Tone",
+            "Mengatur warna tone",
+            "0 – 100"
+          ],
+          [
+            "VOL",
+            "Mengatur volume output",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "Glam Comp",
+        "tag": "Glamorous / Parallel",
+        "dsp": "23%",
+        "desc": "Kompresor berkarakter glamor (menekankan frekuensi tinggi & rendah) dengan mix suara asli.",
+        "params": [
+          [
+            "Comp",
+            "Mengatur kedalaman kompresi",
+            "0 – 100"
+          ],
+          [
+            "Shape",
+            "Menekankan frekuensi tinggi dan rendah",
+            "0 – 10"
+          ],
+          [
+            "VOL",
+            "Mengatur volume output",
+            "0 – 100"
+          ],
+          [
+            "DryMx",
+            "Mengatur volume suara asli (unaffected)",
+            "0 – 100"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "filter",
+    "title": "FILTER",
+    "color": "#fb923c",
+    "subtitle": "Sequence Filter, Envelope Wah, Graphic/Parametric EQ & Splitter (Hal. 4–6)",
+    "items": [
+      {
+        "name": "SeqFLTR",
+        "tag": "Z.Vex Seek-Wah",
+        "dsp": "11%",
+        "desc": "Filter sekuensial berpola ritmis dengan karakter khas Z.Vex Seek-Wah.",
+        "params": [
+          [
+            "Step",
+            "Mengatur jumlah langkah (step) sekuens",
+            "2 – 8"
+          ],
+          [
+            "PTTRN",
+            "Memilih pola ritme efek",
+            "1 – 8"
+          ],
+          [
+            "Speed",
+            "Mengatur kecepatan modulasi",
+            "1 – 50",
+            "T"
+          ],
+          [
+            "RESO",
+            "Mengatur resonansi efek",
+            "0 – 10"
+          ]
+        ]
+      },
+      {
+        "name": "EG FLTR",
+        "tag": "Footswitch Filter",
+        "dsp": "22%",
+        "desc": "Efek filter sapuan frekuensi yang dikendalikan langsung menggunakan footswitch.",
+        "params": [
+          [
+            "FREQ1",
+            "Frekuensi saat footswitch OFF",
+            "0 – 100"
+          ],
+          [
+            "FREQ2",
+            "Frekuensi saat footswitch ON",
+            "0 – 100"
+          ],
+          [
+            "RESO",
+            "Mengatur resonansi efek",
+            "0 – 100"
+          ],
+          [
+            "Type",
+            "Memilih tipe kurva filter",
+            "HPF2 – LPF4"
+          ],
+          [
+            "Speed",
+            "Mengatur kecepatan modulasi sapuan",
+            "0 – 100"
+          ],
+          [
+            "BAL",
+            "Balance antara suara asli dan efek",
+            "0 – 100"
+          ],
+          [
+            "VOL",
+            "Mengatur volume output",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "Exciter",
+        "tag": "Phase Exciter",
+        "dsp": "10%",
+        "desc": "Exciter fleksibel yang mengoreksi fasa frekuensi rendah dan tinggi untuk kejelasan suara.",
+        "params": [
+          [
+            "Bass",
+            "Jumlah koreksi fasa frekuensi rendah",
+            "0 – 100"
+          ],
+          [
+            "Treble",
+            "Jumlah koreksi fasa frekuensi tinggi",
+            "0 – 100"
+          ],
+          [
+            "VOL",
+            "Mengatur volume output",
+            "0 – 100"
+          ],
+          [
+            "ON/OFF",
+            "Mengatur fungsi tombol footswitch",
+            "LATCH, UnLATCH"
+          ]
+        ]
+      },
+      {
+        "name": "BassA-Wah",
+        "tag": "Bass Auto-Wah",
+        "dsp": "8%",
+        "desc": "Auto-wah khusus bass gitar dengan pengaturan campuran sinyal asli (Dry).",
+        "params": [
+          [
+            "Sense",
+            "Mengatur sensitivitas respons efek",
+            "-10 – -1, 1 – 10"
+          ],
+          [
+            "RESO",
+            "Mengatur resonansi wah",
+            "0 – 10"
+          ],
+          [
+            "Dry",
+            "Volume suara asli (unaffected)",
+            "0 – 100"
+          ],
+          [
+            "VOL",
+            "Mengatur volume output",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "Z Tron",
+        "tag": "Q-Tron LP Mode",
+        "dsp": "9%",
+        "desc": "Envelope filter funk klasik bergaya Q-Tron pada mode Low-Pass.",
+        "params": [
+          [
+            "Sense",
+            "Mengatur sensitivitas efek",
+            "-10 – -1, 1 – 10"
+          ],
+          [
+            "RESO",
+            "Mengatur resonansi filter",
+            "0 – 10"
+          ],
+          [
+            "Dry",
+            "Volume suara asli (unaffected)",
+            "0 – 100"
+          ],
+          [
+            "VOL",
+            "Mengatur volume output",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "A-Filter",
+        "tag": "Sharp Envelope",
+        "dsp": "9%",
+        "desc": "Filter resonansi dengan envelope tajam serta pilihan arah pergerakan sapuan.",
+        "params": [
+          [
+            "Mode",
+            "Arah pergerakan sapuan filter",
+            "UP, DOWN"
+          ],
+          [
+            "Sense",
+            "Mengatur sensitivitas efek",
+            "1 – 10"
+          ],
+          [
+            "Peak",
+            "Mengatur nilai Q (ketajaman) filter",
+            "0 – 10"
+          ],
+          [
+            "Dry",
+            "Volume suara asli (unaffected)",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "Bass Cry",
+        "tag": "Talking Modulator",
+        "dsp": "10%",
+        "desc": "Talking modulator berkarakter vokal yang dirancang khusus untuk rentang frekuensi bass.",
+        "params": [
+          [
+            "Range",
+            "Rentang frekuensi yang diproses efek",
+            "1 – 10"
+          ],
+          [
+            "RESO",
+            "Mengatur resonansi efek",
+            "0 – 10"
+          ],
+          [
+            "Sense",
+            "Mengatur sensitivitas efek",
+            "-10 – -1, 1 – 10"
+          ],
+          [
+            "BAL",
+            "Balance suara asli dan efek",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "BassGEQ",
+        "tag": "7-Band Mono GEQ",
+        "dsp": "8%",
+        "desc": "Equalizer grafis 7-band yang disesuaikan dengan pita frekuensi gitar bass.",
+        "params": [
+          [
+            "50",
+            "Boost atau cut pita 50 Hz",
+            "-12.0 – 12.0"
+          ],
+          [
+            "120",
+            "Boost atau cut pita 120 Hz",
+            "-12.0 – 12.0"
+          ],
+          [
+            "400",
+            "Boost atau cut pita 400 Hz",
+            "-12.0 – 12.0"
+          ],
+          [
+            "500",
+            "Boost atau cut pita 500 Hz",
+            "-12.0 – 12.0"
+          ],
+          [
+            "800",
+            "Boost atau cut pita 800 Hz",
+            "-12.0 – 12.0"
+          ],
+          [
+            "4.5k",
+            "Boost atau cut pita 4.5 kHz",
+            "-12.0 – 12.0"
+          ],
+          [
+            "10k",
+            "Boost atau cut pita 10 kHz",
+            "-12.0 – 12.0"
+          ],
+          [
+            "VOL",
+            "Mengatur volume output",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "St Ba GEQ",
+        "tag": "7-Band Stereo GEQ",
+        "dsp": "9%",
+        "desc": "Equalizer grafis stereo 7-band yang disesuaikan untuk frekuensi bass gitar.",
+        "params": [
+          [
+            "50",
+            "Boost atau cut pita 50 Hz",
+            "-12.0 – 12.0"
+          ],
+          [
+            "120",
+            "Boost atau cut pita 120 Hz",
+            "-12.0 – 12.0"
+          ],
+          [
+            "400",
+            "Boost atau cut pita 400 Hz",
+            "-12.0 – 12.0"
+          ],
+          [
+            "500",
+            "Boost atau cut pita 500 Hz",
+            "-12.0 – 12.0"
+          ],
+          [
+            "800",
+            "Boost atau cut pita 800 Hz",
+            "-12.0 – 12.0"
+          ],
+          [
+            "4.5k",
+            "Boost atau cut pita 4.5 kHz",
+            "-12.0 – 12.0"
+          ],
+          [
+            "10k",
+            "Boost atau cut pita 10 kHz",
+            "-12.0 – 12.0"
+          ],
+          [
+            "VOL",
+            "Mengatur volume output stereo",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "BassPEQ",
+        "tag": "1-Band Parametric",
+        "dsp": "4%",
+        "desc": "Equalizer parametrik 1-band presisi tinggi yang cocok untuk rentang frekuensi bass.",
+        "params": [
+          [
+            "FREQ",
+            "Mengatur frekuensi target equalizer",
+            "20 – 20k"
+          ],
+          [
+            "Q",
+            "Mengatur lebar Q equalizer",
+            "0.5 – 16.0"
+          ],
+          [
+            "Gain",
+            "Mengatur boost atau cut gain",
+            "-20.0 – 20.0"
+          ],
+          [
+            "VOL",
+            "Mengatur volume output",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "Splitter",
+        "tag": "2-Band Crossover",
+        "dsp": "5%",
+        "desc": "Membagi sinyal menjadi dua pita (Low dan High) sehingga rasio mix keduanya dapat diatur bebas.",
+        "params": [
+          [
+            "FREQ",
+            "Titik frekuensi crossover High/Low",
+            "80 – 2.5k"
+          ],
+          [
+            "Lo",
+            "Rasio mix pita frekuensi rendah",
+            "0 – 100"
+          ],
+          [
+            "Hi",
+            "Rasio mix pita frekuensi tinggi",
+            "0 – 100"
+          ],
+          [
+            "VOL",
+            "Mengatur volume output",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "Low EQ",
+        "tag": "Low Shelf / HPF",
+        "dsp": "7%",
+        "desc": "Equalizer khusus frekuensi rendah dengan pilihan mode Shelf atau High-Pass Filter.",
+        "params": [
+          [
+            "Type",
+            "Memilih tipe filter rendah",
+            "SHELF, HPF"
+          ],
+          [
+            "FREQ",
+            "Mengatur frekuensi kerja filter",
+            "20 – 640"
+          ],
+          [
+            "Gain",
+            "Mengatur gain (nonaktif saat mode HPF)",
+            "-12.0 – 12.0"
+          ],
+          [
+            "VOL",
+            "Mengatur volume output",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "High EQ",
+        "tag": "High Shelf / LPF",
+        "dsp": "3%",
+        "desc": "Equalizer khusus frekuensi tinggi dengan pilihan mode Shelf atau Low-Pass Filter.",
+        "params": [
+          [
+            "Type",
+            "Memilih tipe filter tinggi",
+            "SHELF, LPF"
+          ],
+          [
+            "FREQ",
+            "Mengatur frekuensi kerja filter",
+            "500 – 20k"
+          ],
+          [
+            "Gain",
+            "Mengatur gain (nonaktif saat mode LPF)",
+            "-12.0 – 12.0"
+          ],
+          [
+            "VOL",
+            "Mengatur volume output",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "EnvFilter",
+        "tag": "MXR Envelope Filter",
+        "dsp": "15%",
+        "desc": "Simulasi MXR Envelope Filter klasik yang merespons dinamika petikan.",
+        "params": [
+          [
+            "THRSH",
+            "Mengatur sensitivitas efek",
+            "0 – 100"
+          ],
+          [
+            "ATTCK",
+            "Mengatur kecepatan attack",
+            "0 – 100"
+          ],
+          [
+            "Mode",
+            "Arah pergerakan filter",
+            "UP, DOWN"
+          ],
+          [
+            "VOL",
+            "Mengatur volume output",
+            "0 – 100"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "drive",
+    "title": "DRIVE",
+    "color": "#f43f5e",
+    "subtitle": "Booster, Overdrive, Distortion & Fuzz Pedal Simulations (Hal. 6–7)",
+    "items": [
+      {
+        "name": "EP Stomp",
+        "tag": "Maestro Echoplex",
+        "dsp": "21%",
+        "desc": "Simulasi preamp Maestro Echoplex legendaris untuk dorongan gain yang hangat.",
+        "params": [
+          [
+            "Gain",
+            "Mengatur tingkat gain",
+            "0 – 100"
+          ],
+          [
+            "Bass",
+            "Volume frekuensi rendah",
+            "-10 – 10"
+          ],
+          [
+            "Treble",
+            "Volume frekuensi tinggi",
+            "-10 – 10"
+          ],
+          [
+            "VOL",
+            "Mengatur volume output",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "RC Boost",
+        "tag": "Clean to Light Drive",
+        "dsp": "21%",
+        "desc": "Booster serbaguna yang mencakup rentang suara dari clean boost hingga light overdrive.",
+        "params": [
+          [
+            "Gain",
+            "Mengatur tingkat gain",
+            "0 – 100"
+          ],
+          [
+            "Bass",
+            "Volume frekuensi rendah",
+            "0 – 100"
+          ],
+          [
+            "Treble",
+            "Volume frekuensi tinggi",
+            "0 – 100"
+          ],
+          [
+            "VOL",
+            "Mengatur volume output",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "NYC Muff",
+        "tag": "EHX Big Muff Pi",
+        "dsp": "21%",
+        "desc": "Simulasi Electro-Harmonix Big Muff Pi dengan parameter tambahan balance suara asli & distorsi.",
+        "params": [
+          [
+            "SUSTN",
+            "Mengatur tingkat gain/sustain",
+            "0 – 100"
+          ],
+          [
+            "Tone",
+            "Mengatur karakter tone",
+            "0 – 100"
+          ],
+          [
+            "BAL",
+            "Balance suara asli dan efek",
+            "0 – 100"
+          ],
+          [
+            "VOL",
+            "Mengatur volume output",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "TS+Boost",
+        "tag": "TS Drive + Booster",
+        "dsp": "19%",
+        "desc": "Menggabungkan sirkuit TS Drive dan Booster dalam satu modul dengan urutan koneksi yang dapat ditukar.",
+        "params": [
+          [
+            "Gain",
+            "Mengatur gain TS Drive",
+            "0 – 100"
+          ],
+          [
+            "Tone",
+            "Mengatur tone TS Drive",
+            "0 – 100"
+          ],
+          [
+            "VOL",
+            "Mengatur volume TS Drive",
+            "0 – 100"
+          ],
+          [
+            "Comp",
+            "Memilih tipe clipping TS Drive",
+            "0 – 2"
+          ],
+          [
+            "Boost",
+            "Mengatur gain Booster",
+            "0 – 100"
+          ],
+          [
+            "Bass",
+            "Volume frekuensi rendah Booster",
+            "0 – 100"
+          ],
+          [
+            "Treble",
+            "Volume frekuensi tinggi Booster",
+            "0 – 100"
+          ],
+          [
+            "Order",
+            "Urutan koneksi seri TS Drive & Booster",
+            "BOOST-OD, OD-BOOST"
+          ]
+        ]
+      },
+      {
+        "name": "Squeak",
+        "tag": "ProCo RAT",
+        "dsp": "16%",
+        "desc": "Simulasi distorsi ProCo RAT dengan tambahan kontrol mix level suara asli (DryMx).",
+        "params": [
+          [
+            "Gain",
+            "Mengatur tingkat distorsi",
+            "0 – 100"
+          ],
+          [
+            "FLTR",
+            "Mengatur tone/filter",
+            "0 – 100"
+          ],
+          [
+            "VOL",
+            "Mengatur volume output",
+            "0 – 100"
+          ],
+          [
+            "DryMx",
+            "Volume suara asli (unaffected)",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "Bass OD",
+        "tag": "BOSS ODB-3",
+        "dsp": "21%",
+        "desc": "Simulasi pedal overdrive bass klasik BOSS ODB-3.",
+        "params": [
+          [
+            "Gain",
+            "Mengatur tingkat overdrive",
+            "0 – 100"
+          ],
+          [
+            "Tone",
+            "Mengatur tone",
+            "0 – 100"
+          ],
+          [
+            "BAL",
+            "Balance suara asli dan efek",
+            "0 – 100"
+          ],
+          [
+            "VOL",
+            "Mengatur volume output",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "BassTsDRV",
+        "tag": "Ibanez TS808",
+        "dsp": "23%",
+        "desc": "Simulasi Ibanez TS808 dengan parameter tambahan untuk mengatur balance suara asli & distorsi.",
+        "params": [
+          [
+            "Gain",
+            "Mengatur tingkat overdrive",
+            "0 – 100"
+          ],
+          [
+            "Tone",
+            "Mengatur tone",
+            "0 – 100"
+          ],
+          [
+            "BAL",
+            "Balance suara asli dan efek",
+            "0 – 100"
+          ],
+          [
+            "VOL",
+            "Mengatur volume output",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "Dark OD",
+        "tag": "Darkglass B3K",
+        "dsp": "32%",
+        "desc": "Simulasi Darkglass Electronics Microtubes B3K dengan karakter overdrive modern yang agresif.",
+        "params": [
+          [
+            "Gain",
+            "Mengatur tingkat gain",
+            "0 – 100"
+          ],
+          [
+            "ATTCK",
+            "Mengatur karakter frekuensi tinggi",
+            "CUT, FLAT, BOOST"
+          ],
+          [
+            "Blend",
+            "Balance suara asli dan efek",
+            "0 – 100"
+          ],
+          [
+            "VOL",
+            "Mengatur volume output",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "BlueB BOD",
+        "tag": "Mad Professor BOD",
+        "dsp": "26%",
+        "desc": "Simulasi MAD PROFESSOR Blueberry Bass Overdrive dengan kontrol balance suara asli.",
+        "params": [
+          [
+            "Gain",
+            "Mengatur tingkat overdrive",
+            "0 – 100"
+          ],
+          [
+            "Nature",
+            "Mengatur karakter tone",
+            "0 – 100"
+          ],
+          [
+            "Blend",
+            "Balance suara asli dan efek",
+            "0 – 100"
+          ],
+          [
+            "VOL",
+            "Mengatur volume output",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "VooDoo-B",
+        "tag": "Roger Mayer Voodoo",
+        "dsp": "27%",
+        "desc": "Simulasi ROGER MAYER VOODOO-BASS dengan kontrol balance suara asli dan distorsi.",
+        "params": [
+          [
+            "Gain",
+            "Mengatur tingkat gain",
+            "0 – 100"
+          ],
+          [
+            "Tone",
+            "Mengatur tone",
+            "0 – 100"
+          ],
+          [
+            "Blend",
+            "Balance suara asli dan efek",
+            "0 – 100"
+          ],
+          [
+            "VOL",
+            "Mengatur volume output",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "BaFzSmile",
+        "tag": "FUZZ FACE",
+        "dsp": "18%",
+        "desc": "Simulasi FUZZ FACE klasik dengan parameter tambahan balance suara asli dan distorsi.",
+        "params": [
+          [
+            "Gain",
+            "Mengatur tingkat fuzz",
+            "0 – 100"
+          ],
+          [
+            "Tone",
+            "Mengatur tone",
+            "0 – 100"
+          ],
+          [
+            "BAL",
+            "Balance suara asli dan efek",
+            "0 – 100"
+          ],
+          [
+            "VOL",
+            "Mengatur volume output",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "BassMetal",
+        "tag": "BOSS Metal Zone",
+        "dsp": "20%",
+        "desc": "Simulasi BOSS Metal Zone dengan kontrol balance untuk mempertahankan low-end asli.",
+        "params": [
+          [
+            "Gain",
+            "Mengatur tingkat distorsi",
+            "0 – 100"
+          ],
+          [
+            "Tone",
+            "Mengatur tone",
+            "0 – 100"
+          ],
+          [
+            "BAL",
+            "Balance suara asli dan efek",
+            "0 – 100"
+          ],
+          [
+            "VOL",
+            "Mengatur volume output",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "BassOctFZ",
+        "tag": "Octave Up Fuzz",
+        "dsp": "30%",
+        "desc": "Efek fuzz agresif yang menambahkan nada satu oktaf di atas sinyal asli.",
+        "params": [
+          [
+            "Boost",
+            "Mengatur dorongan gain",
+            "0 – 100"
+          ],
+          [
+            "Tone",
+            "Mengatur tone",
+            "0 – 100"
+          ],
+          [
+            "Fuzz",
+            "Mengatur porsi fuzz dalam mix",
+            "0 – 100"
+          ],
+          [
+            "Dry",
+            "Volume suara asli (unaffected)",
+            "0 – 100"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "preamp",
+    "title": "PREAMP",
+    "color": "#f59e0b",
+    "subtitle": "DI Boxes, Studio Console Preamps & Modern Bass Preamps (Hal. 8–9)",
+    "items": [
+      {
+        "name": "Bass DRV",
+        "tag": "SansAmp Bass Driver",
+        "dsp": "18%",
+        "desc": "Simulasi preamp DI standar industri Tech 21 SansAmp BASS DRIVER DI.",
+        "params": [
+          [
+            "Bass",
+            "Volume frekuensi rendah",
+            "0 – 100"
+          ],
+          [
+            "Treble",
+            "Volume frekuensi tinggi",
+            "0 – 100"
+          ],
+          [
+            "PRSNC",
+            "Volume frekuensi super-tinggi",
+            "0 – 100"
+          ],
+          [
+            "Blend",
+            "Balance suara asli dan efek",
+            "0 – 100"
+          ],
+          [
+            "Gain",
+            "Mengatur tingkat gain",
+            "0 – 100"
+          ],
+          [
+            "VOL",
+            "Mengatur volume output",
+            "0 – 100"
+          ],
+          [
+            "MID-F",
+            "Frekuensi tengah mid-range",
+            "500, 1.0k"
+          ],
+          [
+            "MID",
+            "Volume frekuensi tengah",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "D.I Plus",
+        "tag": "MXR Bass D.I.+",
+        "dsp": "20%",
+        "desc": "Simulasi MXR Bass D.I.+ yang memiliki kanal Clean (dengan Color EQ) dan Distortion terpisah.",
+        "params": [
+          [
+            "Bass",
+            "Volume frekuensi rendah",
+            "0 – 100"
+          ],
+          [
+            "MID",
+            "Volume frekuensi tengah",
+            "0 – 100"
+          ],
+          [
+            "Treble",
+            "Volume frekuensi tinggi",
+            "0 – 100"
+          ],
+          [
+            "Color",
+            "Mengaktifkan preset EQ pada kanal clean",
+            "OFF, ON"
+          ],
+          [
+            "CHAN",
+            "Memilih kanal Clean atau Distortion",
+            "CLN, DIST"
+          ],
+          [
+            "Blend",
+            "Balance clean & efek pada kanal distorsi",
+            "0 – 100"
+          ],
+          [
+            "Gain",
+            "Mengatur gain kanal distorsi",
+            "0 – 100"
+          ],
+          [
+            "VOL",
+            "Mengatur volume output",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "Dark Pre",
+        "tag": "Darkglass B7K",
+        "dsp": "36%",
+        "desc": "Simulasi preamp Darkglass Electronics Microtubes B7K dengan 4-band EQ dan sakelar Boost.",
+        "params": [
+          [
+            "Bass",
+            "Volume frekuensi rendah",
+            "0 – 100"
+          ],
+          [
+            "L-MID",
+            "Volume frekuensi lower middle",
+            "0 – 100"
+          ],
+          [
+            "H-MID",
+            "Volume frekuensi higher middle",
+            "0 – 100"
+          ],
+          [
+            "Treble",
+            "Volume frekuensi tinggi",
+            "0 – 100"
+          ],
+          [
+            "Blend",
+            "Balance suara asli dan efek",
+            "0 – 100"
+          ],
+          [
+            "Gain",
+            "Mengatur tingkat gain",
+            "0 – 100"
+          ],
+          [
+            "VOL",
+            "Mengatur volume output",
+            "0 – 100"
+          ],
+          [
+            "Boost",
+            "Memilih pita frekuensi yang di-boost",
+            "OFF, LO, HI, LO+HI"
+          ]
+        ]
+      },
+      {
+        "name": "Bass BB",
+        "tag": "Xotic Bass BB",
+        "dsp": "21%",
+        "desc": "Simulasi preamp Xotic Bass BB yang hangat dan responsif.",
+        "params": [
+          [
+            "Gain",
+            "Mengatur tingkat gain",
+            "0 – 100"
+          ],
+          [
+            "Bass",
+            "Volume frekuensi rendah",
+            "-10 – 10"
+          ],
+          [
+            "Treble",
+            "Volume frekuensi tinggi",
+            "-10 – 10"
+          ],
+          [
+            "VOL",
+            "Mengatur volume output",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "DI-5",
+        "tag": "AVALON DESIGN U5",
+        "dsp": "30%",
+        "desc": "Simulasi preamp DI aktif Class-A AVALON DESIGN U5 dengan 6 kurva tone.",
+        "params": [
+          [
+            "Gain",
+            "Mengatur gain input",
+            "0 – 100"
+          ],
+          [
+            "Tone",
+            "Memilih kurva tone pasif",
+            "OFF, 1 – 6"
+          ],
+          [
+            "HiCut",
+            "Memotong frekuensi tinggi saat ON",
+            "OFF, ON"
+          ],
+          [
+            "VOL",
+            "Mengatur volume output",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "Bass Pre",
+        "tag": "3-Band Clean Pre",
+        "dsp": "29%",
+        "desc": "Model preamp bersih serbaguna dengan equalizer 3-band.",
+        "params": [
+          [
+            "Bass",
+            "Volume frekuensi rendah",
+            "0 – 10"
+          ],
+          [
+            "MID",
+            "Volume frekuensi tengah",
+            "-10 – 10"
+          ],
+          [
+            "Treble",
+            "Volume frekuensi tinggi",
+            "0 – 10"
+          ],
+          [
+            "VOL",
+            "Mengatur volume output",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "Pre1073",
+        "tag": "Neve 1073 Console",
+        "dsp": "33%",
+        "desc": "Simulasi mic preamp konsol vintage yang dikenal dengan karakter transformatornya.",
+        "params": [
+          [
+            "Gain",
+            "Mengatur gain input",
+            "20 – 50"
+          ],
+          [
+            "Bass-F",
+            "Frekuensi tengah low-range",
+            "55, 220"
+          ],
+          [
+            "Bass",
+            "Volume frekuensi rendah",
+            "-50 – 50"
+          ],
+          [
+            "MID-F",
+            "Frekuensi tengah mid-range",
+            "350 – 3.2K"
+          ],
+          [
+            "MID",
+            "Volume frekuensi tengah",
+            "-50 – 50"
+          ],
+          [
+            "TRBL-F",
+            "Frekuensi tengah high-range",
+            "10K, 16K"
+          ],
+          [
+            "Treble",
+            "Volume frekuensi tinggi",
+            "-50 – 50"
+          ],
+          [
+            "Vol",
+            "Mengatur volume output",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "SolidPre",
+        "tag": "SSL Solid-State",
+        "dsp": "27%",
+        "desc": "Simulasi mic preamp konsol solid-state dengan fitur kontrol harmonik (HMNCS).",
+        "params": [
+          [
+            "Gain",
+            "Mengatur tingkat gain",
+            "0 – 100"
+          ],
+          [
+            "HMNCS",
+            "Mengatur jumlah harmonik",
+            "0 – 100"
+          ],
+          [
+            "LoType",
+            "Tipe filter rentang rendah",
+            "SHELF, PEQ"
+          ],
+          [
+            "LoFREQ",
+            "Frekuensi tengah low-range",
+            "40 – 600"
+          ],
+          [
+            "Lo",
+            "Volume frekuensi rendah",
+            "-50 – 50"
+          ],
+          [
+            "HiFREQ",
+            "Frekuensi tengah high-range",
+            "1.5K – 22.0K"
+          ],
+          [
+            "Hi",
+            "Volume frekuensi tinggi",
+            "-50 – 50"
+          ],
+          [
+            "Vol",
+            "Mengatur volume output",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "Clear DRV",
+        "tag": "ZOOM Linear Phase",
+        "dsp": "33%",
+        "desc": "Preamp original ZOOM dengan Linear Phase EQ sehingga distorsi tetap jernih tanpa interferensi fasa saat di-mix.",
+        "params": [
+          [
+            "Bass",
+            "Volume frekuensi rendah",
+            "0 – 100"
+          ],
+          [
+            "MID-F",
+            "Frekuensi tengah mid-range",
+            "100 – 1.0K"
+          ],
+          [
+            "MID",
+            "Volume frekuensi tengah",
+            "0 – 100"
+          ],
+          [
+            "Treble",
+            "Volume frekuensi tinggi",
+            "0 – 100"
+          ],
+          [
+            "PRSNC",
+            "Volume frekuensi super-tinggi",
+            "0 – 100"
+          ],
+          [
+            "Blend",
+            "Balance suara asli dan efek",
+            "0 – 100"
+          ],
+          [
+            "Gain",
+            "Mengatur tingkat gain",
+            "0 – 100"
+          ],
+          [
+            "VOL",
+            "Mengatur volume output",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "SpLoPre",
+        "tag": "Super Low + Sub",
+        "dsp": "32%",
+        "desc": "Model preamp original ZOOM untuk menghasilkan frekuensi sub-rendah ekstrem dengan generator -1 oktaf.",
+        "params": [
+          [
+            "Gain",
+            "Mengatur gain & respons ENHNC",
+            "0 – 100"
+          ],
+          [
+            "ENHNC",
+            "Menekankan frekuensi rendah",
+            "0 – 100"
+          ],
+          [
+            "SUB",
+            "Volume nada 1 oktaf di bawah",
+            "0 – 100"
+          ],
+          [
+            "Lo",
+            "Volume frekuensi rendah",
+            "0 – 100"
+          ],
+          [
+            "Mid",
+            "Volume frekuensi tengah",
+            "0 – 100"
+          ],
+          [
+            "Hi",
+            "Volume frekuensi tinggi",
+            "0 – 100"
+          ],
+          [
+            "BAL",
+            "Balance suara asli dan efek",
+            "0 – 100"
+          ],
+          [
+            "VOL",
+            "Mengatur volume output",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "DjentPre",
+        "tag": "5+ String Split Drive",
+        "dsp": "27%",
+        "desc": "Menggabungkan low-end bebas distorsi dengan high-end terdistorsi ekstrem; ideal untuk bass 5-senar atau lebih.",
+        "params": [
+          [
+            "Bass",
+            "Volume frekuensi rendah",
+            "0 – 100"
+          ],
+          [
+            "L-MID",
+            "Volume frekuensi lower middle",
+            "0 – 100"
+          ],
+          [
+            "H-MID",
+            "Volume frekuensi higher middle",
+            "0 – 100"
+          ],
+          [
+            "Treble",
+            "Volume frekuensi tinggi",
+            "0 – 100"
+          ],
+          [
+            "Hi Bst",
+            "Boost ON/OFF pada frekuensi tinggi",
+            "OFF, ON"
+          ],
+          [
+            "LoCut",
+            "Frekuensi cut-off rentang rendah",
+            "OFF – 120"
+          ],
+          [
+            "Gain",
+            "Mengatur tingkat gain",
+            "0 – 100"
+          ],
+          [
+            "VOL",
+            "Mengatur volume output",
+            "0 – 100"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bass-amp",
+    "title": "BASS AMP",
+    "color": "#eab308",
+    "subtitle": "Iconic Tube & Solid-State Bass Amplifier Heads (Hal. 10–11)",
+    "items": [
+      {
+        "name": "AMPG SVT",
+        "tag": "Ampeg SVT",
+        "dsp": "25%",
+        "desc": "Simulasi kepala ampli tabung legendaris Ampeg SVT.",
+        "params": [
+          [
+            "Bass",
+            "Volume frekuensi rendah",
+            "-20.0 – 20.0"
+          ],
+          [
+            "MID-F",
+            "Frekuensi tengah mid-range",
+            "32 – 6.3k"
+          ],
+          [
+            "MID",
+            "Volume frekuensi tengah",
+            "-20.0 – 20.0"
+          ],
+          [
+            "Treble",
+            "Volume frekuensi tinggi",
+            "-20.0 – 20.0"
+          ],
+          [
+            "Gain",
+            "Mengatur gain",
+            "0 – 100"
+          ],
+          [
+            "Ultra",
+            "Menekankan frekuensi tinggi & rendah",
+            "OFF, LOW, HI, BOTH, CUT"
+          ],
+          [
+            "VOL",
+            "Mengatur volume output",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "BMAN100",
+        "tag": "Fender Bassman 100",
+        "dsp": "19%",
+        "desc": "Simulasi ampli tabung klasik Fender Bassman 100.",
+        "params": [
+          [
+            "Bass",
+            "Volume frekuensi rendah",
+            "10 – 100"
+          ],
+          [
+            "MID-F",
+            "Frekuensi tengah mid-range",
+            "32 – 6.3k"
+          ],
+          [
+            "MID",
+            "Volume frekuensi tengah",
+            "10 – 100"
+          ],
+          [
+            "Treble",
+            "Volume frekuensi tinggi",
+            "10 – 100"
+          ],
+          [
+            "Gain",
+            "Mengatur gain",
+            "10 – 100"
+          ],
+          [
+            "Deep",
+            "Mengatur karakter frekuensi rendah",
+            "OFF, ON"
+          ],
+          [
+            "VOL",
+            "Mengatur volume output",
+            "10 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "SMR400",
+        "tag": "SWR SM-400",
+        "dsp": "19%",
+        "desc": "Simulasi ampli hybrid SWR SM-400 dengan kontrol Aural Enhancer.",
+        "params": [
+          [
+            "Bass",
+            "Volume frekuensi rendah",
+            "-15.0 – 15.0"
+          ],
+          [
+            "MID-F",
+            "Frekuensi tengah mid-range",
+            "32 – 6.3k"
+          ],
+          [
+            "MID",
+            "Volume frekuensi tengah",
+            "-15.0 – 15.0"
+          ],
+          [
+            "Treble",
+            "Volume frekuensi tinggi",
+            "-15.0 – 15.0"
+          ],
+          [
+            "Gain",
+            "Mengatur gain",
+            "0 – 100"
+          ],
+          [
+            "ENHNC",
+            "Mengubah frekuensi & level sesuai posisi knob",
+            "0 – 100"
+          ],
+          [
+            "VOL",
+            "Mengatur volume output",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "AG 750",
+        "tag": "Aguilar DB 750",
+        "dsp": "27%",
+        "desc": "Simulasi ampli Aguilar DB 750 dengan sakelar Bright dan Deep.",
+        "params": [
+          [
+            "Bass",
+            "Volume frekuensi rendah",
+            "0 – 100"
+          ],
+          [
+            "MID",
+            "Volume frekuensi tengah",
+            "0 – 100"
+          ],
+          [
+            "Treble",
+            "Volume frekuensi tinggi",
+            "0 – 100"
+          ],
+          [
+            "Gain",
+            "Mengatur gain",
+            "0 – 100"
+          ],
+          [
+            "BRGHT",
+            "Mengatur karakter frekuensi tinggi",
+            "OFF, ON"
+          ],
+          [
+            "Deep",
+            "Mengatur karakter frekuensi rendah",
+            "OFF, ON"
+          ],
+          [
+            "VOL",
+            "Mengatur volume output",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "TE400SMX",
+        "tag": "Trace Elliot AH400SMX",
+        "dsp": "24%",
+        "desc": "Simulasi Trace Elliot AH400SMX dengan 3 preset gaya bermain dan Pre-Shape.",
+        "params": [
+          [
+            "Style",
+            "Tiga preset tone sesuai gaya main",
+            "PICK, SLAP, FINGER"
+          ],
+          [
+            "Bass",
+            "Volume frekuensi rendah",
+            "-15.0 – 15.0"
+          ],
+          [
+            "MID",
+            "Volume frekuensi tengah",
+            "-15.0 – 15.0"
+          ],
+          [
+            "Treble",
+            "Volume frekuensi tinggi",
+            "-15.0 – 15.0"
+          ],
+          [
+            "Gain",
+            "Mengatur gain",
+            "0 – 100"
+          ],
+          [
+            "Shape",
+            "Preset boost Low/High & cut Mid",
+            "OFF, 1, 2"
+          ],
+          [
+            "VOL",
+            "Mengatur volume output",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "AC 370",
+        "tag": "Acoustic 370",
+        "dsp": "29%",
+        "desc": "Simulasi amplifier bass solid-state vintage Acoustic 370.",
+        "params": [
+          [
+            "Bass",
+            "Volume frekuensi rendah",
+            "0 – 100"
+          ],
+          [
+            "MID-F",
+            "Frekuensi tengah mid-range",
+            "32 – 6.3k"
+          ],
+          [
+            "MID",
+            "Volume frekuensi tengah",
+            "0 – 100"
+          ],
+          [
+            "Treble",
+            "Volume frekuensi tinggi",
+            "0 – 100"
+          ],
+          [
+            "Gain",
+            "Mengatur gain",
+            "0 – 100"
+          ],
+          [
+            "BRGHT",
+            "Mengatur karakter frekuensi tinggi",
+            "OFF, ON"
+          ],
+          [
+            "VOL",
+            "Mengatur volume output",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "Mini MkB",
+        "tag": "Markbass MINIMARK 802",
+        "dsp": "25%",
+        "desc": "Simulasi amplifier bass Markbass MINIMARK 802 dengan filter VNTG dan Shape.",
+        "params": [
+          [
+            "Gain",
+            "Mengatur gain",
+            "0 – 100"
+          ],
+          [
+            "VNTG",
+            "Mengatur tone (Vintage Loudspeaker Emulator)",
+            "0 – 100"
+          ],
+          [
+            "Shape",
+            "Boost Low/High sambil memotong Mid",
+            "0 – 100"
+          ],
+          [
+            "VOL",
+            "Mengatur volume output",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "EBH360",
+        "tag": "EBS HD360",
+        "dsp": "31%",
+        "desc": "Simulasi amplifier bass EBS HD360 dengan kontrol Bright, Drive, dan Character.",
+        "params": [
+          [
+            "Bass",
+            "Volume frekuensi rendah",
+            "-10.0 – 10.0"
+          ],
+          [
+            "MID-F",
+            "Frekuensi tengah mid-range",
+            "32 – 6.3k"
+          ],
+          [
+            "MID",
+            "Volume frekuensi tengah",
+            "-10.0 – 10.0"
+          ],
+          [
+            "Treble",
+            "Volume frekuensi tinggi",
+            "-10.0 – 10.0"
+          ],
+          [
+            "BRGHT",
+            "Mengatur karakter frekuensi tinggi",
+            "0 – 100"
+          ],
+          [
+            "Drive",
+            "Mengatur tingkat gain/drive",
+            "0 – 100"
+          ],
+          [
+            "VOL",
+            "Mengatur volume output",
+            "0 – 100"
+          ],
+          [
+            "CHARA",
+            "Menekankan frekuensi tinggi & rendah",
+            "OFF, ON"
+          ]
+        ]
+      },
+      {
+        "name": "FlipTop",
+        "tag": "Ampeg B-15N",
+        "dsp": "23%",
+        "desc": "Simulasi amplifier tabung legendaris studio Ampeg B-15N.",
+        "params": [
+          [
+            "BRGHT",
+            "Mengatur karakter frekuensi tinggi",
+            "OFF, ON"
+          ],
+          [
+            "Treble",
+            "Volume frekuensi tinggi",
+            "-20.0 – 20.0"
+          ],
+          [
+            "MID",
+            "Volume frekuensi tengah",
+            "-20.0 – 20.0"
+          ],
+          [
+            "Bass",
+            "Volume frekuensi rendah",
+            "-20.0 – 20.0"
+          ],
+          [
+            "Gain",
+            "Mengatur gain",
+            "0 – 100"
+          ],
+          [
+            "Ultra",
+            "Menekankan frekuensi tinggi & rendah",
+            "OFF, HI, LOW, BOTH"
+          ],
+          [
+            "VOL",
+            "Mengatur volume output",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "SUN CB",
+        "tag": "70s Vintage Solid-State",
+        "dsp": "28%",
+        "desc": "Simulasi ampli solid-state vintage era 70-an dengan kanal Normal/Bright dan distorsi.",
+        "params": [
+          [
+            "Input",
+            "Memilih kanal input",
+            "NORMAL, BRIGHT"
+          ],
+          [
+            "Bass",
+            "Volume frekuensi rendah",
+            "0 – 100"
+          ],
+          [
+            "MID",
+            "Volume frekuensi tengah",
+            "0 – 100"
+          ],
+          [
+            "Treble",
+            "Volume frekuensi tinggi",
+            "0 – 100"
+          ],
+          [
+            "Dist",
+            "Mengatur gain (set OFF untuk kanal clean)",
+            "OFF – 100"
+          ],
+          [
+            "Color",
+            "Mengatur karakter frekuensi tinggi",
+            "OFF – 100"
+          ],
+          [
+            "Hi Bst",
+            "Boost ON/OFF pada frekuensi tinggi",
+            "OFF, ON"
+          ],
+          [
+            "VOL",
+            "Mengatur volume output",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "Monotone",
+        "tag": "Solid-State Jazz Combo",
+        "dsp": "21%",
+        "desc": "Simulasi ampli combo solid-state yang bulat dan sangat cocok untuk musik jazz.",
+        "params": [
+          [
+            "Bass",
+            "Volume frekuensi rendah",
+            "0 – 100"
+          ],
+          [
+            "MID",
+            "Volume frekuensi tengah",
+            "0 – 100"
+          ],
+          [
+            "Treble",
+            "Volume frekuensi tinggi",
+            "0 – 100"
+          ],
+          [
+            "PRSNC",
+            "Volume frekuensi super-tinggi",
+            "0 – 100"
+          ],
+          [
+            "MODE",
+            "Mengatur voicing karakter tone",
+            "DARK, NORMAL, BRIGHT"
+          ],
+          [
+            "VOL",
+            "Mengatur volume output",
+            "0 – 100"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cabinet",
+    "title": "CABINET",
+    "color": "#84cc16",
+    "subtitle": "12 Bass Speaker Cabinet Models — Individual Speaker & Mic Simulations (Hal. 12–13)",
+    "items": [
+      {
+        "name": "SVT8x10",
+        "tag": "Ampeg SVT-810E (8×10 in)",
+        "dsp": "13%",
+        "desc": "Simulasi kabinet Ampeg SVT-810E yang dilengkapi delapan speaker berukuran 10 inci (8×10\").",
+        "params": [
+          [
+            "DYN20",
+            "Mengatur volume mikrofon Electro-Voice RE-20",
+            "0 – 100"
+          ],
+          [
+            "DYN57",
+            "Mengatur volume mikrofon Shure SM57",
+            "0 – 100"
+          ],
+          [
+            "Bottom",
+            "Mengatur volume frekuensi rendah",
+            "0 – 100"
+          ],
+          [
+            "BAL",
+            "Balance antara suara asli dan efek kabinet",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "SVT4x10TW",
+        "tag": "Ampeg SVT-410HLF (4×10 in + TW)",
+        "dsp": "13%",
+        "desc": "Simulasi kabinet SVT-410HLF dengan empat speaker 10 inci (4×10\") dan sebuah tweeter.",
+        "params": [
+          [
+            "DYN20",
+            "Mengatur volume mikrofon Electro-Voice RE-20",
+            "0 – 100"
+          ],
+          [
+            "DYN57",
+            "Mengatur volume suara tweeter yang ditangkap Shure SM57",
+            "0 – 100"
+          ],
+          [
+            "Bottom",
+            "Mengatur volume frekuensi rendah",
+            "0 – 100"
+          ],
+          [
+            "BAL",
+            "Balance antara suara asli dan efek kabinet",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "FD-B4x12",
+        "tag": "Fender Bassman 100 (4×12 in)",
+        "dsp": "13%",
+        "desc": "Simulasi kabinet Fender Bassman 100 yang dilengkapi empat speaker 12 inci (4×12\").",
+        "params": [
+          [
+            "DYN20",
+            "Mengatur volume mikrofon Electro-Voice RE-20",
+            "0 – 100"
+          ],
+          [
+            "DYN57",
+            "Mengatur volume mikrofon Shure SM57",
+            "0 – 100"
+          ],
+          [
+            "Bottom",
+            "Mengatur volume frekuensi rendah",
+            "0 – 100"
+          ],
+          [
+            "BAL",
+            "Balance antara suara asli dan efek kabinet",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "SMR4x10TW",
+        "tag": "SWR GOLIATH (4×10 in + TW)",
+        "dsp": "13%",
+        "desc": "Simulasi kabinet SWR GOLIATH dengan empat speaker 10 inci (4×10\") dan sebuah tweeter.",
+        "params": [
+          [
+            "DYN20",
+            "Mengatur volume mikrofon Electro-Voice RE-20",
+            "0 – 100"
+          ],
+          [
+            "DYN57",
+            "Mengatur volume suara tweeter yang ditangkap Shure SM57",
+            "0 – 100"
+          ],
+          [
+            "Bottom",
+            "Mengatur volume frekuensi rendah",
+            "0 – 100"
+          ],
+          [
+            "BAL",
+            "Balance antara suara asli dan efek kabinet",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "AG4x10TW",
+        "tag": "Aguilar GS410 (4×10 in + TW)",
+        "dsp": "13%",
+        "desc": "Simulasi kabinet Aguilar GS410 dengan empat speaker 10 inci (4×10\") dan sebuah tweeter.",
+        "params": [
+          [
+            "DYN20",
+            "Mengatur volume mikrofon Electro-Voice RE-20",
+            "0 – 100"
+          ],
+          [
+            "DYN57",
+            "Mengatur volume suara tweeter yang ditangkap Shure SM57",
+            "0 – 100"
+          ],
+          [
+            "Bottom",
+            "Mengatur volume frekuensi rendah",
+            "0 – 100"
+          ],
+          [
+            "BAL",
+            "Balance antara suara asli dan efek kabinet",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "TE4x10",
+        "tag": "TRACE ELLIOT 1048 (4×10 in)",
+        "dsp": "13%",
+        "desc": "Simulasi kabinet TRACE ELLIOT 1048 yang dilengkapi empat speaker 10 inci (4×10\").",
+        "params": [
+          [
+            "DYN20",
+            "Mengatur volume mikrofon Electro-Voice RE-20",
+            "0 – 100"
+          ],
+          [
+            "DYN57",
+            "Mengatur volume mikrofon Shure SM57",
+            "0 – 100"
+          ],
+          [
+            "Bottom",
+            "Mengatur volume frekuensi rendah",
+            "0 – 100"
+          ],
+          [
+            "BAL",
+            "Balance antara suara asli dan efek kabinet",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "AC1x18",
+        "tag": "Acoustic 301 (1×18 in)",
+        "dsp": "13%",
+        "desc": "Simulasi kabinet Acoustic 301 dengan satu speaker besar berukuran 18 inci (1×18\").",
+        "params": [
+          [
+            "DYN20",
+            "Mengatur volume mikrofon Electro-Voice RE-20",
+            "0 – 100"
+          ],
+          [
+            "DYN57",
+            "Mengatur volume mikrofon Shure SM57",
+            "0 – 100"
+          ],
+          [
+            "Bottom",
+            "Mengatur volume frekuensi rendah",
+            "0 – 100"
+          ],
+          [
+            "BAL",
+            "Balance antara suara asli dan efek kabinet",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "MkB2x8TW",
+        "tag": "Markbass MINIMARK 802 (2×8 in + TW)",
+        "dsp": "15%",
+        "desc": "Simulasi kabinet Markbass MINIMARK 802 dengan dua speaker 8 inci (2×8\") dan sebuah tweeter.",
+        "params": [
+          [
+            "DYN20",
+            "Mengatur volume mikrofon Electro-Voice RE-20",
+            "0 – 100"
+          ],
+          [
+            "DYN57",
+            "Mengatur volume suara tweeter yang ditangkap Shure SM57",
+            "0 – 100"
+          ],
+          [
+            "Bottom",
+            "Mengatur volume frekuensi rendah",
+            "0 – 100"
+          ],
+          [
+            "BAL",
+            "Balance antara suara asli dan efek kabinet",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "EB4x10TW",
+        "tag": "EBS ProLine 410 (4×10 in + TW)",
+        "dsp": "13%",
+        "desc": "Simulasi kabinet EBS ProLine 410 dengan empat speaker 10 inci (4×10\") dan sebuah tweeter.",
+        "params": [
+          [
+            "DYN20",
+            "Mengatur volume mikrofon Electro-Voice RE-20",
+            "0 – 100"
+          ],
+          [
+            "DYN57",
+            "Mengatur volume suara tweeter yang ditangkap Shure SM57",
+            "0 – 100"
+          ],
+          [
+            "Bottom",
+            "Mengatur volume frekuensi rendah",
+            "0 – 100"
+          ],
+          [
+            "BAL",
+            "Balance antara suara asli dan efek kabinet",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "AM1x15",
+        "tag": "Ampeg B-15N (1×15 in)",
+        "dsp": "13%",
+        "desc": "Simulasi kabinet Ampeg B-15N dengan satu speaker berukuran 15 inci (1×15\").",
+        "params": [
+          [
+            "DYN20",
+            "Mengatur volume mikrofon Electro-Voice RE-20",
+            "0 – 100"
+          ],
+          [
+            "DYN57",
+            "Mengatur volume mikrofon Shure SM57",
+            "0 – 100"
+          ],
+          [
+            "Bottom",
+            "Mengatur volume frekuensi rendah",
+            "0 – 100"
+          ],
+          [
+            "BAL",
+            "Balance antara suara asli dan efek kabinet",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "SN2x15",
+        "tag": "70s Solid-State Cab (2×15 in)",
+        "dsp": "13%",
+        "desc": "Simulasi kabinet ampli solid-state vintage era 70-an dengan dua speaker 15 inci (2×15\").",
+        "params": [
+          [
+            "DYN20",
+            "Mengatur volume mikrofon Electro-Voice RE-20",
+            "0 – 100"
+          ],
+          [
+            "DYN57",
+            "Mengatur volume mikrofon Shure SM57",
+            "0 – 100"
+          ],
+          [
+            "Bottom",
+            "Mengatur volume frekuensi rendah",
+            "0 – 100"
+          ],
+          [
+            "BAL",
+            "Balance antara suara asli dan efek kabinet",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "MT1x15",
+        "tag": "Solid-State Jazz Combo (1×15 in)",
+        "dsp": "13%",
+        "desc": "Simulasi kabinet ampli combo solid-state dengan satu speaker 15 inci (1×15\") yang sangat cocok untuk jazz.",
+        "params": [
+          [
+            "DYN20",
+            "Mengatur volume mikrofon Electro-Voice RE-20",
+            "0 – 100"
+          ],
+          [
+            "DYN57",
+            "Mengatur volume mikrofon Shure SM57",
+            "0 – 100"
+          ],
+          [
+            "Bottom",
+            "Mengatur volume frekuensi rendah",
+            "0 – 100"
+          ],
+          [
+            "BAL",
+            "Balance antara suara asli dan efek kabinet",
+            "0 – 100"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "modulation",
+    "title": "MODULATION",
+    "color": "#06b6d4",
+    "subtitle": "Tremolo, Phaser, Chorus, Flanger, Octaver, Pitch Shifter & Detune (Hal. 13–15)",
+    "items": [
+      {
+        "name": "Tremolo",
+        "tag": "Amplitude Modulation",
+        "dsp": "10%",
+        "desc": "Memvariasikan level volume secara berkala sesuai bentuk gelombang modulasi.",
+        "params": [
+          [
+            "Wave",
+            "Memilih bentuk gelombang modulasi",
+            "TRI, TUBE, SQR"
+          ],
+          [
+            "Depth",
+            "Mengatur kedalaman modulasi",
+            "0 – 100"
+          ],
+          [
+            "Rate",
+            "Mengatur kecepatan modulasi",
+            "0 – 100",
+            "T"
+          ],
+          [
+            "VOL",
+            "Mengatur volume output",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "Phaser",
+        "tag": "4/8-Stage Phaser",
+        "dsp": "8%",
+        "desc": "Menambahkan variasi pergeseran fasa (phasing) pada suara.",
+        "params": [
+          [
+            "Color",
+            "Memilih karakter/stage phaser",
+            "4 STG, 8 STG, INV 4, INV 8"
+          ],
+          [
+            "Depth",
+            "Mengatur kedalaman modulasi",
+            "0 – 100"
+          ],
+          [
+            "Rate",
+            "Mengatur kecepatan modulasi",
+            "1 – 50",
+            "T"
+          ],
+          [
+            "RESO",
+            "Mengatur resonansi efek",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "TheVibe",
+        "tag": "Uni-Vibe Undulation",
+        "dsp": "12%",
+        "desc": "Efek vibe dengan undulasi gelombang khas serta pilihan mode Vibrato atau Chorus.",
+        "params": [
+          [
+            "Speed",
+            "Mengatur kecepatan modulasi",
+            "0 – 50"
+          ],
+          [
+            "Depth",
+            "Mengatur kedalaman modulasi",
+            "0 – 100"
+          ],
+          [
+            "Mode",
+            "Memilih mode vibrato atau chorus",
+            "VIBRT, CHORS"
+          ],
+          [
+            "VOL",
+            "Mengatur volume output",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "PitchSHFT",
+        "tag": "Chromatic Pitch Shifter",
+        "dsp": "8%",
+        "desc": "Menggeser pitch naik atau turun; memilih '0' menghasilkan efek detuning.",
+        "params": [
+          [
+            "Shift",
+            "Pergeseran pitch dalam semitone",
+            "-12 – 12, 24"
+          ],
+          [
+            "Fine",
+            "Penyesuaian halus dalam Cent (1/100 semitone)",
+            "-25 – 25"
+          ],
+          [
+            "Tone",
+            "Mengatur karakter tone",
+            "0 – 10"
+          ],
+          [
+            "BAL",
+            "Balance antara suara asli dan efek",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "HPS",
+        "tag": "Intelligent Harmonizer",
+        "dsp": "8%",
+        "desc": "Pitch shifter cerdas yang menghasilkan suara harmoni mengikuti pengaturan Scale dan Key.",
+        "params": [
+          [
+            "Scale",
+            "Interval pitch harmoni (lihat Table 1)",
+            "-6, -5, -4, -3, -m, m, 3, 4, 5, 6"
+          ],
+          [
+            "Key",
+            "Nada dasar (tonic) tangga nada",
+            "C, C#, D, D#, E, F, F#, G, G#, A, A#, B"
+          ],
+          [
+            "Tone",
+            "Mengatur karakter tone",
+            "0 – 10"
+          ],
+          [
+            "Mix",
+            "Porsi suara efek yang dicampur",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "Kick FLNG",
+        "tag": "Footswitch Flanger",
+        "dsp": "9%",
+        "desc": "Flanger ekspresif yang dikendalikan langsung menggunakan footswitch.",
+        "params": [
+          [
+            "PreD",
+            "Mengatur waktu pre-delay efek",
+            "0 – 100"
+          ],
+          [
+            "Depth",
+            "Mengatur kedalaman modulasi",
+            "0 – 100"
+          ],
+          [
+            "Rate",
+            "Mengatur kecepatan modulasi",
+            "0 – 100"
+          ],
+          [
+            "ON/OFF",
+            "Mengatur fungsi tombol footswitch",
+            "LATCH, UnLATCH"
+          ],
+          [
+            "RESO",
+            "Mengatur resonansi efek",
+            "0 – 100"
+          ],
+          [
+            "Mix",
+            "Porsi suara efek yang dicampur",
+            "0 – 100"
+          ],
+          [
+            "RST-F",
+            "Mengatur frekuensi reset LFO",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "CloneCho",
+        "tag": "EHX Small Clone",
+        "dsp": "14%",
+        "desc": "Simulasi suara chorus analog hangat dari Electro-Harmonix Small Clone.",
+        "params": [
+          [
+            "Depth",
+            "Memilih kedalaman modulasi",
+            "1, 2"
+          ],
+          [
+            "Rate",
+            "Mengatur kecepatan modulasi",
+            "0 – 100"
+          ],
+          [
+            "Tone",
+            "Mengatur karakter tone",
+            "0 – 100"
+          ],
+          [
+            "Mix",
+            "Porsi suara efek yang dicampur",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "SuperCho",
+        "tag": "BOSS CH-1 SUPER CHORUS",
+        "dsp": "11%",
+        "desc": "Simulasi suara pedal BOSS CH-1 SUPER CHORUS yang jernih.",
+        "params": [
+          [
+            "Depth",
+            "Mengatur kedalaman modulasi",
+            "0 – 100"
+          ],
+          [
+            "Rate",
+            "Mengatur kecepatan modulasi",
+            "0 – 100"
+          ],
+          [
+            "Tone",
+            "Mengatur karakter tone",
+            "0 – 100"
+          ],
+          [
+            "Mix",
+            "Porsi suara efek yang dicampur",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "CoronaTri",
+        "tag": "TC Electronic CORONA",
+        "dsp": "35%",
+        "desc": "Simulasi TC Electronic CORONA Tri-Chorus yang lebar dan kaya.",
+        "params": [
+          [
+            "Depth",
+            "Mengatur kedalaman modulasi",
+            "0 – 100"
+          ],
+          [
+            "Speed",
+            "Mengatur kecepatan modulasi",
+            "0 – 100"
+          ],
+          [
+            "Tone",
+            "Mengatur karakter tone",
+            "0 – 100"
+          ],
+          [
+            "Mix",
+            "Porsi suara efek yang dicampur",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "BassStCho",
+        "tag": "Bass Stereo Chorus",
+        "dsp": "9%",
+        "desc": "Chorus stereo khusus bass dengan kualitas suara jernih dan filter LoCut.",
+        "params": [
+          [
+            "Depth",
+            "Mengatur kedalaman modulasi",
+            "0 – 100"
+          ],
+          [
+            "Rate",
+            "Mengatur kecepatan modulasi",
+            "1 – 50"
+          ],
+          [
+            "LoCut",
+            "Frekuensi cut-off rendah pada suara efek",
+            "OFF, 60 – 800"
+          ],
+          [
+            "Mix",
+            "Porsi suara efek yang dicampur",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "BaVinFLNG",
+        "tag": "MXR M-117R Analog Flanger",
+        "dsp": "9%",
+        "desc": "Flanger analog menyerupai MXR M-117R dengan tambahan parameter LoCut untuk menjaga nada rendah.",
+        "params": [
+          [
+            "Depth",
+            "Mengatur kedalaman modulasi",
+            "0 – 100"
+          ],
+          [
+            "Rate",
+            "Mengatur kecepatan modulasi",
+            "0 – 50",
+            "T"
+          ],
+          [
+            "RESO",
+            "Mengatur resonansi efek",
+            "-10 – 10"
+          ],
+          [
+            "LoCut",
+            "Frekuensi cut-off rendah pada suara efek",
+            "OFF, 60 – 800"
+          ]
+        ]
+      },
+      {
+        "name": "Ba Octave",
+        "tag": "Sub-Octave Generator",
+        "dsp": "9%",
+        "desc": "Menambahkan komponen suara satu oktaf di bawah suara asli dengan EQ Low & High.",
+        "params": [
+          [
+            "Oct",
+            "Level suara satu oktaf di bawah",
+            "0 – 100"
+          ],
+          [
+            "Lo",
+            "Volume frekuensi rendah",
+            "0 – 10"
+          ],
+          [
+            "Hi",
+            "Volume frekuensi tinggi",
+            "0 – 10"
+          ],
+          [
+            "Dry",
+            "Volume suara asli (unaffected)",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "Ba AnaOct",
+        "tag": "Analog Dual Octaver",
+        "dsp": "30%",
+        "desc": "Simulasi octaver analog (1 & 2 oktaf di bawah) dengan modulasi untuk kedalaman ekstra.",
+        "params": [
+          [
+            "OCT1",
+            "Level suara satu oktaf di bawah",
+            "0 – 100"
+          ],
+          [
+            "OCT2",
+            "Level suara dua oktaf di bawah",
+            "0 – 100"
+          ],
+          [
+            "MOD",
+            "Kedalaman modulasi pada nada oktaf bawah",
+            "0 – 100"
+          ],
+          [
+            "Dry",
+            "Volume suara asli (unaffected)",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "Ba Detune",
+        "tag": "Natural Bass Detune",
+        "dsp": "21%",
+        "desc": "Mencampur sedikit sinyal pitch-shifted dengan suara asli untuk menghasilkan efek chorus bass alami.",
+        "params": [
+          [
+            "Cent",
+            "Pergeseran halus dalam Cent (1/100 semitone)",
+            "-50 – 50"
+          ],
+          [
+            "PreD",
+            "Waktu pre-delay suara efek",
+            "0 – 50"
+          ],
+          [
+            "Tone",
+            "Mengatur karakter tone",
+            "0 – 10"
+          ],
+          [
+            "Mix",
+            "Porsi suara efek yang dicampur",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "BaMnPitch",
+        "tag": "Monophonic Bass Shifter",
+        "dsp": "20%",
+        "desc": "Pitch shifter yang dirancang khusus untuk permainan satu nada (single-note) di rentang frekuensi bass.",
+        "params": [
+          [
+            "Shift",
+            "Pergeseran pitch dalam semitone (0 = detune)",
+            "-12 – 12, 24"
+          ],
+          [
+            "Fine",
+            "Penyesuaian halus dalam Cent (1/100 semitone)",
+            "-25 – 25"
+          ],
+          [
+            "Tone",
+            "Mengatur karakter tone",
+            "0 – 10"
+          ],
+          [
+            "BAL",
+            "Balance antara suara asli dan efek",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "BaPlShift",
+        "tag": "Polyphonic Bass Shifter",
+        "dsp": "35%",
+        "desc": "Pitch shifter untuk bass yang mendukung permainan akor (chord playing).",
+        "params": [
+          [
+            "Shift",
+            "Pergeseran pitch dalam semitone",
+            "-24 – 12"
+          ],
+          [
+            "Tone",
+            "Mengatur karakter tone",
+            "0 – 100"
+          ],
+          [
+            "Wet",
+            "Porsi suara efek dalam mix",
+            "0 – 100"
+          ],
+          [
+            "Dry",
+            "Porsi suara asli dalam mix",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "BassPhase",
+        "tag": "Bass Phaser",
+        "dsp": "15%",
+        "desc": "Phaser yang ditala khusus agar optimal untuk frekuensi bass.",
+        "params": [
+          [
+            "Color",
+            "Memilih warna suara phaser",
+            "1, 2"
+          ],
+          [
+            "Depth",
+            "Mengatur kedalaman modulasi",
+            "0 – 100"
+          ],
+          [
+            "Rate",
+            "Mengatur kecepatan modulasi",
+            "0 – 100"
+          ],
+          [
+            "RESO",
+            "Mengatur resonansi efek",
+            "0 – 100"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sfx",
+    "title": "SFX",
+    "color": "#ec4899",
+    "subtitle": "Special Sound Effects, Bass Synthesizers, Fretless Simulator & Jet Phaser (Hal. 16)",
+    "items": [
+      {
+        "name": "Bomber",
+        "tag": "Explosion Generator",
+        "dsp": "11%",
+        "desc": "Menghasilkan efek suara ledakan dramatis melalui pemicu footswitch.",
+        "params": [
+          [
+            "Decay",
+            "Mengatur panjang durasi suara ledakan",
+            "1 – 100"
+          ],
+          [
+            "Tone",
+            "Mengatur karakter tone",
+            "0 – 10"
+          ],
+          [
+            "Mix",
+            "Porsi suara efek yang dicampur",
+            "0 – 100"
+          ],
+          [
+            "ON/OFF",
+            "Mengatur fungsi tombol footswitch",
+            "LATCH, TRGGR"
+          ]
+        ]
+      },
+      {
+        "name": "LoopRoll",
+        "tag": "Sample & Hold Roll",
+        "dsp": "5%",
+        "desc": "Memungkinkan penggunaan footswitch untuk mencuplik (sample) dan menahan (hold) permainan.",
+        "params": [
+          [
+            "Time",
+            "Mengatur waktu durasi loop",
+            "10 – 4000",
+            "T"
+          ],
+          [
+            "Duty",
+            "Mengatur rasio waktu bunyi sample-and-hold",
+            "25 – 100"
+          ],
+          [
+            "BAL",
+            "Balance antara suara asli dan efek",
+            "0 – 100"
+          ],
+          [
+            "ON/OFF",
+            "Mengatur fungsi tombol footswitch",
+            "LATCH, UnLATCH"
+          ]
+        ]
+      },
+      {
+        "name": "BaStdSyn",
+        "tag": "ZOOM Bass Synth",
+        "dsp": "38%",
+        "desc": "Suara synthesizer bass original buatan ZOOM dengan modulasi filter dan sub-oktaf.",
+        "params": [
+          [
+            "Mode",
+            "Arah pergerakan filter",
+            "UP, DOWN"
+          ],
+          [
+            "Sense",
+            "Sensitivitas deteksi trigger",
+            "0 – 100"
+          ],
+          [
+            "ATTCK",
+            "Mengatur kecepatan attack",
+            "0 – 100"
+          ],
+          [
+            "Range",
+            "Jumlah modulasi frekuensi cut-off",
+            "0 – 100"
+          ],
+          [
+            "RESO",
+            "Mengatur resonansi efek",
+            "0 – 100"
+          ],
+          [
+            "Oct",
+            "Level komponen suara satu oktaf di bawah",
+            "0 – 100"
+          ],
+          [
+            "BAL",
+            "Balance antara suara asli dan efek",
+            "0 – 100"
+          ],
+          [
+            "VOL",
+            "Mengatur volume output",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "BaSynTlk",
+        "tag": "Talking Vowel Synth",
+        "dsp": "45%",
+        "desc": "Synthesizer bass yang menghasilkan karakter suara mirip talking modulator huruf vokal.",
+        "params": [
+          [
+            "Type",
+            "Memilih variasi huruf vokal",
+            "IA, UE, UA, OA"
+          ],
+          [
+            "Sense",
+            "Sensitivitas deteksi trigger",
+            "0 – 100"
+          ],
+          [
+            "ATTCK",
+            "Mengatur kecepatan attack",
+            "0 – 100"
+          ],
+          [
+            "RESO",
+            "Mengatur resonansi efek",
+            "0 – 100"
+          ],
+          [
+            "Tone",
+            "Mengatur karakter tone",
+            "0 – 10"
+          ],
+          [
+            "Oct",
+            "Level komponen suara satu oktaf di bawah",
+            "0 – 100"
+          ],
+          [
+            "BAL",
+            "Balance antara suara asli dan efek",
+            "0 – 100"
+          ],
+          [
+            "VOL",
+            "Mengatur volume output",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "Z-Syn",
+        "tag": "Fat Analog Synth",
+        "dsp": "33%",
+        "desc": "Suara synthesizer bass yang menambahkan ketebalan analog synth (Sawtooth / Square).",
+        "params": [
+          [
+            "FREQ",
+            "Frekuensi cut-off lowpass filter",
+            "0 – 10"
+          ],
+          [
+            "Range",
+            "Jumlah modulasi frekuensi cut-off",
+            "0 – 20"
+          ],
+          [
+            "Decay",
+            "Mengatur kecepatan modulasi tone",
+            "0 – 100"
+          ],
+          [
+            "RESO",
+            "Mengatur resonansi efek",
+            "0 – 20"
+          ],
+          [
+            "Wave",
+            "Memilih bentuk gelombang osilator",
+            "SAW, SQR"
+          ],
+          [
+            "Tone",
+            "Mengatur karakter tone",
+            "0 – 10"
+          ],
+          [
+            "BAL",
+            "Balance antara suara asli dan efek",
+            "0 – 100"
+          ],
+          [
+            "VOL",
+            "Mengatur volume output",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "Defret",
+        "tag": "Fretless Bass Simulator",
+        "dsp": "11%",
+        "desc": "Mengubah suara dari gitar bass ber-fret menjadi karakter suara bass fretless.",
+        "params": [
+          [
+            "Sense",
+            "Mengatur sensitivitas efek",
+            "0 – 30"
+          ],
+          [
+            "Color",
+            "Kandungan harmonik suara (makin tinggi makin kuat)",
+            "1 – 10"
+          ],
+          [
+            "Tone",
+            "Mengatur karakter tone",
+            "1 – 50"
+          ],
+          [
+            "VOL",
+            "Mengatur volume output",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "PH+Dist",
+        "tag": "Roland JET PHASER",
+        "dsp": "30%",
+        "desc": "Menggabungkan phaser dan distorsi bergaya Roland JET PHASER.",
+        "params": [
+          [
+            "Mode",
+            "Memilih mode suara jet",
+            "1 – 4"
+          ],
+          [
+            "Rate",
+            "Mengatur kecepatan modulasi",
+            "0 – 50"
+          ],
+          [
+            "RESO",
+            "Mengatur resonansi efek",
+            "0 – 10"
+          ],
+          [
+            "VOL",
+            "Mengatur volume output",
+            "0 – 100"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "delay",
+    "title": "DELAY",
+    "color": "#3b82f6",
+    "subtitle": "Digital, Analog, Tape Echo, Reverse, Modulated, Hold & Dual Delays (Hal. 17)",
+    "items": [
+      {
+        "name": "Delay",
+        "tag": "Long Digital Delay 4s",
+        "dsp": "6%",
+        "desc": "Delay digital panjang dengan waktu tunda maksimum hingga 4000 ms.",
+        "params": [
+          [
+            "Time",
+            "Mengatur waktu tunda delay",
+            "1 – 4000",
+            "T"
+          ],
+          [
+            "F.B",
+            "Mengatur jumlah pengulangan (feedback)",
+            "0 – 100"
+          ],
+          [
+            "Mix",
+            "Porsi suara efek yang dicampur",
+            "0 – 100"
+          ],
+          [
+            "Tail",
+            "Saat ON, suara efek tetap lanjut setelah efek OFF",
+            "OFF, ON"
+          ]
+        ]
+      },
+      {
+        "name": "AnalogDly",
+        "tag": "BBD Analog Delay 4s",
+        "dsp": "6%",
+        "desc": "Simulasi delay analog panjang dengan waktu tunda maksimum hingga 4000 ms.",
+        "params": [
+          [
+            "Time",
+            "Mengatur waktu tunda delay",
+            "1 – 4000",
+            "T"
+          ],
+          [
+            "F.B",
+            "Mengatur jumlah feedback",
+            "0 – 100"
+          ],
+          [
+            "Mix",
+            "Porsi suara efek yang dicampur",
+            "0 – 100"
+          ],
+          [
+            "Tail",
+            "Saat ON, suara efek tetap lanjut setelah efek OFF",
+            "OFF, ON"
+          ]
+        ]
+      },
+      {
+        "name": "TapeEcho",
+        "tag": "Tape Echo 2s",
+        "dsp": "9%",
+        "desc": "Simulasi tape echo klasik; mengubah parameter 'Time' akan mengubah pitch gema.",
+        "params": [
+          [
+            "Time",
+            "Mengatur waktu tunda delay",
+            "1 – 2000",
+            "T"
+          ],
+          [
+            "F.B",
+            "Mengatur jumlah feedback",
+            "0 – 100"
+          ],
+          [
+            "Mix",
+            "Porsi suara efek yang dicampur",
+            "0 – 100"
+          ],
+          [
+            "Tail",
+            "Saat ON, suara efek tetap lanjut setelah efek OFF",
+            "OFF, ON"
+          ]
+        ]
+      },
+      {
+        "name": "ReverseDL",
+        "tag": "Reverse Delay 2s",
+        "dsp": "6%",
+        "desc": "Delay terbalik (reverse) dengan waktu tunda maksimum hingga 2000 ms.",
+        "params": [
+          [
+            "Time",
+            "Mengatur waktu tunda delay",
+            "10 – 2000",
+            "T"
+          ],
+          [
+            "F.B",
+            "Mengatur jumlah feedback",
+            "0 – 100"
+          ],
+          [
+            "BAL",
+            "Balance antara suara asli dan efek",
+            "0 – 100"
+          ],
+          [
+            "Tail",
+            "Saat ON, suara efek tetap lanjut setelah efek OFF",
+            "OFF, ON"
+          ]
+        ]
+      },
+      {
+        "name": "ModDelay",
+        "tag": "Modulated Delay 2s",
+        "dsp": "9%",
+        "desc": "Efek delay yang dilengkapi sentuhan modulasi pada ekor gemanya.",
+        "params": [
+          [
+            "Time",
+            "Mengatur waktu tunda delay",
+            "1 – 2000",
+            "T"
+          ],
+          [
+            "F.B",
+            "Mengatur jumlah feedback",
+            "0 – 100"
+          ],
+          [
+            "Mix",
+            "Porsi suara efek yang dicampur",
+            "0 – 100"
+          ],
+          [
+            "Tail",
+            "Saat ON, suara efek tetap lanjut setelah efek OFF",
+            "OFF, ON"
+          ]
+        ]
+      },
+      {
+        "name": "Hold DLY",
+        "tag": "Footswitch Hold Delay",
+        "dsp": "7%",
+        "desc": "Dikendalikan footswitch: saat ditekan efek aktif, dan saat dilepas suara efek ditahan (held).",
+        "params": [
+          [
+            "Time",
+            "Mengatur waktu tunda delay",
+            "1 – 4000",
+            "T"
+          ],
+          [
+            "F.B",
+            "Mengatur jumlah feedback",
+            "0 – 100"
+          ],
+          [
+            "HiDMP",
+            "Mengatur peredaman treble pada suara delay",
+            "0 – 10"
+          ],
+          [
+            "Tone",
+            "Mengatur karakter tone",
+            "0 – 100"
+          ],
+          [
+            "Mix",
+            "Porsi suara efek yang dicampur",
+            "0 – 100"
+          ],
+          [
+            "P-P",
+            "Mengatur output delay ke Mono atau Ping Pong",
+            "MONO, P-P"
+          ],
+          [
+            "Tail",
+            "Saat ON, suara efek tetap lanjut setelah efek OFF",
+            "OFF, ON"
+          ]
+        ]
+      },
+      {
+        "name": "Dual DLY",
+        "tag": "Eventide TimeFactor",
+        "dsp": "29%",
+        "desc": "Menggabungkan 2 jalur delay independen berdasarkan Eventide TimeFactor DigitalDelay.",
+        "params": [
+          [
+            "TimeA",
+            "Mengatur waktu tunda Delay A",
+            "0 – 1490",
+            "T"
+          ],
+          [
+            "F.B A",
+            "Mengatur jumlah feedback Delay A",
+            "0 – 110"
+          ],
+          [
+            "TimeB",
+            "Mengatur waktu tunda Delay B",
+            "0 – 1490",
+            "T"
+          ],
+          [
+            "F.B B",
+            "Mengatur jumlah feedback Delay B",
+            "0 – 110"
+          ],
+          [
+            "DlyMx",
+            "Mengatur rasio campuran Delay A dan B",
+            "0 – 100"
+          ],
+          [
+            "BAL",
+            "Balance antara suara asli dan efek",
+            "0 – 100"
+          ],
+          [
+            "Depth",
+            "Kedalaman modulasi & output Mono (M0..50) / Stereo (S0..50)",
+            "MN-0 – ST-50"
+          ],
+          [
+            "Speed",
+            "Mengatur kecepatan modulasi",
+            "0 – 50"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "reverb",
+    "title": "REVERB",
+    "color": "#10b981",
+    "subtitle": "Ambience, Room, Concert Hall, Spring & Studio Plate Reverbs (Hal. 18)",
+    "items": [
+      {
+        "name": "Air",
+        "tag": "Early Reflection Ambience",
+        "dsp": "5%",
+        "desc": "Mereproduksi ambiens ruangan untuk menciptakan kedalaman spasial yang alami.",
+        "params": [
+          [
+            "Size",
+            "Mengatur ukuran dimensi ruangan",
+            "1 – 100"
+          ],
+          [
+            "REF",
+            "Mengatur jumlah pantulan dari dinding",
+            "0 – 10"
+          ],
+          [
+            "Mix",
+            "Porsi suara efek yang dicampur",
+            "0 – 100"
+          ],
+          [
+            "Tail",
+            "Saat ON, suara efek tetap lanjut setelah efek OFF",
+            "OFF, ON"
+          ]
+        ]
+      },
+      {
+        "name": "Room",
+        "tag": "Acoustic Room",
+        "dsp": "13%",
+        "desc": "Efek reverb yang mensimulasikan akustik sebuah ruangan.",
+        "params": [
+          [
+            "PreD",
+            "Jeda waktu antara sinyal asli dan awal reverb",
+            "1 – 100"
+          ],
+          [
+            "Decay",
+            "Mengatur durasi gema reverberasi",
+            "1 – 30"
+          ],
+          [
+            "Mix",
+            "Porsi suara efek yang dicampur",
+            "0 – 100"
+          ],
+          [
+            "Tail",
+            "Saat ON, suara efek tetap lanjut setelah efek OFF",
+            "OFF, ON"
+          ]
+        ]
+      },
+      {
+        "name": "BrghtRoom",
+        "tag": "Bright Room Reverb",
+        "dsp": "13%",
+        "desc": "Simulasi reverb ruangan yang menghasilkan pantulan gema cerah (bright).",
+        "params": [
+          [
+            "PreD",
+            "Jeda waktu pre-delay reverb",
+            "1 – 100"
+          ],
+          [
+            "Decay",
+            "Mengatur durasi gema reverberasi",
+            "1 – 30"
+          ],
+          [
+            "Tone",
+            "Mengatur karakter tone",
+            "0 – 10"
+          ],
+          [
+            "Mix",
+            "Porsi suara efek yang dicampur",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "Hall",
+        "tag": "Concert Hall",
+        "dsp": "14%",
+        "desc": "Efek reverb yang mensimulasikan akustik aula konser (concert hall).",
+        "params": [
+          [
+            "PreD",
+            "Jeda waktu pre-delay reverb",
+            "1 – 100"
+          ],
+          [
+            "Decay",
+            "Mengatur durasi gema reverberasi",
+            "1 – 30"
+          ],
+          [
+            "Mix",
+            "Porsi suara efek yang dicampur",
+            "0 – 100"
+          ],
+          [
+            "Tail",
+            "Saat ON, suara efek tetap lanjut setelah efek OFF",
+            "OFF, ON"
+          ]
+        ]
+      },
+      {
+        "name": "BrghtHall",
+        "tag": "Bright Hall Reverb",
+        "dsp": "15%",
+        "desc": "Simulasi reverb aula konser dengan pantulan frekuensi tinggi yang cerah.",
+        "params": [
+          [
+            "PreD",
+            "Jeda waktu pre-delay reverb",
+            "1 – 100"
+          ],
+          [
+            "Decay",
+            "Mengatur durasi gema reverberasi",
+            "1 – 30"
+          ],
+          [
+            "Tone",
+            "Mengatur karakter tone",
+            "0 – 10"
+          ],
+          [
+            "Mix",
+            "Porsi suara efek yang dicampur",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "HD Hall",
+        "tag": "High-Density Hall",
+        "dsp": "42%",
+        "desc": "Reverb aula konser berdensitas tinggi (dense hall reverb) yang padat dan halus.",
+        "params": [
+          [
+            "PreD",
+            "Jeda waktu pre-delay presisi hingga 200 ms",
+            "1 – 200"
+          ],
+          [
+            "Decay",
+            "Mengatur durasi gema reverberasi",
+            "0 – 100"
+          ],
+          [
+            "Mix",
+            "Porsi suara efek yang dicampur",
+            "0 – 100"
+          ],
+          [
+            "Tail",
+            "Saat ON, suara efek tetap lanjut setelah efek OFF",
+            "OFF, ON"
+          ]
+        ]
+      },
+      {
+        "name": "Spring",
+        "tag": "Vintage Spring Reverb",
+        "dsp": "15%",
+        "desc": "Efek reverb yang mensimulasikan karakter spring reverb klasik.",
+        "params": [
+          [
+            "PreD",
+            "Jeda waktu pre-delay reverb",
+            "1 – 100"
+          ],
+          [
+            "Decay",
+            "Mengatur durasi gema reverberasi",
+            "1 – 30"
+          ],
+          [
+            "Mix",
+            "Porsi suara efek yang dicampur",
+            "0 – 100"
+          ],
+          [
+            "Tail",
+            "Saat ON, suara efek tetap lanjut setelah efek OFF",
+            "OFF, ON"
+          ]
+        ]
+      },
+      {
+        "name": "Plate",
+        "tag": "Studio Plate Reverb",
+        "dsp": "36%",
+        "desc": "Mensimulasikan karakter studio plate reverb yang padat dan halus.",
+        "params": [
+          [
+            "PreD",
+            "Jeda waktu pre-delay presisi hingga 200 ms",
+            "1 – 200"
+          ],
+          [
+            "Decay",
+            "Mengatur durasi gema reverberasi",
+            "0 – 100"
+          ],
+          [
+            "Mix",
+            "Porsi suara efek yang dicampur",
+            "0 – 100"
+          ],
+          [
+            "Tail",
+            "Saat ON, suara efek tetap lanjut setelah efek OFF",
+            "OFF, ON"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pedal",
+    "title": "PEDAL",
+    "color": "#f97316",
+    "subtitle": "Expression Pedal Volume, Bass Wah, Resonant Filter & Pitch Bend (Hal. 19)",
+    "items": [
+      {
+        "name": "PDL Vol",
+        "tag": "Volume Pedal",
+        "dsp": "—",
+        "desc": "Mengatur kurva volume pada volume pedal di dalam rantai efek.",
+        "params": [
+          [
+            "VOL",
+            "Mengatur level volume",
+            "0 – 100",
+            "P"
+          ],
+          [
+            "Min",
+            "Mengatur volume saat pedal berada di posisi minimum",
+            "0 – 100"
+          ],
+          [
+            "Max",
+            "Mengatur volume saat pedal berada di posisi maksimum",
+            "0 – 100"
+          ],
+          [
+            "Curve",
+            "Memilih tipe kurva respons volume",
+            "A, B"
+          ]
+        ]
+      },
+      {
+        "name": "BassWah",
+        "tag": "Bass Pedal Wah",
+        "dsp": "—",
+        "desc": "Efek pedal wah yang ditala khusus untuk gitar bass.",
+        "params": [
+          [
+            "FREQ",
+            "Mengatur titik frekuensi yang ditekankan pedal",
+            "0 – 100",
+            "P"
+          ],
+          [
+            "Range",
+            "Mengatur rentang frekuensi yang diproses efek",
+            "0 – 100"
+          ],
+          [
+            "Dry",
+            "Mengatur volume suara asli (unaffected)",
+            "0 – 100"
+          ],
+          [
+            "VOL",
+            "Mengatur volume output",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "PDL Reso",
+        "tag": "Resonant Pedal Wah",
+        "dsp": "—",
+        "desc": "Pedal wah dengan karakter filter resonansi yang kuat dan tajam.",
+        "params": [
+          [
+            "FREQ",
+            "Mengatur titik frekuensi yang ditekankan pedal",
+            "1 – 50",
+            "P"
+          ],
+          [
+            "RESO",
+            "Mengatur resonansi efek",
+            "0 – 10"
+          ],
+          [
+            "Dry",
+            "Mengatur volume suara asli (unaffected)",
+            "0 – 100"
+          ],
+          [
+            "VOL",
+            "Mengatur volume output",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "Ba PDLPit",
+        "tag": "Expression Pitch Shifter",
+        "dsp": "—",
+        "desc": "Menggunakan pedal ekspresi untuk mengubah pitch secara real-time.",
+        "params": [
+          [
+            "Bend",
+            "Mengatur jumlah pergeseran pitch via pedal",
+            "0 – 100",
+            "P"
+          ],
+          [
+            "Color",
+            "Tipe kontrol perubahan pitch (lihat Table 2)",
+            "+1 OCT – DWN/OCT"
+          ],
+          [
+            "Tone",
+            "Mengatur karakter tone",
+            "0 – 10"
+          ],
+          [
+            "Mode",
+            "Memilih arah sapuan suara",
+            "UP, DOWN"
+          ]
+        ]
+      },
+      {
+        "name": "Ba PDLMnP",
+        "tag": "Mono Pedal Pitch Shifter",
+        "dsp": "—",
+        "desc": "Pitch shifter khusus permainan monophonic (single-note) yang memungkinkan pergeseran pitch real-time dengan pedal ekspresi.",
+        "params": [
+          [
+            "Bend",
+            "Mengatur jumlah pergeseran pitch via pedal",
+            "0 – 100",
+            "P"
+          ],
+          [
+            "Color",
+            "Tipe kontrol perubahan pitch (lihat Table 2)",
+            "+1 OCT – DWN/OCT"
+          ],
+          [
+            "Tone",
+            "Mengatur karakter tone",
+            "0 – 10"
+          ],
+          [
+            "Mode",
+            "Memilih arah sapuan suara",
+            "UP, DOWN"
+          ]
+        ]
+      },
+      {
+        "name": "Output VP",
+        "tag": "Master Output Volume Pedal",
+        "dsp": "—",
+        "desc": "Mengontrol level output keseluruhan produk B6. Level volume ini tetap dipertahankan meskipun patch memori diganti.",
+        "params": [
+          [
+            "–",
+            "Dikendalikan langsung oleh pedal ekspresi (tanpa sub-parameter)",
+            "–",
+            "P"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "snd-rtn",
+    "title": "SND-RTN",
+    "color": "#14b8a6",
+    "subtitle": "External Effects Loop, Send & Return Routing Modules (Hal. 20)",
+    "items": [
+      {
+        "name": "FxLoop",
+        "tag": "External Send & Return Loop",
+        "dsp": "—",
+        "desc": "Menyisipkan efek eksternal di antara efek pada unit B6. Sinyal dikirim ke jack SEND dari posisi efek ini diletakkan, dan sinyal dari jack RETURN dikembalikan ke posisi yang sama.",
+        "params": [
+          [
+            "Send",
+            "Mengatur level output jack SEND",
+            "0 – 100"
+          ],
+          [
+            "Return",
+            "Mengatur level input jack RETURN",
+            "0 – 100"
+          ],
+          [
+            "Dry",
+            "Mengatur volume suara asli (unaffected)",
+            "0 – 100"
+          ],
+          [
+            "Vol",
+            "Mengatur volume output",
+            "0 – 100"
+          ]
+        ]
+      },
+      {
+        "name": "Send",
+        "tag": "External Send / Sub Out",
+        "dsp": "—",
+        "desc": "Mengirimkan suara ke efek eksternal di tengah rantai efek unit B6 melalui jack SEND. Saat Mode diatur ke SUBOUT, patch level dan master volume diterapkan pada sinyal output ke SEND.",
+        "params": [
+          [
+            "Send",
+            "Mengatur level output jack SEND",
+            "0 – 100"
+          ],
+          [
+            "Dry",
+            "Mengatur volume suara asli (unaffected)",
+            "0 – 100"
+          ],
+          [
+            "Mode",
+            "Memilih fungsi jack SEND (SEND atau SUBOUT)",
+            "SEND, SUBOUT"
+          ],
+          [
+            "ON/OFF",
+            "Mengatur fungsi tombol footswitch",
+            "LATCH, UnLATCH"
+          ]
+        ]
+      },
+      {
+        "name": "Return",
+        "tag": "External Return Mixer",
+        "dsp": "—",
+        "desc": "Mencampurkan suara dari efek eksternal (melalui jack RETURN) ke dalam tengah rantai efek unit B6 pada posisi modul ini diletakkan.",
+        "params": [
+          [
+            "Return",
+            "Mengatur level input jack RETURN",
+            "0 – 100"
+          ],
+          [
+            "Phase",
+            "Mengatur fasa sinyal input jack RETURN",
+            "NORM, INV"
+          ],
+          [
+            "Dry",
+            "Mengatur volume suara asli (unaffected)",
+            "0 – 100"
+          ],
+          [
+            "Vol",
+            "Mengatur volume output",
+            "0 – 100"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ir",
+    "title": "IR",
+    "color": "#8b5cf6",
+    "subtitle": "Impulse Response Loader & Acoustic Space / Cabinet Capture (Hal. 20)",
+    "items": [
+      {
+        "name": "IR",
+        "tag": "Impulse Response Loader",
+        "dsp": "—",
+        "desc": "Impulse Response menangkap karakteristik akustik ruangan maupun kabinet dan mengkuantifikasinya sebagai data digital.",
+        "params": [
+          [
+            "LO",
+            "Mengatur volume frekuensi rendah",
+            "0 – 100"
+          ],
+          [
+            "HI",
+            "Mengatur volume frekuensi tinggi",
+            "0 – 100"
+          ],
+          [
+            "BAL",
+            "Balance suara asli & efek (-100 s/d -1 membalik polaritas/fasa efek)",
+            "-100 – 100"
+          ],
+          [
+            "VOL",
+            "Mengatur level volume output IR",
+            "-60.0 – 6.0"
+          ]
+        ]
+      }
+    ]
+  }
+];
+    const ADDITIONAL_TABLES = {
+  "id": "additional-tables",
+  "title": "Additional tables",
+  "color": "#f59e0b",
+  "subtitle": "Table 1 [Scale Parameter] & Table 2 [Color Parameter] (Hal. 21)",
+  "table1": [
+    [
+      "-6",
+      "Major Scale",
+      "6th down"
+    ],
+    [
+      "-5",
+      "Major Scale",
+      "5th down"
+    ],
+    [
+      "-4",
+      "Major Scale",
+      "4th down"
+    ],
+    [
+      "-3",
+      "Major Scale",
+      "3rd down"
+    ],
+    [
+      "-m",
+      "Minor Scale",
+      "3rd down"
+    ],
+    [
+      "m",
+      "Minor Scale",
+      "3rd up"
+    ],
+    [
+      "3",
+      "Major Scale",
+      "3rd up"
+    ],
+    [
+      "4",
+      "Major Scale",
+      "4th up"
+    ],
+    [
+      "5",
+      "Major Scale",
+      "5th up"
+    ],
+    [
+      "6",
+      "Major Scale",
+      "6th up"
+    ]
+  ],
+  "table2": [
+    [
+      "+1 OCT",
+      "0 cent",
+      "+1 octave"
+    ],
+    [
+      "+2 OCT",
+      "0 cent",
+      "+2 octave"
+    ],
+    [
+      "-1 SEMI",
+      "0 cent",
+      "-100 cent"
+    ],
+    [
+      "-2 OCT",
+      "0 cent",
+      "-2 octave"
+    ],
+    [
+      "DOWN",
+      "0 cent",
+      "-∞"
+    ],
+    [
+      "-/+ OCT",
+      "-1 octave + original",
+      "+1 octave + original"
+    ],
+    [
+      "-5/+4TH",
+      "-700 cent + original",
+      "+500 cent + original"
+    ],
+    [
+      "DETUNE",
+      "Doubling",
+      "Detuned + original"
+    ],
+    [
+      "DWN/OCT",
+      "-∞ (0 Hz) + original",
+      "+1 octave + original"
+    ]
+  ]
+};
+
+    const navList = document.getElementById("nav-list");
+    const contentContainer = document.getElementById("content-container");
+    const searchInput = document.getElementById("search-input");
+    const visibleCountEl = document.getElementById("visible-count");
+    const totalFxBadge = document.getElementById("total-fx-badge");
+    const sidebar = document.getElementById("sidebar");
+
+    const totalItems = FX_CATALOG.reduce((sum, cat) => sum + cat.items.length, 0);
+    totalFxBadge.textContent = `${totalItems} MODULES`;
+
+    function renderNavigation() {
+      navList.innerHTML = "";
+      FX_CATALOG.forEach((cat) => {
+        const li = document.createElement("li");
+        const btn = document.createElement("button");
+        btn.className = "nav-btn";
+        btn.dataset.target = cat.id;
+        btn.innerHTML = `
+          <span class="nav-left">
+            <span class="cat-dot" style="background:${cat.color}; box-shadow: 0 0 8px ${cat.color};"></span>
+            <span>${cat.title}</span>
+          </span>
+          <span class="nav-count">${cat.items.length}</span>
+        `;
+        btn.addEventListener("click", () => {
+          if (searchInput.value.trim() !== "") {
+            searchInput.value = "";
+            renderContent("");
+          }
+          const sectionEl = document.getElementById(`sec-${cat.id}`);
+          if (sectionEl) {
+            sectionEl.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+          setActiveNav(cat.id);
+          sidebar.classList.remove("open");
+        });
+        li.appendChild(btn);
+        navList.appendChild(li);
+      });
+
+      // Add Additional tables to Contents right after IR
+      const liAdd = document.createElement("li");
+      const btnAdd = document.createElement("button");
+      btnAdd.className = "nav-btn";
+      btnAdd.dataset.target = ADDITIONAL_TABLES.id;
+      btnAdd.innerHTML = `
+        <span class="nav-left">
+          <span class="cat-dot" style="background:${ADDITIONAL_TABLES.color}; box-shadow: 0 0 8px ${ADDITIONAL_TABLES.color};"></span>
+          <span>${ADDITIONAL_TABLES.title}</span>
+        </span>
+        <span class="nav-count">2</span>
+      `;
+      btnAdd.addEventListener("click", () => {
+        if (searchInput.value.trim() !== "") {
+          searchInput.value = "";
+          renderContent("");
+        }
+        const sectionEl = document.getElementById(`sec-${ADDITIONAL_TABLES.id}`);
+        if (sectionEl) {
+          sectionEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+        setActiveNav(ADDITIONAL_TABLES.id);
+        sidebar.classList.remove("open");
+      });
+      liAdd.appendChild(btnAdd);
+      navList.appendChild(liAdd);
+    }
+
+    function setActiveNav(id) {
+      document.querySelectorAll(".nav-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.target === id);
+      });
+    }
+
+    function renderContent(query = "") {
+      const q = query.trim().toLowerCase();
+      contentContainer.innerHTML = "";
+      let shownCount = 0;
+
+      FX_CATALOG.forEach((cat) => {
+        const filteredItems = cat.items.filter((item) => {
+          if (!q) return true;
+          const inCat = cat.title.toLowerCase().includes(q);
+          const inName = item.name.toLowerCase().includes(q);
+          const inTag = item.tag.toLowerCase().includes(q);
+          const inDsp = `dsp ${item.dsp}`.toLowerCase().includes(q);
+          const inDesc = item.desc.toLowerCase().includes(q);
+          const inParams = item.params.some(
+            (p) => p[0].toLowerCase().includes(q) || p[1].toLowerCase().includes(q) || p[2].toLowerCase().includes(q)
+          );
+          return inCat || inName || inTag || inDsp || inDesc || inParams;
+        });
+
+        if (filteredItems.length === 0) return;
+        shownCount += filteredItems.length;
+
+        const section = document.createElement("section");
+        section.className = "category-section";
+        section.id = `sec-${cat.id}`;
+
+        section.innerHTML = `
+          <div class="section-head">
+            <div class="section-title-group">
+              <span class="section-badge" style="background:${cat.color}22; color:${cat.color}; border:1px solid ${cat.color}55;">
+                ${cat.title}
+              </span>
+              <h2 class="section-title">${cat.title}</h2>
+            </div>
+            <span class="section-desc">${cat.subtitle}</span>
+          </div>
+          <div class="fx-grid">
+            ${filteredItems
+              .map(
+                (fx) => `
+              <article class="fx-card" style="--cat-color:${cat.color};">
+                <div>
+                  <div class="fx-head">
+                    <h3 class="fx-name">${fx.name}</h3>
+                    <div class="fx-meta-right">
+                      <span class="fx-model-tag">${fx.tag}</span>
+                      <span class="fx-dsp-tag" title="Konsumsi DSP Zoom B6">DSP ${fx.dsp}</span>
+                    </div>
+                  </div>
+                  <p class="fx-summary">${fx.desc}</p>
+                </div>
+                <table class="param-table">
+                  <tbody>
+                    ${fx.params
+                      .map((p) => {
+                        const flag = p[3]
+                          ? p[3] === "P"
+                            ? `<span class="mini-flag flag-p" title="Pedal Control Possible">P</span>`
+                            : `<span class="mini-flag flag-t" title="Tempo Synchronization Possible">♪</span>`
+                          : "";
+                        return `
+                        <tr>
+                          <td class="p-name">${p[0]}</td>
+                          <td class="p-desc">${p[1]}</td>
+                          <td class="p-range"><span class="range-pill">${p[2]}</span>${flag}</td>
+                        </tr>`;
+                      })
+                      .join("")}
+                  </tbody>
+                </table>
+              </article>
+            `
+              )
+              .join("")}
+          </div>
+        `;
+
+        contentContainer.appendChild(section);
+      });
+
+      const showTables =
+        !q ||
+        "additional tables scale color table 1 table 2 hps pdlpit pdlmnp octave semitone detune".includes(q) ||
+        ADDITIONAL_TABLES.table1.some((r) => r.join(" ").toLowerCase().includes(q)) ||
+        ADDITIONAL_TABLES.table2.some((r) => r.join(" ").toLowerCase().includes(q));
+
+      if (showTables) {
+        const refSection = document.createElement("section");
+        refSection.className = "category-section";
+        refSection.id = `sec-${ADDITIONAL_TABLES.id}`;
+        refSection.innerHTML = `
+          <div class="section-head">
+            <div class="section-title-group">
+              <span class="section-badge" style="background:rgba(245,158,11,0.16); color:var(--accent-amber); border:1px solid rgba(245,158,11,0.4);">
+                HAL. 21
+              </span>
+              <h2 class="section-title">Additional tables</h2>
+            </div>
+            <span class="section-desc">${ADDITIONAL_TABLES.subtitle}</span>
+          </div>
+          <div class="ref-grid">
+            <div class="ref-box">
+              <h4>
+                <span>Table 1 [Scale Parameter] — HPS</span>
+                <span class="fx-model-tag">10 Settings</span>
+              </h4>
+              <table class="param-table">
+                <thead>
+                  <tr>
+                    <th>Setting</th>
+                    <th>Scale used</th>
+                    <th>Interval</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${ADDITIONAL_TABLES.table1
+                    .map(
+                      (r) => `
+                    <tr>
+                      <td class="p-name">${r[0]}</td>
+                      <td class="p-desc">${r[1]}</td>
+                      <td class="p-range"><span class="range-pill">${r[2]}</span></td>
+                    </tr>`
+                    )
+                    .join("")}
+                </tbody>
+              </table>
+            </div>
+            <div class="ref-box">
+              <h4>
+                <span>Table 2 [Color Parameter] — Ba PDLPit / Ba PDLMnP</span>
+                <span class="fx-model-tag">9 Settings</span>
+              </h4>
+              <table class="param-table">
+                <thead>
+                  <tr>
+                    <th>Color</th>
+                    <th>Pedal min</th>
+                    <th>Pedal max</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${ADDITIONAL_TABLES.table2
+                    .map(
+                      (r) => `
+                    <tr>
+                      <td class="p-name">${r[0]}</td>
+                      <td class="p-desc">${r[1]}</td>
+                      <td class="p-range"><span class="range-pill">${r[2]}</span></td>
+                    </tr>`
+                    )
+                    .join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+        contentContainer.appendChild(refSection);
+      }
+
+      visibleCountEl.textContent = q
+        ? `Ditemukan ${shownCount} modul untuk "${query}"`
+        : `Menampilkan ${shownCount} modul efek + 2 tabel`;
+    }
+
+    function filterAndRender() {
+      renderContent(searchInput.value);
+    }
+
+    searchInput.addEventListener("input", filterAndRender);
+
+    document.getElementById("reset-filter-btn").addEventListener("click", () => {
+      searchInput.value = "";
+      renderContent("");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+      document.documentElement.classList.toggle("light");
+    });
+
+    document.getElementById("menu-toggle").addEventListener("click", () => {
+      sidebar.classList.toggle("open");
+    });
+
+    window.addEventListener("scroll", () => {
+      const sections = document.querySelectorAll(".category-section[id^='sec-']");
+      let currentId = FX_CATALOG[0].id;
+      sections.forEach((sec) => {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top <= 165) {
+          currentId = sec.id.replace("sec-", "");
+        }
+      });
+      setActiveNav(currentId);
+    });
+
+    renderNavigation();
+    renderContent();
+    setActiveNav("dynamics");
+  </script>
+</body>
+</html>

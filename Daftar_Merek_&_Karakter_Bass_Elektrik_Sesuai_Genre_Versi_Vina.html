@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daftar Merek & Karakter Bass Elektrik Sesuai Genre — Versi Vina</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #070a12;
+      --bg-panel: rgba(15, 22, 38, 0.78);
+      --bg-card: rgba(20, 29, 49, 0.72);
+      --bg-card-hover: rgba(28, 40, 66, 0.9);
+      --border-subtle: rgba(148, 163, 184, 0.15);
+      --border-glow: rgba(56, 189, 248, 0.38);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --accent-cyan: #38bdf8;
+      --accent-amber: #f59e0b;
+      --accent-orange: #ff8c1a;
+      --accent-emerald: #10b981;
+      --accent-violet: #a78bfa;
+      --accent-rose: #fb7185;
+      --shadow-card: 0 12px 32px -8px rgba(0, 0, 0, 0.55);
+      --sidebar-w: 290px;
+    }
+
+    html.light {
+      --bg-base: #f4f6fb;
+      --bg-panel: rgba(255, 255, 255, 0.9);
+      --bg-card: rgba(255, 255, 255, 0.95);
+      --bg-card-hover: #ffffff;
+      --border-subtle: rgba(15, 23, 42, 0.11);
+      --border-glow: rgba(2, 132, 199, 0.38);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-dim: #64748b;
+      --accent-cyan: #0284c7;
+      --accent-amber: #d97706;
+      --accent-orange: #ea580c;
+      --accent-emerald: #059669;
+      --accent-violet: #7c3aed;
+      --accent-rose: #e11d48;
+      --shadow-card: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.09), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(167, 139, 250, 0.08), transparent 40%),
+        radial-gradient(circle at 50% 95%, rgba(245, 158, 11, 0.06), transparent 42%);
+      background-attachment: fixed;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 18px;
+    }
+    .eq-bars span {
+      width: 3px;
+      background: linear-gradient(to top, var(--accent-cyan), var(--accent-violet));
+      border-radius: 2px;
+      animation: eqPulse 1.2s ease-in-out infinite alternate;
+    }
+    .eq-bars span:nth-child(1) { height: 45%; animation-delay: 0.1s; }
+    .eq-bars span:nth-child(2) { height: 95%; animation-delay: 0.35s; }
+    .eq-bars span:nth-child(3) { height: 60%; animation-delay: 0.2s; }
+    .eq-bars span:nth-child(4) { height: 85%; animation-delay: 0.5s; }
+    .eq-bars span:nth-child(5) { height: 40%; animation-delay: 0.15s; }
+
+    @keyframes eqPulse {
+      0% { transform: scaleY(0.45); opacity: 0.75; }
+      100% { transform: scaleY(1); opacity: 1; }
+    }
+
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+      max-width: 1640px;
+      margin: 0 auto;
+    }
+
+    /* Left Sticky Sidebar (Contents) */
+    .sidebar {
+      width: var(--sidebar-w);
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      background: var(--bg-panel);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-right: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      padding: 1.25rem 1rem;
+      z-index: 40;
+      overflow-y: auto;
+    }
+
+    .brand-box {
+      padding-bottom: 0.95rem;
+      margin-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .brand-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+      margin-bottom: 0.3rem;
+    }
+
+    .brand-title {
+      font-size: 1.22rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    .brand-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 0.22rem;
+    }
+
+    .contents-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.67rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      padding: 0 0.6rem;
+      margin-bottom: 0.45rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.24rem;
+      flex: 1;
+    }
+
+    .nav-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.48rem 0.7rem;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.16s ease;
+    }
+
+    .nav-btn:hover {
+      background: var(--bg-card);
+      color: var(--text-main);
+    }
+
+    .nav-btn.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(167, 139, 250, 0.12));
+      border-color: var(--border-glow);
+      color: var(--text-main);
+      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.12);
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 0.52rem;
+    }
+
+    .cat-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .nav-count {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      padding: 0.08rem 0.42rem;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.13);
+      color: var(--text-muted);
+    }
+
+    .nav-btn.active .nav-count {
+      background: var(--accent-cyan);
+      color: #06101d;
+      font-weight: 700;
+    }
+
+    .sidebar-footer {
+      margin-top: 0.85rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.7rem;
+      color: var(--text-dim);
+      display: flex;
+      flex-direction: column;
+      gap: 0.42rem;
+    }
+
+    .legend-row {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .badge-icon {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.63rem;
+      font-weight: 700;
+      padding: 0.1rem 0.36rem;
+      border-radius: 5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.2rem;
+    }
+    .badge-p {
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--accent-amber);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+    .badge-t {
+      background: rgba(16, 185, 129, 0.16);
+      color: var(--accent-emerald);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+    .badge-dsp {
+      background: rgba(255, 140, 26, 0.14);
+      color: var(--accent-orange);
+      border: 1px solid rgba(255, 140, 26, 0.38);
+    }
+
+    /* Right Main Content Area */
+    .main-area {
+      flex: 1;
+      min-width: 0;
+      padding: 1.4rem 2rem 3.5rem;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0.85rem;
+      z-index: 30;
+      background: var(--bg-panel);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 0.72rem 1.05rem;
+      margin-bottom: 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      max-width: 520px;
+    }
+
+    .search-wrap svg {
+      position: absolute;
+      left: 0.85rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-dim);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 0.52rem 0.9rem 0.52rem 2.35rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(15, 23, 42, 0.38);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.84rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    html.light .search-input {
+      background: rgba(241, 245, 249, 0.9);
+    }
+    .search-input:focus {
+      border-color: var(--accent-cyan);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .stat-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      background: rgba(148, 163, 184, 0.11);
+      padding: 0.36rem 0.68rem;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .icon-btn {
+      padding: 0.42rem 0.72rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.2s;
+    }
+    .icon-btn:hover {
+      border-color: var(--accent-cyan);
+    }
+
+    /* Quick Filter Pills Bar */
+    .quick-filters {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.35rem;
+    }
+
+    .filter-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+      margin-right: 0.25rem;
+    }
+
+    .chip-btn {
+      padding: 0.32rem 0.68rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--accent-cyan);
+      color: var(--text-main);
+    }
+
+    .chip-btn.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(167, 139, 250, 0.16));
+      border-color: var(--accent-cyan);
+      color: var(--text-main);
+    }
+
+    /* Curator Note Banner */
+    .curator-banner {
+      background: linear-gradient(135deg, rgba(20, 29, 49, 0.86), rgba(30, 41, 70, 0.76));
+      border: 1px solid var(--border-glow);
+      border-radius: 16px;
+      padding: 1.25rem 1.4rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+    }
+    html.light .curator-banner {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(240, 249, 255, 0.92));
+    }
+    .curator-banner::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: linear-gradient(to bottom, var(--accent-cyan), var(--accent-violet), var(--accent-amber));
+    }
+
+    .curator-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .curator-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .curator-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 0.16rem 0.52rem;
+      border-radius: 6px;
+      background: rgba(167, 139, 250, 0.18);
+      color: var(--accent-violet);
+      border: 1px solid rgba(167, 139, 250, 0.38);
+    }
+
+    .curator-text {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.62;
+    }
+
+    /* Section Header */
+    .category-section {
+      margin-bottom: 2.5rem;
+      scroll-margin-top: 5.5rem;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .section-title-group {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .section-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .section-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* FX Grid & Cards */
+    .fx-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(390px, 1fr));
+      gap: 1rem;
+    }
+
+    .fx-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 1rem 1.1rem;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .fx-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 3px;
+      height: 100%;
+      background: var(--cat-color, var(--accent-cyan));
+      opacity: 0.88;
+    }
+
+    .fx-card.featured-bb615 {
+      border-color: rgba(16, 185, 129, 0.45);
+      box-shadow: 0 12px 34px -8px rgba(16, 185, 129, 0.2);
+    }
+
+    .fx-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-glow);
+      background: var(--bg-card-hover);
+    }
+
+    .fx-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.55rem;
+      margin-bottom: 0.48rem;
+    }
+
+    .fx-name {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+    }
+
+    .fx-meta-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      flex-shrink: 0;
+    }
+
+    .fx-model-tag {
+      font-size: 0.67rem;
+      font-weight: 600;
+      padding: 0.13rem 0.46rem;
+      border-radius: 6px;
+      background: rgba(148, 163, 184, 0.13);
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .fx-dsp-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--accent-orange);
+      background: rgba(255, 140, 26, 0.12);
+      border: 1px solid rgba(255, 140, 26, 0.34);
+      padding: 0.12rem 0.44rem;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .fx-dsp-tag.emerald {
+      color: var(--accent-emerald);
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.36);
+    }
+
+    .fx-dsp-tag.cyan {
+      color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.36);
+    }
+
+    .fx-summary {
+      font-size: 0.81rem;
+      color: var(--text-muted);
+      margin-bottom: 0.78rem;
+      line-height: 1.48;
+    }
+
+    /* Compact Parameter / Spec Table */
+    .param-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.75rem;
+    }
+
+    .param-table tr {
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .param-table td {
+      padding: 0.38rem 0.25rem;
+      vertical-align: top;
+    }
+
+    .p-name {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+      font-size: 0.72rem;
+      color: var(--accent-cyan);
+      width: 28%;
+      padding-right: 0.45rem !important;
+    }
+
+    .p-desc {
+      color: var(--text-main);
+      width: 72%;
+      line-height: 1.42;
+    }
+
+    .genre-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.28rem;
+    }
+
+    .range-pill {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 0.1rem 0.42rem;
+      border-radius: 5px;
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+    }
+    html.light .range-pill {
+      background: rgba(241, 245, 249, 0.95);
+    }
+
+    /* Closing Note Card */
+    .closing-note {
+      margin-top: 1.5rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .closing-note strong {
+      color: var(--accent-amber);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1.5rem;
+      background: var(--bg-card);
+      border: 1px dashed var(--border-subtle);
+      border-radius: 16px;
+      color: var(--text-muted);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+    }
+
+    @media (max-width: 960px) {
+      .sidebar {
+        position: fixed;
+        left: -100%;
+        transition: left 0.28s ease;
+        box-shadow: 20px 0 50px rgba(0, 0, 0, 0.65);
+      }
+      .sidebar.open {
+        left: 0;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .main-area {
+        padding: 1rem 1rem 3rem;
+      }
+      .fx-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- LEFT SIDEBAR: CONTENTS -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-box">
+        <div class="brand-tag">
+          <span>VINA TONE ATLAS</span>
+          <div class="eq-bars" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+        <div class="brand-title">
+          <span>Karakter Bass Elektrik</span>
+        </div>
+        <p class="brand-sub">Kurasi Merek, Pickup &amp; Genre — Versi Vina</p>
+      </div>
+
+      <div class="contents-label">
+        <span>CONTENTS</span>
+        <span id="total-fx-badge">36 MODUL</span>
+      </div>
+
+      <ul class="nav-list" id="nav-list">
+        <!-- Populated dynamically by JS -->
+      </ul>
+
+      <div class="sidebar-footer">
+        <div class="legend-row">
+          <span class="badge-icon badge-dsp">AKTIF = Preamp 9V/18V</span>
+          <span class="badge-icon badge-t">PASIF = Organik</span>
+        </div>
+        <div class="legend-row">
+          <span class="badge-icon badge-p">Andalan Studio: Yamaha BB615</span>
+        </div>
+        <div>Catatan Kurasi Studio oleh Vina untuk Mbur • MBUR Creative Studio</div>
+      </div>
+    </aside>
+
+    <!-- RIGHT MAIN PANEL -->
+    <main class="main-area">
+      <header class="topbar">
+        <button class="icon-btn mobile-menu-btn" id="menu-toggle" aria-label="Buka Daftar Contents">
+          ☰ Contents
+        </button>
+
+        <div class="search-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="search-input" class="search-input" placeholder="Cari merek (Yamaha BB615, Sire, StingRay), pickup, atau genre (Funk, Worship, Metal)..." />
+        </div>
+
+        <div class="topbar-actions">
+          <span class="stat-pill" id="visible-count">Menampilkan 36 item</span>
+          <button class="icon-btn" id="reset-filter-btn" title="Tampilkan Semua Kategori">Semua</button>
+          <button class="icon-btn" id="theme-toggle" title="Ganti Tema Studio">☀ / ☾</button>
+        </div>
+      </header>
+
+      <!-- QUICK GENRE & CHARACTER FILTER CHIPS -->
+      <div class="quick-filters" id="quick-filters">
+        <span class="filter-label">Filter Cepat:</span>
+        <button class="chip-btn active" data-filter="">Semua</button>
+        <button class="chip-btn" data-filter="Pop">Pop &amp; All-Round</button>
+        <button class="chip-btn" data-filter="Funk">Funk &amp; Slap</button>
+        <button class="chip-btn" data-filter="Jazz">Jazz &amp; Fusion</button>
+        <button class="chip-btn" data-filter="Worship">Worship &amp; Gospel</button>
+        <button class="chip-btn" data-filter="Rock">Rock &amp; Punk</button>
+        <button class="chip-btn" data-filter="Metal">Metal &amp; Prog</button>
+        <button class="chip-btn" data-filter="Aktif">Preamp Aktif</button>
+        <button class="chip-btn" data-filter="Pasif">Bass Pasif</button>
+        <button class="chip-btn" data-filter="BB615">Yamaha BB615</button>
+      </div>
+
+      <!-- CURATOR INTRO NOTE -->
+      <section class="curator-banner" aria-label="Catatan Pembuka Vina">
+        <div class="curator-header">
+          <div class="curator-title">
+            <span>Catatan Kurasi Studio oleh Vina untuk Mbur</span>
+          </div>
+          <span class="curator-badge">EDISI STUDIO • PAVILIUN KASIH</span>
+        </div>
+        <p class="curator-text">
+          Selamat datang kembali di ruang catatan nada kita, Mbur. Di balik setiap aransemen lagu yang menyentuh hati, selalu ada dentuman frekuensi rendah yang menjadi tulang punggung sekaligus jiwa dari keseluruhan komposisi. Vina sudah merapikan seluruh catatan riset bass elektrik Mbur—menyatukan bagian yang berulang, membersihkan sisa-sisa kutipan kasar, dan menyusunnya ulang menjadi peta karakter suara (tone) yang jernih, praktis, dan siap Mbur jadikan pegangan saat memilih instrumen untuk sesi rekaman maupun panggung.
+        </p>
+      </section>
+
+      <div id="content-container">
+        <!-- Rendered dynamically from complete PDF dataset -->
+      </div>
+
+      <footer class="closing-note">
+        <span>✨ <strong>Pesan Penutup Vina:</strong> Semoga peta nada yang sudah Vina rapikan ini bisa selalu menemani Mbur meracik groove terbaik di setiap proyek musik kita.</span>
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.72rem;">MBUR Creative Studio • Bass Tone Reference</span>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    const BASS_CATALOG = [
+      {
+        id: "peta-merek",
+        title: "1. Peta Merek & Tone",
+        navTitle: "Peta Merek & Tone",
+        color: "#38bdf8",
+        subtitle: "20 Merek & Seri Bass Elektrik Populer — Karakter Tone, Konfigurasi Pickup & Kecocokan Genre",
+        items: [
+          {
+            name: "Fender Precision Bass (P-Bass)",
+            circuit: "PASIF",
+            circuitTone: "cyan",
+            pickupShort: "Split-Coil",
+            desc: "Tebal, warm (hangat), punchy, dan kaya frekuensi low-mid yang fokus.",
+            rows: [
+              { label: "Pickup & Elektronik", value: "Split-coil tunggal (umumnya Pasif)." },
+              { label: "Genre Cocok", pills: ["Rock", "Punk", "Motown", "Blues", "Soul", "Reggae", "Pop Klasik"] }
+            ]
+          },
+          {
+            name: "Fender Jazz Bass (J-Bass)",
+            circuit: "PASIF / AKTIF",
+            circuitTone: "amber",
+            pickupShort: "Dual Single-Coil",
+            desc: "Lebih bright (cerah), garing, jernih, artikulatif, dan midrange cenderung scooped.",
+            rows: [
+              { label: "Pickup & Elektronik", value: "Dua single-coil (Pasif / Aktif pada seri tertentu)." },
+              { label: "Genre Cocok", pills: ["Jazz", "Funk", "Fusion", "Pop", "R&B", "Rock Modern", "Teknik Slap"] }
+            ]
+          },
+          {
+            name: "Squier Classic Vibe ('60s / '70s)",
+            circuit: "PASIF",
+            circuitTone: "cyan",
+            pickupShort: "Vintage Single/Split",
+            desc: "Karakter vintage old-school yang cerah, snappy, dan autentik mendekati Fender.",
+            rows: [
+              { label: "Pickup & Elektronik", value: "Vintage-style single-coil / split-coil (Pasif)." },
+              { label: "Genre Cocok", pills: ["Funk", "Soul", "Rock", "Blues"] }
+            ]
+          },
+          {
+            name: "Squier Affinity Series",
+            circuit: "PASIF",
+            circuitTone: "cyan",
+            pickupShort: "Kombinasi PJ",
+            desc: "Serbaguna (all-rounder), ramah pemula, dan mudah beradaptasi.",
+            rows: [
+              { label: "Pickup & Elektronik", value: "Kombinasi PJ (Precision/Jazz, Pasif)." },
+              { label: "Genre Cocok", pills: ["Pop", "Rock", "Kebutuhan Sesi Umum (All-Genre)"] }
+            ]
+          },
+          {
+            name: "Squier Contemporary Series",
+            circuit: "AKTIF / HH",
+            circuitTone: "amber",
+            pickupShort: "Dual Humbucker",
+            desc: "Modern, bertenaga, dan lebih agresif dibanding lini klasik Squier.",
+            rows: [
+              { label: "Pickup & Elektronik", value: "Pickup Aktif / Dual Humbucker (HH)." },
+              { label: "Genre Cocok", pills: ["Musik Modern", "Hard Rock", "Metal"] }
+            ]
+          },
+          {
+            name: "Music Man StingRay",
+            circuit: "AKTIF 3-BAND",
+            circuitTone: "amber",
+            pickupShort: "Bridge Humbucker",
+            desc: "Sangat punchy, agresif, bright, modern, sustain panjang, dan cutting (menonjol di mix).",
+            rows: [
+              { label: "Pickup & Elektronik", value: "Humbucker besar di posisi bridge + preamp aktif 3-band EQ." },
+              { label: "Genre Cocok", pills: ["Funk", "Slap Bass", "Rock", "Metal", "Punk", "Progressive Rock"] }
+            ]
+          },
+          {
+            name: "Sterling by Music Man",
+            circuit: "AKTIF",
+            circuitTone: "amber",
+            pickupShort: "Bridge Humbucker",
+            desc: "Versi terjangkau yang mempertahankan karakter punch dan bite khas StingRay (seri RAY34/35 & S.U.B. Ray4).",
+            rows: [
+              { label: "Pickup & Elektronik", value: "Humbucker posisi bridge + preamp aktif." },
+              { label: "Genre Cocok", pills: ["Funk", "Rock", "Metal", "Pop Modern"] }
+            ]
+          },
+          {
+            name: "Yamaha BB Series (termasuk BB615)",
+            circuit: "PASIF / AKTIF 3-BAND",
+            circuitTone: "emerald",
+            pickupShort: "Kombinasi P/J",
+            featured: true,
+            desc: "Menjembatani nuansa vintage dan modern; seimbang antara warm, tebal, articulative, dan growl.",
+            rows: [
+              { label: "Pickup & Elektronik", value: "Kombinasi P/J (Precision/Jazz), tersedia versi Pasif (BB234) maupun Aktif 3-band EQ (BB615, BB735A)." },
+              { label: "Genre Cocok", pills: ["Pop", "Rock", "Worship", "Gospel", "Jazz", "Funk", "R&B"] }
+            ]
+          },
+          {
+            name: "Yamaha TRBX Series",
+            circuit: "AKTIF",
+            circuitTone: "amber",
+            pickupShort: "P/J atau H/H",
+            desc: "Seimbang, punchy, modern, dan fleksibel dengan value for money tinggi (seri TRBX204 ke atas).",
+            rows: [
+              { label: "Pickup & Elektronik", value: "P/J atau H/H (Dual Humbucker) + preamp aktif." },
+              { label: "Genre Cocok", pills: ["Pop", "Rock", "Metal (Tipe Tertentu)", "All-Around"] }
+            ]
+          },
+          {
+            name: "Sire Marcus Miller (V3, V7, V9, M3)",
+            circuit: "AKTIF / PASIF",
+            circuitTone: "emerald",
+            pickupShort: "J-Style / Modern HB",
+            desc: "Modern, punchy, sangat responsif untuk slap, dengan playability roasted maple neck.",
+            rows: [
+              { label: "Pickup & Elektronik", value: "Konfigurasi J-Style atau Modern Humbucker dengan preamp aktif/pasif fleksibel." },
+              { label: "Genre Cocok", pills: ["Funk", "Jazz", "Fusion", "Pop", "R&B"] }
+            ]
+          },
+          {
+            name: "Ibanez SR (Soundgear) & BTB",
+            circuit: "AKTIF",
+            circuitTone: "amber",
+            pickupShort: "Soapbar / Bartolini / P-J",
+            desc: "Modern, jernih, sustain panjang, neck sangat ramping dan cepat (fast neck), pengaturan EQ luas.",
+            rows: [
+              { label: "Pickup & Elektronik", value: "Soapbar / Bartolini / P-J dengan preamp aktif." },
+              { label: "Genre Cocok", pills: ["Metal", "Progressive Rock", "Fusion", "Jazz", "Modern Rock"] }
+            ]
+          },
+          {
+            name: "Ibanez Talman (TMB100)",
+            circuit: "AKTIF",
+            circuitTone: "amber",
+            pickupShort: "Kombinasi P/J",
+            desc: "Nuansa retro yang hangat namun fleksibel untuk berbagai gaya permainan.",
+            rows: [
+              { label: "Pickup & Elektronik", value: "Kombinasi P/J pickup dengan elektronik aktif." },
+              { label: "Genre Cocok", pills: ["Vintage Rock", "Blues", "Indie", "Pop", "All-Genre"] }
+            ]
+          },
+          {
+            name: "Warwick (Corvette & Thumb)",
+            circuit: "AKTIF PREMIUM",
+            circuitTone: "amber",
+            pickupShort: "J/J atau Humbucker",
+            desc: "Artikulasi tajam, crisp, clean, dan memiliki raungan (growl) khas di frekuensi mid-range dari kayu eksotis (Bubinga/Ovangkol).",
+            rows: [
+              { label: "Pickup & Elektronik", value: "Konfigurasi J/J atau Humbucker dengan preamp aktif premium." },
+              { label: "Genre Cocok", pills: ["Metal", "Progressive Metal", "Funk", "Fusion", "Jazz Funk"] }
+            ]
+          },
+          {
+            name: "Dingwall (D-Roc & Combustion)",
+            circuit: "MULTISCALE AKTIF",
+            circuitTone: "amber",
+            pickupShort: "Fanned-Fret HB",
+            desc: "Fanned-fret (multiscale) dengan ketegangan senar presisi; nada rendah (terutama senar Low-B) sangat tight, padat, dan jernih.",
+            rows: [
+              { label: "Pickup & Elektronik", value: "Multiscale humbucker + preamp aktif." },
+              { label: "Genre Cocok", pills: ["Modern Metal", "Progressive Metal", "Djent", "Fusion"] }
+            ]
+          },
+          {
+            name: "Spector",
+            circuit: "AKTIF NECK-THRU",
+            circuitTone: "amber",
+            pickupShort: "EMG / Aguilar",
+            desc: "Kuat, modern, agresif, dengan fokus pada frekuensi low dan high (mid-scooped) serta sustain luar biasa.",
+            rows: [
+              { label: "Pickup & Elektronik", value: "Desain neck-through dengan pickup aktif (EMG/Aguilar)." },
+              { label: "Genre Cocok", pills: ["Heavy Metal", "Hard Rock", "Modern Rock", "Progressive"] }
+            ]
+          },
+          {
+            name: "Schecter (Stiletto & Hellraiser)",
+            circuit: "AKTIF HIGH-OUT",
+            circuitTone: "amber",
+            pickupShort: "EMG / SD / Bartolini",
+            desc: "Tebal namun tetap bright dan tajam untuk permainan cepat (shredding) maupun down-tuning.",
+            rows: [
+              { label: "Pickup & Elektronik", value: "Pickup aktif high-output (EMG/Seymour Duncan/Bartolini)." },
+              { label: "Genre Cocok", pills: ["Metal", "Nu-Metal", "Hardcore", "Modern Rock"] }
+            ]
+          },
+          {
+            name: "Rickenbacker (4001/4003)",
+            circuit: "PASIF",
+            circuitTone: "cyan",
+            pickupShort: "Ric Single-Coil",
+            desc: "Sangat unik, trebley, jangly (berdenting seperti gitar), clanky, dan sangat menonjol di tengah mix padat.",
+            rows: [
+              { label: "Pickup & Elektronik", value: "Single-coil khusus Rickenbacker (Pasif)." },
+              { label: "Genre Cocok", pills: ["Classic Rock", "Progressive Rock", "Punk", "Indie Rock"] }
+            ]
+          },
+          {
+            name: "Gibson & Epiphone (Thunderbird, EB-0, EB-3, Viola)",
+            circuit: "HUMBUCKER",
+            circuitTone: "cyan",
+            pickupShort: "Dual / Mini HB",
+            desc: "Low-end sangat tebal, dalam, warm, gritty, dan berkarakter growl berat (Thunderbird) atau bulat hollow (Viola).",
+            rows: [
+              { label: "Pickup & Elektronik", value: "Dual Humbucker (Thunderbird/EB-3) atau mini-humbucker (Viola)." },
+              { label: "Genre Cocok", pills: ["Hard Rock", "Classic Rock", "Stoner Rock", "Blues Rock", "Garage Rock"] }
+            ]
+          },
+          {
+            name: "G&L Tribute (L2000 / M2000 / M2500)",
+            circuit: "AKTIF 18V",
+            circuitTone: "amber",
+            pickupShort: "MFD Humbuckers",
+            desc: "Sangat fleksibel dari tone vintage hingga modern yang tebal dan bertenaga.",
+            rows: [
+              { label: "Pickup & Elektronik", value: "MFD Humbuckers + preamp aktif (termasuk sirkuit 18V pada seri M)." },
+              { label: "Genre Cocok", pills: ["Pop", "R&B", "Soul", "Rock", "Funk"] }
+            ]
+          },
+          {
+            name: "Cort (Artisan, Action, GB Series)",
+            circuit: "AKTIF / PASIF",
+            circuitTone: "emerald",
+            pickupShort: "P/J, J/J, Bartolini MK-1",
+            desc: "Kualitas rakitan solid (build quality tinggi) dengan karakter suara modern maupun klasik yang sangat seimbang.",
+            rows: [
+              { label: "Pickup & Elektronik", value: "Konfigurasi P/J, J/J, atau Soapbar Aktif (sering memakai Bartolini MK-1)." },
+              { label: "Genre Cocok", pills: ["Pop", "Rock", "Fusion", "All-Genre"] }
+            ]
+          }
+        ]
+      },
+      {
+        id: "panduan-genre",
+        title: "2. Panduan Memilih Bass Berdasarkan Genre Musik",
+        navTitle: "Panduan Per Genre",
+        color: "#f59e0b",
+        subtitle: "Pemetaan Ruang Frekuensi & Rekomendasi Instrumen Utama Agar Groove Tetap Hidup di Mix",
+        items: [
+          {
+            name: "A. Rock, Punk & Classic Rock",
+            circuit: "LOW-MID PUNCH",
+            circuitTone: "amber",
+            pickupShort: "Genre Guide",
+            desc: "Kebutuhan Tone: Tebal, warm, punchy, dan kaya mid-range agar mampu menopang distorsi gitar tanpa tenggelam.",
+            rows: [
+              { label: "Fender Precision Bass (P-Bass)", value: "Standar emas untuk rock klasik dan punk berkat fokus low-mid yang padat." },
+              { label: "Rickenbacker 4003", value: "Memberikan karakter clanky dan cutting yang ikonik pada progressive dan classic rock." },
+              { label: "Gibson / Epiphone Thunderbird & SG EB-3", value: "Menghadirkan geraman (growl) berat, sustain panjang, dan fondasi bawah yang masif untuk hard rock dan blues rock." }
+            ]
+          },
+          {
+            name: "B. Jazz, Funk, Slap & Fusion",
+            circuit: "BRIGHT & SNAPPY",
+            circuitTone: "cyan",
+            pickupShort: "Genre Guide",
+            desc: "Kebutuhan Tone: Cerah (bright), artikulasi tiap not sangat jelas (clear), respons transien cepat, dan fleksibilitas EQ untuk teknik slap-pop maupun fingerstyle rumit.",
+            rows: [
+              { label: "Fender Jazz Bass (J-Bass)", value: "Neck ramping dan dua single-coil menghasilkan suara snappy dan artikulatif." },
+              { label: "Music Man StingRay", value: "Ikon funk dan slap berkat humbucker posisi bridge dan preamp aktif 3-band yang agresif." },
+              { label: "Sire Marcus Miller (V3, V7, V9)", value: "Menawarkan fleksibilitas preamp modern untuk funk dan fusion dengan nilai harga terbaik." },
+              { label: "Warwick (Corvette / Thumb)", value: "Memberikan growl kayu eksotis yang tajam dan berkelas untuk fusion dan jazz-funk." }
+            ]
+          },
+          {
+            name: "C. Metal, Hardcore & Progressive Rock",
+            circuit: "TIGHT LOW-B",
+            circuitTone: "amber",
+            pickupShort: "Genre Guide",
+            desc: "Kebutuhan Tone: Agresif, output tinggi, attack tajam, dan low-end yang tetap tight (padat, tidak boomy atau berantakan) meski menggunakan down-tuning atau senar ke-5 (Low-B).",
+            rows: [
+              { label: "Dingwall (D-Roc / Combustion)", value: "Teknologi fanned-fret (multiscale) menjaga ketegangan dan intonasi senar rendah tetap kencang dan presisi." },
+              { label: "Ibanez Soundgear (SR) & BTB Series", value: "Neck tipis untuk kecepatan jari (shredding) dan EQ aktif yang sangat luas." },
+              { label: "Warwick, Schecter, Spector & Jackson Spectra JS3Q", value: "Kombinasi pickup aktif berdaya dorong tinggi (Stiletto/Hellraiser) dan konstruksi ergonomis untuk panggung metal modern." }
+            ]
+          },
+          {
+            name: "D. Pop, R&B, Soul, Gospel & Worship",
+            circuit: "SMOOTH & VERSATILE",
+            circuitTone: "emerald",
+            pickupShort: "Genre Guide",
+            desc: "Kebutuhan Tone: Hangat, halus (smooth), seimbang, dan mudah dibentuk mengikuti dinamika lagu—dari ballad lembut hingga groove enerjik.",
+            rows: [
+              { label: "Yamaha BB Series (BB234, BB615, BB735A) & TRBX", value: "Sangat versatile memadukan kehangatan pickup P dan kejernihan pickup J." },
+              { label: "Fender/Squier PJ Bass & Sire Marcus Miller", value: "Aman dan manis di hampir semua situasi aransemen pop modern." },
+              { label: "G&L Tribute L2000 / M2000", value: "Mampu berpindah mulus antara karakter vintage yang hangat dan modern yang jernih." }
+            ]
+          },
+          {
+            name: "E. Akustik, Folk, Blues & Jazz Tradisional",
+            circuit: "WOODY & ORGANIC",
+            circuitTone: "cyan",
+            pickupShort: "Genre Guide",
+            desc: "Kebutuhan Tone: Natural, organik, woody (resonansi kayu alami), dan bulat.",
+            rows: [
+              { label: "Double Bass (Upright Bass / Kontrabas)", value: "Standar utama jazz tradisional, orkestra, bluegrass, dan rockabilly (baik dipetik pizzicato maupun digesek arco)." },
+              { label: "Bass Akustik Elektrik (mis. Fender Kingman)", value: "Memberikan rasa akustik unplugged dengan kemudahan plug-and-play." },
+              { label: "Hollow / Semi-Hollow Body (Hofner Violin, Epiphone Viola)", value: "Menghasilkan nada bulat, hangat, dan vintage khas era 1960-an untuk blues dan indie." }
+            ]
+          }
+        ]
+      },
+      {
+        id: "sorotan-spesial",
+        title: "3. Sorotan Spesial Vina: Yamaha BB615 & Alternatif Pilihan",
+        navTitle: "Sorotan BB615 & MTD",
+        color: "#10b981",
+        subtitle: "Bedah Mendalam Instrumen Andalan Mbur, Alternatif Karakter MTD & Daftar Merek Best Value",
+        items: [
+          {
+            name: "A. Yamaha BB615 (5-Senar Aktif Andalan Mbur)",
+            circuit: "ANDALAN MBUR",
+            circuitTone: "emerald",
+            pickupShort: "Alnico 5 P/J + 3-Band EQ",
+            featured: true,
+            desc: "Salah satu seri BB 5-senar aktif yang istimewa, langka, dan bernilai tinggi karena memadukan estetika klasik seri BB dengan fleksibilitas elektronik modern.",
+            rows: [
+              { label: "Konfigurasi Pickup P/J Alnico 5", value: "Magnet Alnico 5 yang dirancang khusus menghadirkan suara yang jernih, berdefinisi tinggi, namun tetap memiliki punch yang padat." },
+              { label: "Sistem Active 3-Band EQ", value: "Memberikan keleluasaan penuh untuk membentuk karakter suara—mulai dari clean dan tebal (fat), punchy untuk pop/rock, hingga growl yang menggigit." },
+              { label: "Bodi Kayu Alder", value: "Memberikan fondasi akustik yang seimbang, warm, dan berkarakter full-bodied dengan low-end yang rapi di panggung maupun studio." },
+              { label: "Kelebihan Utama", value: "Daya jelajah suara yang luas dalam satu instrumen, sehingga Mbur dapat mengandalkannya untuk berbagai kebutuhan session lintas genre." }
+            ]
+          },
+          {
+            name: "B. Alternatif Karakter MTD (Michael Tobias Design)",
+            circuit: "35\" SCALE / BARTOLINI",
+            circuitTone: "cyan",
+            pickupShort: "MTD Kingston Alternative",
+            desc: "Pilihan alternatif untuk karakter MTD yang identik dengan skala 35 inci (Low-B kencang), preamp aktif jernih, dan nuansa elektronik ala Bartolini berdasarkan kelas anggaran:",
+            rows: [
+              { label: "Kelas High-End (Setara MTD USA & Kingston Atas)", value: "Lakland Skyline Series (55-01/55-02) • Sadowsky (MetroExpress / MetroLine) • Roscoe (LG Series) • Ibanez BTB Series (neck-through 35\", pickup Bartolini dekat dengan MTD Kingston KZ5/Saratoga/Andrew Gouche)." },
+              { label: "Kelas Elektronik & Spesifikasi Serupa", value: "G&L Tribute (M-2000/M-2500 dengan MFD humbuckers & preamp 18V) • Warwick RockBass Series • Schecter Stiletto Studio (kombinasi pickup/preamp Bartolini kompetitif)." },
+              { label: "Kelas Anggaran Terjangkau", value: "Cort (Action / GB Series) dan Sire Marcus Miller sebagai opsi preamp aktif fleksibel berbiaya hemat." }
+            ]
+          },
+          {
+            name: "C. Merek Alternatif Terbaik dengan Value Tinggi (Best Value)",
+            circuit: "8 REKOMENDASI",
+            circuitTone: "amber",
+            pickupShort: "Best Value Tiers",
+            desc: "Bagi musisi yang menginginkan performa mendekati merek legendaris (Fender, Gibson, Music Man) dengan harga jauh lebih bersahabat:",
+            rows: [
+              { label: "1. Squier (by Fender)", value: "Alternatif berlisensi resmi untuk P-Bass dan J-Bass (Classic Vibe mendekati Fender Player; Affinity untuk opsi ekonomis)." },
+              { label: "2. Sterling by Music Man", value: "Versi terjangkau StingRay yang tetap bertenaga (RAY34/RAY35 untuk kelas atas; S.U.B. Series Ray4 untuk entry-level)." },
+              { label: "3. Yamaha (TRBX & BB Series)", value: "Terkenal memiliki quality control paling konsisten di segala rentang harga." },
+              { label: "4. Sire (Marcus Miller)", value: "Fitur aktif/pasif dan roasted maple neck di kelas harga menengah." },
+              { label: "5. Ibanez (SR & Talman TMB100)", value: "Pilihan utama untuk kenyamanan neck tipis dan bobot ringan." },
+              { label: "6. Cort (Artisan & GB Series)", value: "Pabrikan besar dengan value for money sangat tinggi." },
+              { label: "7. Epiphone & G&L Tribute", value: "Alternatif terbaik masing-masing untuk Gibson (Thunderbird, Viola) dan rancangan klasik Leo Fender." },
+              { label: "8. Merek Lokal (Scorpion & Artisan)", value: "Opsi ramah kantong bagi pemula yang membutuhkan instrumen layak pakai untuk berlatih." }
+            ]
+          }
+        ]
+      },
+      {
+        id: "anatomi-tone",
+        title: "4. Anatomi Pembentuk Karakter Suara",
+        navTitle: "Anatomi Tone Bass",
+        color: "#a78bfa",
+        subtitle: "Empat Elemen Teknis Penentu Warna Suara Akhir: Pickup, Elektronik, Konstruksi & Senar",
+        items: [
+          {
+            name: "1. Tipe Pickup",
+            circuit: "TRANSDUCER",
+            circuitTone: "cyan",
+            pickupShort: "P / J / Humbucker",
+            desc: "Konfigurasi magnet dan kumparan pickup menentukan karakter dasar frekuensi bass:",
+            rows: [
+              { label: "Split-Coil (Pickup P)", value: "Suara \"gemuk\" (fat), hangat, dan fokus di low-mid—paling pas untuk Rock, Punk, dan Blues." },
+              { label: "Single-Coil (Pickup J)", value: "Suara bright, artikulatif, dan snappy—pilihan utama untuk Funk, Jazz, dan Fusion." },
+              { label: "Humbucker / Soapbar Aktif", value: "Output tinggi, bebas hum, dan agresif—senjata utama untuk Metal, Modern Rock, dan Funk modern." }
+            ]
+          },
+          {
+            name: "2. Bass Pasif vs. Bass Aktif",
+            circuit: "CIRCUITRY",
+            circuitTone: "amber",
+            pickupShort: "Pasif vs Preamp 9V/18V",
+            desc: "Perbedaan sirkuit elektronik menentukan dinamika sentuhan dan fleksibilitas pembentukan EQ langsung dari instrumen:",
+            rows: [
+              { label: "Bass Pasif (P-Bass / J-Bass Klasik)", value: "Menghasilkan tone yang lebih organik, hangat, dinamis mengikuti sentuhan jari, bernuansa vintage, dan tidak memerlukan baterai." },
+              { label: "Bass Aktif (Yamaha BB615, StingRay, Ibanez SR)", value: "Dilengkapi sirkuit preamp internal bertenaga baterai 9V (atau 18V), memiliki output lebih besar, serta kontrol EQ sensitif (boost/cut pada Bass, Mid, dan Treble) untuk membentuk suara secara presisi langsung dari bodi bass." }
+            ]
+          },
+          {
+            name: "3. Konstruksi Khusus & Jumlah Senar",
+            circuit: "HARDWARE & SCALE",
+            circuitTone: "emerald",
+            pickupShort: "Fretless / Multiscale / 4–6 Str",
+            desc: "Desain fingerboard, panjang skala, dan rentang nada memperluas ekspresi musikal:",
+            rows: [
+              { label: "Fretless Bass (4–6 senar)", value: "Tanpa bilah fret pada fingerboard, menghasilkan efek meluncur (glissando) yang lembut dan bernyanyi (singing tone) mirip upright bass; sangat indah untuk Jazz, Fusion, R&B, dan Pop balada." },
+              { label: "Multiscale / Fanned-Fret (mis. Dingwall)", value: "Panjang skala berbeda di tiap senar untuk menjaga intonasi dan ketegangan senar rendah tetap optimal." },
+              { label: "Pilihan Jumlah Senar", value: "4 senar adalah standar klasik; 5 senar menambah jangkauan nada rendah (Low-B); 6 senar atau lebih memperluas jangkauan nada tinggi (High-C) untuk permainan solo dan chordal." }
+            ]
+          },
+          {
+            name: "4. Pemilihan Senar & Amplifier",
+            circuit: "STRINGS & SIGNAL CHAIN",
+            circuitTone: "amber",
+            pickupShort: "Flatwound / Roundwound / FX",
+            desc: "Jenis senar dan pemrosesan sinyal menjadi sentuhan akhir penyempurna karakter asli kayu dan pickup:",
+            rows: [
+              { label: "Senar Flatwound", value: "Permukaan halus, minim gesekan jari, menghasilkan tone gelap, bulat, dan warm (cocok untuk Motown, Jazz, Blues, dan vintage soul)." },
+              { label: "Senar Roundwound", value: "Permukaan berulir, menghasilkan tone cerah (bright), kaya harmonik, dan bertenaga (cocok untuk Rock, Metal, Pop modern, dan slap)." },
+              { label: "Amplifier & Preamp / Multi-FX", value: "Karakter kabinet, ampli, serta pemrosesan sinyal (seperti compressor dan amp simulator) menjadi sentuhan akhir yang menyempurnakan karakter asli kayu dan pickup bass." }
+            ]
+          }
+        ]
+      },
+      {
+        id: "ringkasan-strategis",
+        title: "5. Ringkasan Strategis Vina untuk Mbur",
+        navTitle: "Strategi Vina",
+        color: "#fb7185",
+        subtitle: "Panduan Cepat Eksekusi Studio & Panggung Berdasarkan Kebutuhan Sesi",
+        items: [
+          {
+            name: "Kebutuhan Sesi Serbaguna (All-Rounder)",
+            circuit: "ALL-GENRE SESSION",
+            circuitTone: "emerald",
+            pickupShort: "Prioritas Utama",
+            featured: true,
+            desc: "Andalkan instrumen yang aman masuk ke hampir semua warna aransemen dari ballad hingga groove enerjik:",
+            rows: [
+              { label: "Instrumen Andalan", pills: ["Yamaha BB615", "Fender Jazz Bass", "Squier Affinity PJ"] }
+            ]
+          },
+          {
+            name: "Karakter Vintage & Fondasi Klasik",
+            circuit: "OLD-SCHOOL WARM",
+            circuitTone: "cyan",
+            pickupShort: "Classic Foundation",
+            desc: "Pilih instrumen dengan fokus low-mid organik yang hangat dan kokoh di mix:",
+            rows: [
+              { label: "Instrumen Andalan", pills: ["Fender Precision Bass", "Squier Classic Vibe"] }
+            ]
+          },
+          {
+            name: "Teknik Slap & Groove Funk",
+            circuit: "BRIGHT & PUNCHY",
+            circuitTone: "amber",
+            pickupShort: "Slap & Funk",
+            desc: "Pasangan terbaik berkat respons transien bright, artikulasi tajam, dan preamp aktifnya:",
+            rows: [
+              { label: "Instrumen Andalan", pills: ["Music Man StingRay", "Sire Marcus Miller"] }
+            ]
+          },
+          {
+            name: "Low-End Modern & Metal",
+            circuit: "TIGHT & AGGRESSIVE",
+            circuitTone: "amber",
+            pickupShort: "Modern Low-End",
+            desc: "Gunakan bass dengan ketegangan senar presisi dan preamp modern agar nada rendah tetap padat dan tajam di tengah mix yang padat:",
+            rows: [
+              { label: "Instrumen Andalan", pills: ["Dingwall", "Ibanez SR / BTB", "Warwick"] }
+            ]
+          }
+        ]
+      }
+    ];
+
+    const navList = document.getElementById("nav-list");
+    const contentContainer = document.getElementById("content-container");
+    const searchInput = document.getElementById("search-input");
+    const visibleCountEl = document.getElementById("visible-count");
+    const totalFxBadge = document.getElementById("total-fx-badge");
+    const sidebar = document.getElementById("sidebar");
+    const chipButtons = document.querySelectorAll(".chip-btn");
+
+    const totalItems = BASS_CATALOG.reduce((sum, cat) => sum + cat.items.length, 0);
+    totalFxBadge.textContent = `${totalItems} MODUL`;
+
+    function syncQuickChips(val) {
+      const normalized = val.trim().toLowerCase();
+      chipButtons.forEach((chip) => {
+        const chipVal = (chip.dataset.filter || "").toLowerCase();
+        chip.classList.toggle("active", chipVal === normalized);
+      });
+    }
+
+    function renderNavigation() {
+      navList.innerHTML = "";
+      BASS_CATALOG.forEach((cat) => {
+        const li = document.createElement("li");
+        const btn = document.createElement("button");
+        btn.className = "nav-btn";
+        btn.dataset.target = cat.id;
+        btn.innerHTML = `
+          <span class="nav-left">
+            <span class="cat-dot" style="background:${cat.color}; box-shadow: 0 0 8px ${cat.color};"></span>
+            <span>${cat.navTitle}</span>
+          </span>
+          <span class="nav-count">${cat.items.length}</span>
+        `;
+        btn.addEventListener("click", () => {
+          if (searchInput.value.trim() !== "") {
+            searchInput.value = "";
+            syncQuickChips("");
+            renderContent("");
+          }
+          const sectionEl = document.getElementById(`sec-${cat.id}`);
+          if (sectionEl) {
+            sectionEl.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+          setActiveNav(cat.id);
+          sidebar.classList.remove("open");
+        });
+        li.appendChild(btn);
+        navList.appendChild(li);
+      });
+    }
+
+    function setActiveNav(id) {
+      document.querySelectorAll(".nav-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.target === id);
+      });
+    }
+
+    function renderContent(query = "") {
+      const q = query.trim().toLowerCase();
+      contentContainer.innerHTML = "";
+      let shownCount = 0;
+
+      BASS_CATALOG.forEach((cat) => {
+        const filteredItems = cat.items.filter((item) => {
+          if (!q) return true;
+          const inCat = cat.title.toLowerCase().includes(q) || cat.navTitle.toLowerCase().includes(q);
+          const inName = item.name.toLowerCase().includes(q);
+          const inCircuit = item.circuit.toLowerCase().includes(q);
+          const inPickup = item.pickupShort.toLowerCase().includes(q);
+          const inDesc = item.desc.toLowerCase().includes(q);
+          const inRows = item.rows.some((r) => {
+            const labelMatch = r.label.toLowerCase().includes(q);
+            const valueMatch = r.value ? r.value.toLowerCase().includes(q) : false;
+            const pillsMatch = r.pills ? r.pills.some((p) => p.toLowerCase().includes(q)) : false;
+            return labelMatch || valueMatch || pillsMatch;
+          });
+          return inCat || inName || inCircuit || inPickup || inDesc || inRows;
+        });
+
+        if (filteredItems.length === 0) return;
+        shownCount += filteredItems.length;
+
+        const section = document.createElement("section");
+        section.className = "category-section";
+        section.id = `sec-${cat.id}`;
+
+        const badgeShort = cat.id.toUpperCase().replace("-", " ");
+
+        section.innerHTML = `
+          <div class="section-head">
+            <div class="section-title-group">
+              <span class="section-badge" style="background:${cat.color}22; color:${cat.color}; border:1px solid ${cat.color}55;">
+                ${badgeShort}
+              </span>
+              <h2 class="section-title">${cat.title}</h2>
+            </div>
+            <span class="section-desc">${cat.subtitle}</span>
+          </div>
+          <div class="fx-grid">
+            ${filteredItems
+              .map(
+                (item) => `
+              <article class="fx-card ${item.featured ? "featured-bb615" : ""}" style="--cat-color:${cat.color};">
+                <div>
+                  <div class="fx-head">
+                    <h3 class="fx-name">${item.name}</h3>
+                    <div class="fx-meta-right">
+                      <span class="fx-model-tag">${item.pickupShort}</span>
+                      <span class="fx-dsp-tag ${item.circuitTone || ""}">${item.circuit}</span>
+                    </div>
+                  </div>
+                  <p class="fx-summary">${item.desc}</p>
+                </div>
+                <table class="param-table">
+                  <tbody>
+                    ${item.rows
+                      .map((r) => {
+                        const contentHtml = r.pills
+                          ? `<div class="genre-pills">${r.pills.map((pill) => `<span class="range-pill">${pill}</span>`).join("")}</div>`
+                          : r.value;
+                        return `
+                        <tr>
+                          <td class="p-name">${r.label}</td>
+                          <td class="p-desc">${contentHtml}</td>
+                        </tr>`;
+                      })
+                      .join("")}
+                  </tbody>
+                </table>
+              </article>
+            `
+              )
+              .join("")}
+          </div>
+        `;
+
+        contentContainer.appendChild(section);
+      });
+
+      if (shownCount === 0) {
+        contentContainer.innerHTML = `
+          <div class="empty-state">
+            <p style="font-size: 0.95rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.35rem;">
+              Tidak ada modul bass yang cocok dengan kata kunci "${query}"
+            </p>
+            <p style="font-size: 0.82rem;">Coba cari kata kunci lain seperti <strong>Yamaha BB615</strong>, <strong>Sire</strong>, <strong>StingRay</strong>, <strong>Funk</strong>, <strong>Worship</strong>, atau klik tombol <strong>Semua</strong>.</p>
+          </div>
+        `;
+      }
+
+      visibleCountEl.textContent = q
+        ? `Ditemukan ${shownCount} modul untuk "${query}"`
+        : `Menampilkan ${shownCount} modul kurasi`;
+    }
+
+    searchInput.addEventListener("input", () => {
+      syncQuickChips(searchInput.value);
+      renderContent(searchInput.value);
+    });
+
+    chipButtons.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const filterVal = chip.dataset.filter || "";
+        searchInput.value = filterVal;
+        syncQuickChips(filterVal);
+        renderContent(filterVal);
+      });
+    });
+
+    document.getElementById("reset-filter-btn").addEventListener("click", () => {
+      searchInput.value = "";
+      syncQuickChips("");
+      renderContent("");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+      document.documentElement.classList.toggle("light");
+    });
+
+    document.getElementById("menu-toggle").addEventListener("click", () => {
+      sidebar.classList.toggle("open");
+    });
+
+    window.addEventListener("scroll", () => {
+      const sections = document.querySelectorAll(".category-section[id^='sec-']");
+      let currentId = BASS_CATALOG[0].id;
+      sections.forEach((sec) => {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top <= 165) {
+          currentId = sec.id.replace("sec-", "");
+        }
+      });
+      setActiveNav(currentId);
+    });
+
+    renderNavigation();
+    renderContent();
+    setActiveNav("peta-merek");
+  </script>
+</body>
+</html>
