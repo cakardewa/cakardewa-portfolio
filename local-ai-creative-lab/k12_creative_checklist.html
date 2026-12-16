@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K12 · Creative Infrastructure Checklist</title>
+<style>
+:root {
+  color-scheme: dark;
+  --site-primary: #8f2333;
+  --site-secondary: #34363b;
+  --site-background: #17181b;
+  --site-on-primary: #fff7f8;
+  --site-on-secondary: #f4f1f2;
+  --site-on-background: #efedef;
+  --site-font-body: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --site-font-heading: Inter, ui-sans-serif, system-ui, sans-serif;
+  --site-heading-scale: 1;
+  --site-spacing-scale: 1;
+  --site-radius-scale: 1;
+  --site-decoration-opacity: 1;
+  --bg: var(--site-background);
+  --panel: #202125;
+  --panel2: #26272c;
+  --line: #3b3b42;
+  --muted: #a8a5ad;
+  --red: #a72b40;
+  --red2: #6f1c2b;
+  --pink: #d6a1b1;
+  --green: #87c8a0;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--site-on-background); font-family: var(--site-font-body); }
+#app { min-height: 100vh; width: 100%; border-radius: 0; background-color: var(--site-background); color: var(--site-on-background); position: relative; overflow: hidden; }
+.ambient { position:absolute; pointer-events:none; opacity:calc(.55 * var(--site-decoration-opacity)); width:420px;height:420px;filter:blur(90px);border-radius:50%;background:#722033;top:-220px;right:-110px; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: calc(32px * var(--site-spacing-scale)) calc(22px * var(--site-spacing-scale)) 60px; position:relative; }
+.topline { display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; margin-bottom:30px; }
+.brand { display:flex; gap:12px; align-items:center; letter-spacing:.13em; font-size:11px; font-weight:800; color:#d8d3d8; }
+.brand-mark { display:grid; place-items:center; width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,#a72b40,#4a1722);box-shadow:0 8px 28px #0005;color:white;font-size:18px; }
+.tag { border:1px solid #64303b; background:#391c24; color:#e9bac5; padding:8px 12px; border-radius:999px; font-size:11px; letter-spacing:.06em; }
+.hero { display:grid; grid-template-columns:1.5fr .8fr; gap:24px; align-items:stretch; margin-bottom:28px; }
+.eyebrow { color:var(--pink); font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.2em; margin:0 0 12px; }
+h1 { font-family:var(--site-font-heading); font-size:calc( clamp(34px, 5vw, 58px) * var(--site-heading-scale)); letter-spacing:-.055em; line-height:1.02; margin:0 0 17px; max-width:750px; }
+h1 span { color:#d56b7e; }
+.lead { color:#bdb9c1; line-height:1.7; max-width:690px; font-size:14px; margin:0; }
+.quote { margin-top:24px; padding:15px 18px; border-left:3px solid var(--red); background:linear-gradient(90deg,#61202d55,transparent); color:#e7dce0; font-size:13px; font-weight:600; }
+.quote small { display:block; color:#bcaab0; font-weight:400; margin-top:7px; }
+.summary { border:1px solid var(--line); border-radius:calc(20px * var(--site-radius-scale)); background:linear-gradient(150deg,#292a30,#1e1f23); padding:24px; display:flex; flex-direction:column; justify-content:space-between; min-height:245px; }
+.summary-head { display:flex; align-items:center; justify-content:space-between; color:#bcb7c0; font-size:12px; }
+.progress-ring { width:116px;height:116px;border-radius:50%;display:grid;place-items:center;margin:16px auto; background:conic-gradient(var(--red) var(--progress, 0%), #3c3c43 0); position:relative; }
+.progress-ring:before { content:"";position:absolute;inset:8px;border-radius:50%;background:#222328; }
+.progress-content { position:relative;text-align:center; }
+.progress-content strong { display:block;font-size:28px;letter-spacing:-.06em; }
+.progress-content small { color:var(--muted);font-size:10px; }
+.stats { display:grid;grid-template-columns:repeat(3,1fr);gap:8px; }
+.stat { border-top:1px solid var(--line);padding-top:12px; }
+.stat strong { display:block;font-size:20px; }
+.stat span { color:var(--muted);font-size:10px; }
+.toolbar { display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:20px 0 16px; }
+.filters { display:flex;gap:7px;flex-wrap:wrap; }
+button, input { font:inherit; }
+.btn, .filter { border:1px solid var(--line);border-radius:10px;background:#25262b;color:#ddd9df;padding:10px 13px;font-size:12px;cursor:pointer;transition:.18s ease; }
+.btn:hover,.filter:hover { border-color:#98505d;transform:translateY(-1px); }
+.btn.primary { background:var(--site-primary);border-color:var(--site-primary);color:#fff; }
+.btn.subtle { background:transparent; }
+.filter.active { background:#57212c;border-color:#8f3446;color:#ffe8ed; }
+.search { min-width:210px;max-width:280px;width:100%;border:1px solid var(--line);background:#222328;color:#eee;padding:11px 13px;border-radius:10px;outline:none; }
+.search:focus { border-color:#b84b61;box-shadow:0 0 0 3px #8f233322; }
+.cards { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px; }
+.card { background:var(--panel);border:1px solid var(--line);border-radius:calc(16px * var(--site-radius-scale));overflow:hidden;min-width:0; }
+.card-top { display:flex;gap:14px;padding:20px 20px 16px;align-items:flex-start;border-bottom:1px solid #35353c;background:linear-gradient(120deg,#2b2429,#222328 65%); }
+.number { flex:0 0 40px;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#57212c;color:#f4bdc8;font-size:15px;font-weight:800;border:1px solid #783343; }
+.card h2 { margin:0 0 5px;font-size:17px;letter-spacing:-.02em; }
+.card-desc { color:var(--muted);font-size:11px;line-height:1.55; }
+.count { margin-left:auto;white-space:nowrap;border:1px solid #45444c;border-radius:8px;padding:6px 8px;color:#c5c0c8;font-size:10px; }
+.items { padding:8px 20px 16px; }
+.item { display:flex;gap:11px;align-items:flex-start;padding:11px 0;border-bottom:1px solid #303137;cursor:pointer; }
+.item:last-child { border-bottom:0; }
+.item input { appearance:none; flex:0 0 17px;width:17px;height:17px;margin:2px 0 0;border:1px solid #66636c;border-radius:5px;background:#1b1c20;cursor:pointer;position:relative; }
+.item input:checked { background:var(--red);border-color:var(--red); }
+.item input:checked:after { content:"✓";position:absolute;left:2px;top:-2px;color:white;font-size:13px;font-weight:800; }
+.item-copy { min-width:0; }
+.item-title { font-size:12px;color:#e4e0e6;line-height:1.5;display:block; }
+.item-note { color:#918d97;font-size:10px;line-height:1.5;display:block;margin-top:3px; }
+.item.done .item-title { color:#8d8992;text-decoration:line-through;text-decoration-color:#77717c; }
+.card-footer { display:flex;align-items:center;justify-content:space-between;padding:12px 20px;background:#1d1e22;border-top:1px solid #303137;color:#99949e;font-size:10px; }
+.card-footer b { color:#d5a5b1;font-weight:600; }
+.bottom-grid { display:grid;grid-template-columns:1.1fr .9fr;gap:15px;margin-top:18px; }
+.panel { border:1px solid var(--line);border-radius:calc(16px * var(--site-radius-scale));background:var(--panel);padding:20px; }
+.panel h3 { margin:0 0 6px;font-size:14px; }
+.panel p { margin:0;color:var(--muted);font-size:11px;line-height:1.6; }
+textarea { width:100%;min-height:95px;resize:vertical;margin-top:13px;border:1px solid var(--line);border-radius:10px;background:#1a1b1f;color:#e8e3e9;padding:12px;font:12px/1.6 var(--site-font-body);outline:none; }
+textarea:focus { border-color:#a94a5d; }
+.footerline { display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:24px;padding-top:18px;border-top:1px solid #35353b;color:#77737d;font-size:10px; }
+.footerline strong { color:#c9a1ac;font-weight:600; }
+.toast { position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#3c2029;border:1px solid #814052;color:#f4dce2;border-radius:10px;padding:11px 15px;font-size:12px;transition:.2s;z-index:5; }
+.toast.show { opacity:1;transform:translate(-50%,0); }
+.empty { grid-column:1/-1;padding:30px;text-align:center;border:1px dashed var(--line);border-radius:15px;color:var(--muted); }
+@media (max-width:800px) { .hero{grid-template-columns:1fr}.summary{min-height:210px}.cards{grid-template-columns:1fr}.bottom-grid{grid-template-columns:1fr}.wrap{padding-top:22px} }
+@media (max-width:460px) { .topline{align-items:flex-start}.stats{gap:5px}.stat strong{font-size:17px}.card-top{padding:16px}.items{padding:6px 16px 12px}.card-footer{padding:11px 16px}.count{display:none}.search{max-width:none} }
+@media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="ambient"></div>
+  <main class="wrap">
+    <div class="topline">
+      <div class="brand"><div class="brand-mark">K</div><div>K12 / CREATIVE INFRASTRUCTURE<br><span style="font-weight:500;color:#89858e;letter-spacing:.08em">FIELD CHECKLIST · V.01</span></div></div>
+      <div class="tag">● &nbsp; PERSONAL WORKFLOW SYSTEM</div>
+    </div>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Build the system. Keep the creator in control.</p>
+        <h1>Creative Lab,<br><span>under your command.</span></h1>
+        <p class="lead">Checklist harian untuk setup, stabilisasi, dan optimasi K12 sebagai AI Learning & Infrastructure Node. Satu langkah kecil yang tercatat lebih berharga daripada sepuluh eksperimen yang terlupakan.</p>
+        <div class="quote">“AI bukan pusat dari semuanya. Kamu yang menjadi pusatnya.”<small>— Vina · partner kerja digitalmu ♡</small></div>
+      </div>
+      <aside class="summary">
+        <div class="summary-head"><span>OVERALL PROGRESS</span><span id="progressLabel">0 / 0 selesai</span></div>
+        <div class="progress-ring" id="progressRing"><div class="progress-content"><strong id="percent">0%</strong><small>COMPLETED</small></div></div>
+        <div class="stats">
+          <div class="stat"><strong id="doneStat">0</strong><span>SELESAI</span></div>
+          <div class="stat"><strong id="todoStat">0</strong><span>TERSISA</span></div>
+          <div class="stat"><strong id="areaStat">0/5</strong><span>AREA TUNTAS</span></div>
+        </div>
+      </aside>
+    </section>
+
+    <div class="toolbar">
+      <div class="filters">
+        <button class="filter active" data-filter="all">Semua area</button>
+        <button class="filter" data-filter="open">Belum selesai</button>
+        <button class="filter" data-filter="done">Selesai</button>
+      </div>
+      <input class="search" id="search" type="search" placeholder="Cari task, tool, atau kata kunci…">
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn subtle" id="reset">Reset checklist</button>
+        <button class="btn primary" id="export">Ekspor status .json</button>
+      </div>
+    </div>
+    <section class="cards" id="cards"></section>
+
+    <section class="bottom-grid">
+      <div class="panel">
+        <h3>✦ Catatan sesi / next action</h3>
+        <p>Tulis apa yang sedang dikerjakan, kendala, hasil tes, atau langkah pertama untuk sesi berikutnya. Catatan tersimpan otomatis di browser ini.</p>
+        <textarea id="notes" placeholder="Contoh: cek koneksi SSH dari workstation; belum lanjut Docker karena update sistem…"></textarea>
+      </div>
+      <div class="panel">
+        <h3>Vina’s tiny reminder ♡</h3>
+        <p>Jangan optimasi semua lapisan sekaligus. Pastikan fondasi stabil, catat perubahan, lalu uji satu hal pada satu waktu. K12 adalah node eksperimen—workstation kreatif tetap jadi lingkungan produksi utama.</p>
+        <div style="margin-top:16px;padding-top:13px;border-top:1px solid #35353b;display:flex;justify-content:space-between;gap:10px;align-items:center">
+          <span style="font-size:10px;color:#918c96">PRINSIP KERJA</span><strong style="font-size:11px;color:#d6a1b1">Observe → Change → Test → Log</strong>
+        </div>
+      </div>
+    </section>
+    <div class="footerline"><span><strong>MBUR × VINA</strong> &nbsp;·&nbsp; Creative knowledge meets infrastructure.</span><span>Checklist tersimpan lokal di browser · bukan sinkronisasi cloud.</span></div>
+  </main>
+  <div class="toast" id="toast"></div>
+</div>
+<script>
+const sections = [
+ {id:"foundation",num:"01",title:"Fondasi K12 & Sistem",desc:"Hardware, OS, akses, keamanan, dan stabilitas node.",items:[
+  ["Inventaris perangkat K12","Catat CPU, RAM, storage, GPU/accelerator bila ada, serta kondisi fisik."],
+  ["Verifikasi BIOS/UEFI dan boot","Pastikan boot mode, urutan boot, virtualisasi, dan waktu sistem benar."],
+  ["Instalasi / pembaruan OS","Selesaikan update sistem dan catat versi distro/kernel yang digunakan."],
+  ["Buat akun pengguna non-root","Gunakan sudo seperlunya; hindari aktivitas rutin sebagai root."],
+  ["Atur SSH untuk akses remote","Uji koneksi dari workstation; gunakan key authentication bila memungkinkan."],
+  ["Atur hostname dan identitas node","Nama host konsisten, mudah dikenali, dan tercatat."],
+  ["Sinkronisasi waktu dan zona waktu","Periksa NTP/time sync agar log dan automation memiliki timestamp akurat."],
+  ["Storage dan folder kerja terstruktur","Pisahkan data, model, container volume, backup, dan eksperimen."],
+  ["Firewall dan layanan yang terbuka","Tinjau port yang aktif; jangan mengekspos dashboard langsung ke internet."],
+  ["Buat baseline performa","Catat idle CPU/RAM, suhu, ruang disk, dan konsumsi daya bila dapat diukur."]
+ ]},
+ {id:"network",num:"02",title:"Jaringan, IoT & Akses",desc:"Konektivitas andal dari workstation hingga perangkat rumah.",items:[
+  ["Tetapkan IP / DHCP reservation","Catat IP K12, gateway, DNS, dan nama perangkat di jaringan."],
+  ["Uji konektivitas dasar","Periksa ping gateway, resolusi DNS, akses internet, dan latensi."],
+  ["Uji akses dari workstation","SSH atau remote management bekerja dari mesin utama."],
+  ["Pisahkan akses lokal dan remote","Tentukan layanan yang hanya boleh diakses LAN/VPN; hindari port-forward sembarangan."],
+  ["Dokumentasikan topologi jaringan","Catat router, switch, access point, node, workstation, dan jalur koneksi."],
+  ["Siapkan jalur IoT / MQTT","Tentukan broker, autentikasi, topic convention, dan kebijakan akses."],
+  ["Uji satu perangkat IoT end-to-end","Sensor/perangkat → broker → subscriber; simpan contoh payload."],
+  ["Rencanakan monitoring jaringan","Pilih cara memantau status host, latency, dan perangkat offline."],
+  ["Uji pemulihan koneksi","Pastikan layanan penting pulih setelah reboot atau koneksi terputus."]
+ ]},
+ {id:"platform",num:"03",title:"Platform AI Lokal",desc:"Runtime, container, model, API, dan antarmuka eksperimen.",items:[
+  ["Pasang Git dan siapkan repositori","Simpan konfigurasi, skrip, dokumentasi, dan perubahan secara terkontrol."],
+  ["Pasang Docker / Compose bila sesuai","Verifikasi daemon, izin pengguna, restart policy, dan volume persisten."],
+  ["Pasang Python dan virtual environment","Gunakan environment terpisah per proyek; catat versi dan dependensi."],
+  ["Pilih runtime inference awal","Evaluasi Ollama atau llama.cpp berdasarkan hardware, model, dan kebutuhan."],
+  ["Unduh satu model kecil untuk baseline","Catat nama, ukuran, quantization, RAM/VRAM, dan lisensi model."],
+  ["Uji inference dan ukur performa","Catat waktu respons, penggunaan memori, throughput, dan kualitas hasil."],
+  ["Pasang UI bila dibutuhkan","Contoh Open WebUI; batasi akses dan gunakan autentikasi."],
+  ["Uji API lokal","Verifikasi request/response, endpoint, error handling, dan akses hanya dari jaringan yang tepat."],
+  ["Rancang RAG / vector database","Mulai dari satu dataset kecil; dokumentasikan chunking, embedding, dan sumber."],
+  ["Buat backup konfigurasi","Simpan compose files, environment template tanpa rahasia, dan petunjuk restore."]
+ ]},
+ {id:"creative",num:"04",title:"Creative Workflow & AI",desc:"Menerapkan infrastruktur ke audio, musik, visual, video, dan broadcasting.",items:[
+  ["Pilih satu use case audio","Misalnya transkripsi, katalog rekaman, metadata, atau analisis bass/chord."],
+  ["Uji workflow audio kecil","Input rekaman → proses AI → evaluasi hasil → simpan output dan catatan."],
+  ["Tentukan alur broadcasting","Record → transcribe → organize → summarize → metadata → publish."],
+  ["Pilih satu use case visual","Misalnya klasifikasi foto, metadata, enhancement, atau product visualization."],
+  ["Tentukan alur video","Idea → script → shot list → storyboard → edit → sound → final."],
+  ["Pisahkan eksperimen dan produksi","Model lokal boleh bereksperimen; project penting tetap di workstation dan backup."],
+  ["Catat kualitas hasil dengan kriteria nyata","Nilai akurasi, waktu hemat, kualitas audio/visual, dan kebutuhan koreksi manual."],
+  ["Perhatikan lisensi dan privasi data","Periksa lisensi model/dataset dan hindari mengunggah materi sensitif tanpa izin."],
+  ["Simpan contoh input-output","Buat dataset uji kecil yang konsisten untuk membandingkan perubahan model."]
+ ]},
+ {id:"automation",num:"05",title:"Automation, Observability & Operasional",desc:"Menjaga sistem dapat dipantau, dipulihkan, dan dikembangkan.",items:[
+  ["Buat log perubahan harian","Catat tanggal, tujuan, perubahan, hasil, dan cara rollback."],
+  ["Tambahkan health check layanan","Pastikan layanan inti hidup; bedakan service aktif dengan service benar-benar berfungsi."],
+  ["Atur restart dan startup behavior","Uji apakah service penting pulih setelah reboot tanpa intervensi."],
+  ["Siapkan backup terjadwal","Tentukan apa yang dicadangkan, lokasi kedua, retensi, dan jadwal."],
+  ["Uji restore backup","Backup belum dianggap valid sebelum file atau konfigurasi berhasil dipulihkan."],
+  ["Rancang otomasi sederhana","Mulai dari satu tugas repetitif; gunakan trigger, action, logging, dan kondisi gagal."],
+  ["Hubungkan AI melalui API secara aman","Simpan secrets di environment/secret store, bukan di repo atau log."],
+  ["Pantau resource dan kapasitas","CPU, RAM, disk, suhu, dan kapasitas model; tetapkan ambang yang masuk akal."],
+  ["Dokumentasikan SOP harian","Tulis urutan start, pengecekan, shutdown, dan troubleshooting dasar."],
+  ["Tentukan next milestone","Pilih satu target realistis berikutnya, bukan menambah banyak tool sekaligus."]
+ ]}
+];
+const STORAGE_KEY = "k12-vina-checklist-v1";
+const NOTE_KEY = "k12-vina-notes-v1";
+let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+let filter = "all";
+function esc(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function totalItems(){return sections.reduce((n,s)=>n+s.items.length,0)}
+function isDone(id,i){return !!state[id+"-"+i]}
+function render(){
+ const query=document.getElementById("search").value.trim().toLowerCase();
+ const root=document.getElementById("cards"); root.innerHTML="";
+ let visible=0;
+ sections.forEach(s=>{
+   const done=s.items.filter((x,i)=>isDone(s.id,i)).length;
+   const itemHtml=s.items.map((it,i)=>{
+    const key=s.id+"-"+i, checked=isDone(s.id,i);
+    const matches=(it[0]+" "+it[1]+" "+s.title).toLowerCase().includes(query);
+    const show=(filter==="all"||(filter==="done"&&checked)||(filter==="open"&&!checked))&&matches;
+    if(!show)return "";
+    visible++;
+    return `<label class="item ${checked?"done":""}"><input type="checkbox" data-key="${key}" ${checked?"checked":""}><span class="item-copy"><span class="item-title">${esc(it[0])}</span><span class="item-note">${esc(it[1])}</span></span></label>`;
+   }).join("");
+   if(itemHtml){
+    root.insertAdjacentHTML("beforeend",`<article class="card"><div class="card-top"><div class="number">${s.num}</div><div><h2>${s.title}</h2><div class="card-desc">${s.desc}</div></div><div class="count">${done}/${s.items.length}</div></div><div class="items">${itemHtml}</div><div class="card-footer"><span>AREA PROGRESS</span><b>${Math.round(done/s.items.length*100)}% · ${done===s.items.length?"TUNTAS":"BERJALAN"}</b></div></article>`);
+   }
+ });
+ if(!visible)root.innerHTML='<div class="empty">Tidak ada task yang cocok. Coba kata kunci atau filter lain.</div>';
+ const total=totalItems(), done=sections.reduce((n,s)=>n+s.items.filter((x,i)=>isDone(s.id,i)).length,0);
+ const areas=sections.filter(s=>s.items.every((x,i)=>isDone(s.id,i))).length;
+ const pct=Math.round(done/total*100);
+ document.getElementById("percent").textContent=pct+"%";
+ document.getElementById("progressRing").style.setProperty("--progress",pct+"%");
+ document.getElementById("progressLabel").textContent=`${done} / ${total} selesai`;
+ document.getElementById("doneStat").textContent=done;
+ document.getElementById("todoStat").textContent=total-done;
+ document.getElementById("areaStat").textContent=areas+"/5";
+ root.querySelectorAll("input[type=checkbox]").forEach(el=>el.addEventListener("change",e=>{
+   state[e.target.dataset.key]=e.target.checked; localStorage.setItem(STORAGE_KEY,JSON.stringify(state)); render();
+ }));
+}
+document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{
+ filter=b.dataset.filter;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));render();
+}));
+document.getElementById("search").addEventListener("input",render);
+document.getElementById("notes").value=localStorage.getItem(NOTE_KEY)||"";
+document.getElementById("notes").addEventListener("input",e=>localStorage.setItem(NOTE_KEY,e.target.value));
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2300)}
+document.getElementById("reset").addEventListener("click",()=>{
+ if(confirm("Reset semua status checklist? Catatan sesi tidak akan dihapus.")){state={};localStorage.setItem(STORAGE_KEY,"{}");render();toast("Checklist direset.");}
+});
+document.getElementById("export").addEventListener("click",()=>{
+ const payload={exportedAt:new Date().toISOString(),title:"K12 Creative Infrastructure Checklist",summary:{done:sections.reduce((n,s)=>n+s.items.filter((x,i)=>isDone(s.id,i)).length,0),total:totalItems()},sections:sections.map(s=>({id:s.id,title:s.title,items:s.items.map((it,i)=>({task:it[0],detail:it[1],done:isDone(s.id,i)}))})),notes:document.getElementById("notes").value};
+ const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="k12-checklist-status.json";a.click();URL.revokeObjectURL(a.href);toast("Status checklist diekspor.");
+});
+render();
+</script>
+</body>
+</html>
