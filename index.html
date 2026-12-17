@@ -7,27 +7,27 @@
 <title>MBUR Creative Studio — Personal Portfolio</title>
 <style>
 :root {
- --site-primary: #923047;
- --site-secondary: #27242B;
- --site-background: #111014;
- --site-on-primary: #FFFFFF;
- --site-on-secondary: #F7F2F1;
- --site-on-background: #F7F2F1;
- --site-font-body: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
- --site-font-heading: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
- --site-heading-scale: 1;
- --site-spacing-scale: 1;
- --site-radius-scale: 1;
- --site-decoration-opacity: 1;
- --bg: light-dark(#F0ECE7, #111014);
- --panel: light-dark(#F8F5F1, #1B191E);
- --panel-2: light-dark(#E7E0DB, #242128);
- --ink: light-dark(#231F24, #F6F2EF);
- --muted: light-dark(#71676B, #B5ABB1);
- --line: light-dark(#D7CDC7, #3A343C);
- --soft-accent: light-dark(#F2E1E2, #38252B);
- --green: light-dark(#26745B, #7BC9A8);
- color-scheme: light dark;
+  --site-primary: #923047;
+  --site-secondary: #27242B;
+  --site-background: #111014;
+  --site-on-primary: #FFFFFF;
+  --site-on-secondary: #F7F2F1;
+  --site-on-background: #F7F2F1;
+  --site-font-body: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --site-font-heading: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --site-heading-scale: 1;
+  --site-spacing-scale: 1;
+  --site-radius-scale: 1;
+  --site-decoration-opacity: 1;
+  --bg: light-dark(#F0ECE7, #111014);
+  --panel: light-dark(#F8F5F1, #1B191E);
+  --panel-2: light-dark(#E7E0DB, #242128);
+  --ink: light-dark(#231F24, #F6F2EF);
+  --muted: light-dark(#71676B, #B5ABB1);
+  --line: light-dark(#D7CDC7, #3A343C);
+  --soft-accent: light-dark(#F2E1E2, #38252B);
+  --green: light-dark(#26745B, #7BC9A8);
+  color-scheme: light dark;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -189,223 +189,223 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 @keyframes rise { from { opacity: 0; transform: translateY(13px); } to { opacity: 1; transform: translateY(0); } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
 @media (max-width: 900px) {
- .hero-grid { grid-template-columns: 1fr; gap: 35px; }
- .hero-art { min-height: 380px; }
- .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 32px; }
- .project-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
- .capability-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
- .workflow { grid-template-columns: repeat(2,minmax(0,1fr)); }
- .step:nth-child(2) { border-right: 0; }
- .step:nth-child(-n+2) { border-bottom: 1px solid #45404A; }
+  .hero-grid { grid-template-columns: 1fr; gap: 35px; }
+  .hero-art { min-height: 380px; }
+  .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 32px; }
+  .project-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .capability-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .workflow { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .step:nth-child(2) { border-right: 0; }
+  .step:nth-child(-n+2) { border-bottom: 1px solid #45404A; }
 }
 @media (max-width: 650px) {
- .container { width: min(100% - 32px, 1160px); }
- .nav { height: 68px; }
- .nav-cta { display: none; }
- .menu-toggle { display: inline-grid; place-items: center; }
- .nav-links { display: none; position: absolute; top: 67px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 16px 14px; background: var(--bg); border-bottom: 1px solid var(--line); }
- .nav-links.open { display: flex; }
- .nav-links a { padding: 12px 6px; }
- .hero { padding-top: 60px; }
- .hero h1 { font-size: clamp(3rem, 15vw, 5rem); }
- .hero-art { min-height: 330px; }
- .section { padding: 70px 0; }
- .section-heading { align-items: flex-start; flex-direction: column; gap: 15px; margin-bottom: 29px; }
- .project-grid, .service-grid { grid-template-columns: 1fr; }
- .album-grid { grid-template-columns: 1fr; }
- .audio-gallery-heading { align-items: flex-start; flex-direction: column; }
- .mbur-log-heading { align-items: flex-start; flex-direction: column; }
- .mbur-log-toolbar { grid-template-columns: 1fr; }
- .mbur-log-toolbar .button-primary { width: 100%; }
- .album-card iframe { height: 330px; }
- .project-card { min-height: 285px; }
- .about-values { grid-template-columns: 1fr; }
- .workflow { grid-template-columns: 1fr; }
- .step, .step:nth-child(2) { border-right: 0; border-bottom: 1px solid #45404A; }
- .step:last-child { border-bottom: 0; }
- .form-grid { grid-template-columns: 1fr; }
- .field.full { grid-column: auto; }
- .brief-form { padding: 18px; }
- .footer-inner { align-items: flex-start; flex-direction: column; }
+  .container { width: min(100% - 32px, 1160px); }
+  .nav { height: 68px; }
+  .nav-cta { display: none; }
+  .menu-toggle { display: inline-grid; place-items: center; }
+  .nav-links { display: none; position: absolute; top: 67px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 16px 14px; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .nav-links.open { display: flex; }
+  .nav-links a { padding: 12px 6px; }
+  .hero { padding-top: 60px; }
+  .hero h1 { font-size: clamp(3rem, 15vw, 5rem); }
+  .hero-art { min-height: 330px; }
+  .section { padding: 70px 0; }
+  .section-heading { align-items: flex-start; flex-direction: column; gap: 15px; margin-bottom: 29px; }
+  .project-grid, .service-grid { grid-template-columns: 1fr; }
+  .album-grid { grid-template-columns: 1fr; }
+  .audio-gallery-heading { align-items: flex-start; flex-direction: column; }
+  .mbur-log-heading { align-items: flex-start; flex-direction: column; }
+  .mbur-log-toolbar { grid-template-columns: 1fr; }
+  .mbur-log-toolbar .button-primary { width: 100%; }
+  .album-card iframe { height: 330px; }
+  .project-card { min-height: 285px; }
+  .about-values { grid-template-columns: 1fr; }
+  .workflow { grid-template-columns: 1fr; }
+  .step, .step:nth-child(2) { border-right: 0; border-bottom: 1px solid #45404A; }
+  .step:last-child { border-bottom: 0; }
+  .form-grid { grid-template-columns: 1fr; }
+  .field.full { grid-column: auto; }
+  .brief-form { padding: 18px; }
+  .footer-inner { align-items: flex-start; flex-direction: column; }
 }
 </style>
 </head>
 <body>
 <div id="app" data-sites-preview-theme="custom">
 <header class="site-header">
- <div class="container nav">
- <a class="brand" href="#home" aria-label="MBUR Creative Studio, beranda">
- <span class="brand-mark">MB.</span>
- <span class="brand-text"><strong>MBUR</strong><small>Creative Studio</small></span>
- </a>
- <nav class="nav-links" id="navLinks" aria-label="Navigasi utama">
- <a href="#portfolio">Portfolio</a><a href="#about">About</a><a href="#capabilities">Capabilities</a><a href="#services">Services</a><a href="#contact">Contact</a>
- </nav>
- <a class="nav-cta" href="#contact">Mulai kolaborasi <span aria-hidden="true">↗</span></a>
- <button class="menu-toggle" id="menuToggle" aria-label="Buka menu navigasi" aria-expanded="false">☰</button>
- </div>
+  <div class="container nav">
+    <a class="brand" href="#home" aria-label="MBUR Creative Studio, beranda">
+      <span class="brand-mark">MB.</span>
+      <span class="brand-text"><strong>MBUR</strong><small>Creative Studio</small></span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Navigasi utama">
+      <a href="#portfolio">Portfolio</a><a href="#about">About</a><a href="#capabilities">Capabilities</a><a href="#services">Services</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="#contact">Mulai kolaborasi <span aria-hidden="true">↗</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Buka menu navigasi" aria-expanded="false">☰</button>
+  </div>
 </header>
 <main>
 <section class="hero" id="home">
- <div class="container hero-grid">
- <div class="reveal">
- <span class="kicker">Independent creative practice · Indonesia</span>
- <h1>Creative mind.<br><span>Musical roots.</span><br>New possibilities.</h1>
- <p class="hero-copy">Saya MBUR — musisi dan pemain bass yang memperluas proses kreatif ke audio production, visual storytelling, dan eksplorasi AI. Menggabungkan keahlian manusia dengan teknologi untuk membangun karya dan solusi digital yang bermakna.</p>
- <div class="hero-actions"><a class="button-primary" href="#portfolio">Jelajahi portofolio <span aria-hidden="true">↘</span></a><a class="button-secondary" href="#services">Lihat layanan <span aria-hidden="true">↗</span></a></div>
- <div class="hero-meta"><span><i class="dot"></i> Creative work in progress</span><span>Music · Audio · Visual · AI</span></div>
- </div>
- <div class="hero-art reveal" aria-label="Ilustrasi ruang kerja kreatif, audio, visual, dan AI" role="img">
- <div class="art-topline"><span>MBUR / Creative practice</span><span>Vol. 01 — 2026</span></div>
- <div class="art-canvas">
- <div class="art-glow"></div>
- <svg class="bass-svg" viewBox="0 0 420 430" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
- <defs>
- <linearGradient id="studioScreen" x1="65" y1="68" x2="355" y2="265" gradientUnits="userSpaceOnUse">
- <stop stop-color="#3B212A"/>
- <stop offset=".55" stop-color="#211B24"/>
- <stop offset="1" stop-color="#17141A"/>
- </linearGradient>
- <linearGradient id="accentArc" x1="80" y1="90" x2="340" y2="330" gradientUnits="userSpaceOnUse">
- <stop stop-color="#D97B8A"/>
- <stop offset="1" stop-color="#8D3545"/>
- </linearGradient>
- </defs>
- <circle cx="210" cy="185" r="142" stroke="url(#accentArc)" stroke-opacity=".28" stroke-width="1.5" stroke-dasharray="6 6"/>
- <rect x="64" y="66" width="292" height="184" rx="14" fill="url(#studioScreen)" stroke="#C9838E" stroke-opacity=".45" stroke-width="2"/>
- <circle cx="88" cy="88" r="4" fill="#D97B8A"/><circle cx="102" cy="88" r="4" fill="#B59E94" opacity=".65"/><circle cx="116" cy="88" r="4" fill="#B59E94" opacity=".4"/>
- <rect x="86" y="110" width="110" height="12" rx="4" fill="#E8C9CE" opacity=".75"/>
- <rect x="86" y="132" width="168" height="8" rx="4" fill="#B5ABB1" opacity=".35"/>
- <rect x="86" y="152" width="76" height="68" rx="8" fill="#2B222C" stroke="#8D3545" stroke-opacity=".6"/>
- <rect x="172" y="152" width="76" height="68" rx="8" fill="#2B222C" stroke="#8D3545" stroke-opacity=".6"/>
- <rect x="258" y="152" width="76" height="68" rx="8" fill="#2B222C" stroke="#D97B8A" stroke-opacity=".75"/>
- <path d="M102 192 L114 176 L124 198 L136 170 L146 188" stroke="#E598A5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
- <rect x="186" y="170" width="48" height="7" rx="3" fill="#D5C3B5" opacity=".7"/><rect x="186" y="185" width="34" height="7" rx="3" fill="#D5C3B5" opacity=".45"/>
- <circle cx="296" cy="186" r="15" stroke="#E598A5" stroke-width="2.2"/><circle cx="296" cy="186" r="5" fill="#E598A5"/>
- <path d="M182 250 L238 250 L248 282 L172 282 Z" fill="#322934" stroke="#B5ABB1" stroke-opacity=".35"/>
- <rect x="148" y="282" width="124" height="8" rx="4" fill="#4A3E4C"/>
- </svg>
- <svg class="waveform" viewBox="0 0 720 110" preserveAspectRatio="none" aria-hidden="true">
- <defs><linearGradient id="waveGrad" x1="0" x2="720" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#8D3545" stop-opacity="0"/><stop offset=".22" stop-color="#8D3545"/><stop offset=".72" stop-color="#D17A87"/><stop offset="1" stop-color="#8D3545" stop-opacity="0"/></linearGradient></defs>
- <path d="M0 55 L36 55 L45 44 L53 70 L62 33 L72 75 L84 48 L95 57 L105 54 L117 24 L126 83 L139 42 L152 58 L167 52 L180 55 L194 36 L205 74 L216 28 L228 79 L239 50 L255 55 L271 55 L283 19 L294 89 L309 37 L320 63 L334 53 L347 57 L360 29 L373 77 L386 43 L398 58 L410 52 L424 55 L435 32 L445 76 L456 44 L468 57 L480 53 L495 55 L508 26 L518 82 L532 38 L546 65 L558 51 L571 55 L587 42 L597 68 L610 37 L625 59 L639 53 L654 55 L671 46 L685 64 L697 52 L720 55" stroke="url(#waveGrad)" stroke-width="2" fill="none"/>
- </svg>
- <div class="art-caption"><div><strong>Craft first. Technology second.</strong><small>AI adalah instrumen. Kreator tetap pusatnya.</small></div><div class="art-stamp">MAKE<br>WITH<br>INTENT</div></div>
- </div>
- </div>
- </div>
+  <div class="container hero-grid">
+    <div class="reveal">
+      <span class="kicker">Independent creative practice · Indonesia</span>
+      <h1>Creative mind.<br><span>Musical roots.</span><br>New possibilities.</h1>
+      <p class="hero-copy">Saya MBUR — musisi dan pemain bass yang memperluas proses kreatif ke audio production, visual storytelling, dan eksplorasi AI. Menggabungkan keahlian manusia dengan teknologi untuk membangun karya dan solusi digital yang bermakna.</p>
+      <div class="hero-actions"><a class="button-primary" href="#portfolio">Jelajahi portofolio <span aria-hidden="true">↘</span></a><a class="button-secondary" href="#services">Lihat layanan <span aria-hidden="true">↗</span></a></div>
+      <div class="hero-meta"><span><i class="dot"></i> Creative work in progress</span><span>Music · Audio · Visual · AI</span></div>
+    </div>
+    <div class="hero-art reveal" aria-label="Ilustrasi ruang kerja kreatif, audio, visual, dan AI" role="img">
+      <div class="art-topline"><span>MBUR / Creative practice</span><span>Vol. 01 — 2026</span></div>
+      <div class="art-canvas">
+        <div class="art-glow"></div>
+        <svg class="bass-svg" viewBox="0 0 420 430" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="studioScreen" x1="65" y1="68" x2="355" y2="265" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#3B212A"/>
+              <stop offset=".55" stop-color="#211B24"/>
+              <stop offset="1" stop-color="#17141A"/>
+            </linearGradient>
+            <linearGradient id="accentArc" x1="80" y1="90" x2="340" y2="330" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#D97B8A"/>
+              <stop offset="1" stop-color="#8D3545"/>
+            </linearGradient>
+          </defs>
+          <circle cx="210" cy="185" r="142" stroke="url(#accentArc)" stroke-opacity=".28" stroke-width="1.5" stroke-dasharray="6 6"/>
+          <rect x="64" y="66" width="292" height="184" rx="14" fill="url(#studioScreen)" stroke="#C9838E" stroke-opacity=".45" stroke-width="2"/>
+          <circle cx="88" cy="88" r="4" fill="#D97B8A"/><circle cx="102" cy="88" r="4" fill="#B59E94" opacity=".65"/><circle cx="116" cy="88" r="4" fill="#B59E94" opacity=".4"/>
+          <rect x="86" y="110" width="110" height="12" rx="4" fill="#E8C9CE" opacity=".75"/>
+          <rect x="86" y="132" width="168" height="8" rx="4" fill="#B5ABB1" opacity=".35"/>
+          <rect x="86" y="152" width="76" height="68" rx="8" fill="#2B222C" stroke="#8D3545" stroke-opacity=".6"/>
+          <rect x="172" y="152" width="76" height="68" rx="8" fill="#2B222C" stroke="#8D3545" stroke-opacity=".6"/>
+          <rect x="258" y="152" width="76" height="68" rx="8" fill="#2B222C" stroke="#D97B8A" stroke-opacity=".75"/>
+          <path d="M102 192 L114 176 L124 198 L136 170 L146 188" stroke="#E598A5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="186" y="170" width="48" height="7" rx="3" fill="#D5C3B5" opacity=".7"/><rect x="186" y="185" width="34" height="7" rx="3" fill="#D5C3B5" opacity=".45"/>
+          <circle cx="296" cy="186" r="15" stroke="#E598A5" stroke-width="2.2"/><circle cx="296" cy="186" r="5" fill="#E598A5"/>
+          <path d="M182 250 L238 250 L248 282 L172 282 Z" fill="#322934" stroke="#B5ABB1" stroke-opacity=".35"/>
+          <rect x="148" y="282" width="124" height="8" rx="4" fill="#4A3E4C"/>
+        </svg>
+        <svg class="waveform" viewBox="0 0 720 110" preserveAspectRatio="none" aria-hidden="true">
+          <defs><linearGradient id="waveGrad" x1="0" x2="720" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#8D3545" stop-opacity="0"/><stop offset=".22" stop-color="#8D3545"/><stop offset=".72" stop-color="#D17A87"/><stop offset="1" stop-color="#8D3545" stop-opacity="0"/></linearGradient></defs>
+          <path d="M0 55 L36 55 L45 44 L53 70 L62 33 L72 75 L84 48 L95 57 L105 54 L117 24 L126 83 L139 42 L152 58 L167 52 L180 55 L194 36 L205 74 L216 28 L228 79 L239 50 L255 55 L271 55 L283 19 L294 89 L309 37 L320 63 L334 53 L347 57 L360 29 L373 77 L386 43 L398 58 L410 52 L424 55 L435 32 L445 76 L456 44 L468 57 L480 53 L495 55 L508 26 L518 82 L532 38 L546 65 L558 51 L571 55 L587 42 L597 68 L610 37 L625 59 L639 53 L654 55 L671 46 L685 64 L697 52 L720 55" stroke="url(#waveGrad)" stroke-width="2" fill="none"/>
+        </svg>
+        <div class="art-caption"><div><strong>Craft first. Technology second.</strong><small>AI adalah instrumen. Kreator tetap pusatnya.</small></div><div class="art-stamp">MAKE<br>WITH<br>INTENT</div></div>
+      </div>
+    </div>
+  </div>
 </section>
 <section class="section" id="portfolio">
- <div class="container">
- <div class="section-heading"><div><span class="kicker">Selected disciplines</span><h2>Work in progress.<br>Ideas with direction.</h2></div><p>Portofolio ini dirancang untuk berkembang seiring karya nyata bertambah. Kartu berikut menunjukkan bidang kerja dan eksplorasi — bukan klaim proyek klien yang belum terverifikasi.</p></div>
- <div class="pill-row" role="group" aria-label="Filter bidang portofolio">
- <button class="filter-btn" data-filter="all" aria-pressed="true">Semua bidang</button><button class="filter-btn" data-filter="music" aria-pressed="false">Music & Audio</button><button class="filter-btn" data-filter="visual" aria-pressed="false">Visual & Film</button><button class="filter-btn" data-filter="ai" aria-pressed="false">AI Lab</button>
- </div>
- <div class="project-grid" id="projectGrid">
- <article class="project-card" data-category="music"><div><div class="project-visual"><svg viewBox="0 0 100 90" fill="none" aria-hidden="true"><path d="M20 15V58C20 69 8 73 8 63C8 54 20 49 30 53V25L77 14V51C77 62 65 66 65 56C65 47 77 42 87 46V5L20 22" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 35L76 24" stroke="currentColor" stroke-width="2" opacity=".55"/><circle cx="20" cy="62" r="8" stroke="currentColor" stroke-width="2"/><circle cx="77" cy="55" r="8" stroke="currentColor" stroke-width="2"/></svg></div><span class="project-label">01 / Music & Audio</span><h3>Bass & Audio Craft</h3><p>Eksplorasi permainan bass, karakter tone, proses recording, editing, mixing, dan cara memperluas workflow musik dengan AI.</p><a class="project-open" href="50-wedding-songlist/Index_Songlist_50.html">Buka 50 Wedding Songlist <span aria-hidden="true">↗</span></a>
- <a class="project-open" href="Daftar_Merek_%26_Karakter_Bass_Elektrik_Sesuai_Genre_Versi_Vina.html">Merek &amp; Karakter Bass Elektrik <span aria-hidden="true">↗</span></a>
- <a class="project-open" href="ZOOM_B6_FX_Reference.html">ZOOM B6 FX &amp; DSP Reference <span aria-hidden="true">↗</span></a>
- <a class="project-open" href="songlist-hits-2020-2026.html">Songlist Hits 2020–2026 <span aria-hidden="true">↗</span></a>
- <a class="project-open" href="Perpustakaan-Digital/index.html">Perpustakaan Digital Bass &amp; Musik <span aria-hidden="true">↗</span></a></div><div class="project-foot"><span>Fondasi pengalaman</span><span class="status">Bidang aktif</span></div></article>
- <article class="project-card" data-category="visual"><div><div class="project-visual"><svg viewBox="0 0 100 90" fill="none" aria-hidden="true"><rect x="12" y="14" width="76" height="62" rx="5" stroke="currentColor" stroke-width="2.5"/><circle cx="35" cy="34" r="7" stroke="currentColor" stroke-width="2.5"/><path d="M17 69L43 44L56 56L67 43L83 60" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 14V76" stroke="currentColor" stroke-width="1" stroke-dasharray="3 5" opacity=".5"/></svg></div><span class="project-label">02 / Visual & Film</span><h3>Visual Storytelling</h3><p>Fotografi, videografi, artwork, dan ide sinematik — dari komposisi dan mood hingga kemungkinan enhancement berbantuan AI.</p><a class="project-open" href="visual-film/pedang-nabi-digital-exhibition/index.html" aria-label="Buka pameran digital Pedang Nabi">Lihat Pameran Digital Pedang Nabi <span aria-hidden="true">↗</span></a></div><div class="project-foot"><span>Area pengembangan</span><span class="status">Eksplorasi</span></div></article>
- <article class="project-card" data-category="ai"><div><div class="project-visual"><svg viewBox="0 0 100 90" fill="none" aria-hidden="true"><rect x="31" y="22" width="38" height="39" rx="6" stroke="currentColor" stroke-width="2.5"/><path d="M42 22V13M58 22V13M42 61V70M58 61V70M31 34H21M31 48H21M69 34H79M69 48H79" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="43" cy="38" r="3" fill="currentColor"/><circle cx="57" cy="38" r="3" fill="currentColor"/><path d="M41 49H59" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M13 18L21 10M79 10L87 18M13 68L21 76M79 76L87 68" stroke="currentColor" stroke-width="2" opacity=".6"/></svg></div><span class="project-label">03 / AI Lab</span><h3>Local AI Creative Lab</h3><p>Menguji workflow AI lokal untuk audio, generasi musik, visual, video, dan otomasi kreatif dengan perangkat yang tersedia.</p><a class="project-open" href="local-ai-creative-lab/k12-agent-dashboard.html">Lihat K12-Agent Dashboard <span aria-hidden="true">↗</span></a>
- <a class="project-open" href="local-ai-creative-lab/smart_home_tt45.html">Lihat Smart Home TT45 <span aria-hidden="true">↗</span></a>
- <a class="project-open" href="local-ai-creative-lab/k12_creative_checklist.html">Lihat K12 Creative Checklist <span aria-hidden="true">↗</span></a></div><div class="project-foot"><span>Eksperimen terarah</span><span class="status">Sedang dibangun</span></div></article>
- <article class="project-card" data-category="ai"><div><div class="project-visual"><svg viewBox="0 0 100 90" fill="none" aria-hidden="true"><rect x="13" y="15" width="74" height="59" rx="5" stroke="currentColor" stroke-width="2.5"/><path d="M24 29H76M24 40H56M24 51H66M24 62H46" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="72" cy="61" r="10" fill="var(--panel)" stroke="currentColor" stroke-width="2.5"/><path d="M68 61L71 64L77 57" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="project-label">04 / Digital Solutions</span><h3>Chatbot & Workflow Ideas</h3><p>Belajar merancang chatbot dan otomasi sederhana yang praktis untuk kreator dan bisnis kecil, dengan fokus pada kebutuhan nyata.</p><button type="button" class="project-open" id="openMburLog" aria-expanded="false" aria-controls="mburLogPanel">Buka Daily AI Content Log <span aria-hidden="true">↘</span></button></div><div class="project-foot"><span>Roadmap layanan</span><span class="status">Tahap belajar</span></div></article>
- <article class="project-card" data-category="music" data-project="audio-to-content"><div><div class="project-visual"><svg viewBox="0 0 100 90" fill="none" aria-hidden="true"><path d="M12 45H22L30 24L40 66L50 34L60 55L68 42H88" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 76H86M14 14H86" stroke="currentColor" stroke-width="1.5" opacity=".35" stroke-dasharray="4 5"/><circle cx="50" cy="34" r="4" fill="currentColor"/></svg></div><span class="project-label">05 / Audio Workflow</span><h3>Audio to Content</h3><p>Galeri rilisan dan koleksi musik yang terhubung ke BandLab, sebagai contoh bagaimana audio dapat disajikan bersama artwork dalam satu halaman.</p><button type="button" class="project-open" id="openAudioGallery" aria-expanded="false" aria-controls="audioToContentGallery">Buka galeri album <span aria-hidden="true">↘</span></button></div><div class="project-foot"><span>Album Gallery 2026</span><span class="status">Koleksi musik</span></div></article>
- <article class="project-card" data-category="visual"><div><a class="project-video-thumb" href="ai-video-explorations/jejak-langkah-ruang-waktu/index.html" aria-label="Buka video Jejak Langkah &amp; Ruang Waktu">
- <img src="https://img.youtube.com/vi/m52yFmdXOYs/hqdefault.jpg" alt="Thumbnail video Jejak Langkah &amp; Ruang Waktu — Angkatan 68 STT Duta Wacana" loading="lazy">
- <span class="project-video-play" aria-hidden="true">▶</span>
- </a><span class="project-label">06 / Cinematic AI</span><h3>AI Video Explorations</h3><p>Mengeksplorasi prompt, image-to-video, kontinuitas visual, dan storytelling untuk konsep konten sinematik pendek.</p><a class="project-open" href="ai-video-explorations/keluarga-petani.html">Lihat Keluarga Petani <span aria-hidden="true">↗</span></a>
- <a class="project-open" href="ai-video-explorations/jejak-langkah-ruang-waktu/index.html">Lihat Jejak Langkah &amp; Ruang Waktu <span aria-hidden="true">↗</span></a></div><div class="project-foot"><span>Eksperimen visual</span><span class="status">Dalam proses</span></div></article>
- </div>
- <section class="mbur-log-panel" id="mburLogPanel" hidden aria-labelledby="mburLogTitle">
- <div class="mbur-log-heading"><div><span class="kicker">Portfolio / AI Lab / Chatbot &amp; Workflow Ideas</span><h3 id="mburLogTitle">mbur-bot — Daily AI Content Log</h3></div><button type="button" class="button-secondary" id="closeMburLog">Tutup log ×</button></div>
- <p class="mbur-log-intro">Arsip briefing pagi untuk ide konten video AI dan riset malam untuk prompt sinematik/VFX. Pilih tanggal dan kategori untuk membaca catatan yang telah diterbitkan dari K12.</p>
- <div class="mbur-log-toolbar">
- <div class="mbur-log-field"><label for="mburLogDate">Tanggal catatan</label><input type="date" id="mburLogDate" name="mburLogDate" required></div>
- <div class="mbur-log-field"><label for="mburLogCategory">Kategori briefing</label><select id="mburLogCategory" name="mburLogCategory"><option value="pagi">Briefing Pagi — Ide Konten Video AI</option><option value="malam">Briefing Malam — Riset VFX &amp; Prompt AI</option></select></div>
- <button type="button" class="button-primary" id="loadMburLog">Muat catatan</button>
- </div>
- <p class="mbur-log-status" id="mburLogStatus" role="status" aria-live="polite">Pilih tanggal dan kategori, lalu muat catatan.</p>
- <article class="mbur-log-result" id="mburLogResult" hidden aria-live="polite">
- <h4 id="mburLogEntryTitle"></h4><p class="mbur-log-meta" id="mburLogMeta"></p><pre class="mbur-log-content" id="mburLogContent"></pre>
- </article>
- </section>
- <section class="audio-gallery-detail" id="audioToContentGallery" hidden aria-labelledby="audioGalleryTitle">
- <div class="audio-gallery-heading"><div><span class="kicker">Portfolio / Music & Audio / Audio to Content</span><h3 id="audioGalleryTitle">Album Gallery 2026</h3></div><button type="button" class="button-secondary" id="closeAudioGallery">Tutup galeri ×</button></div>
- <p class="audio-gallery-intro">Koleksi album dan proyek musik yang disusun bersama artwork dan pemutar BandLab. Pilih pemutar di tiap kartu untuk mendengarkan koleksi yang tersedia. Artwork dan koleksi eksternal dimuat dari sumber aslinya.</p>
- <div class="album-grid">
- <article class="album-card"><img src="https://live.staticflickr.com/65535/55338187763_ca94713324_b.jpg" alt="Artwork FILLTICO" loading="lazy"><h4>FILLTICO</h4><iframe src="https://www.bandlab.com/embed/collection/?id=d0482921-a257-f111-8fcb-000d3a3feeca" title="Pemutar BandLab — FILLTICO" loading="lazy" allowfullscreen></iframe></article>
- <article class="album-card"><img src="https://live.staticflickr.com/65535/55338188068_42335e423e_b.jpg" alt="Artwork APJ &amp; Ngacapruk" loading="lazy"><h4>APJ &amp; Ngacapruk</h4><iframe src="https://www.bandlab.com/embed/collection/?id=2ac21080-a357-f111-8fcb-000d3a3feeca" title="Pemutar BandLab — APJ &amp; Ngacapruk" loading="lazy" allowfullscreen></iframe></article>
- <article class="album-card"><img src="https://live.staticflickr.com/65535/55338045651_8ae2187f9d_b.jpg" alt="Artwork GKJ Bandung" loading="lazy"><h4>GKJ Bandung</h4><iframe src="https://www.bandlab.com/embed/collection/?id=08f31ebb-a557-f111-8fcb-000d3a3feeca" title="Pemutar BandLab — GKJ Bandung" loading="lazy" allowfullscreen></iframe></article>
- <article class="album-card"><img src="https://live.staticflickr.com/65535/55338210768_5294c8ffde_b.jpg" alt="Artwork Rohani 2026" loading="lazy"><h4>Rohani 2026</h4><iframe src="https://www.bandlab.com/embed/collection/?id=b872d95e-a657-f111-8fcb-000d3a3feeca" title="Pemutar BandLab — Rohani 2026" loading="lazy" allowfullscreen></iframe></article>
- <article class="album-card"><img src="https://live.staticflickr.com/65535/55337129827_2fe8b4a582_b.jpg" alt="Artwork Logika, Rasa, dan Waktu" loading="lazy"><h4>Logika, Rasa, dan Waktu</h4><iframe src="https://www.bandlab.com/embed/collection/?id=833ebcfb-f763-f111-8fcb-6045bd352b57" title="Pemutar BandLab — Logika, Rasa, dan Waktu" loading="lazy" allowfullscreen></iframe></article>
- <article class="album-card"><img src="https://live.staticflickr.com/65535/55338207373_f7a16da745_b.jpg" alt="Artwork Frekuensi yang Terbungkam" loading="lazy"><h4>Frekuensi yang Terbungkam</h4><iframe src="https://www.bandlab.com/embed/collection/?id=1e17c52e-9265-f111-ac9a-000d3a97cb17" title="Pemutar BandLab — Frekuensi yang Terbungkam" loading="lazy" allowfullscreen></iframe></article>
- <article class="album-card"><img src="https://live.staticflickr.com/65535/55338473055_9ba4abe62e_b.jpg" alt="Artwork Meluruh dalam Dekapan Malam" loading="lazy"><h4>Meluruh dalam Dekapan Malam</h4><iframe src="https://www.bandlab.com/embed/collection/?id=242afbe3-6766-f111-ac9a-000d3a97cb17" title="Pemutar BandLab — Meluruh dalam Dekapan Malam" loading="lazy" allowfullscreen></iframe></article>
- <article class="album-card"><img src="https://live.staticflickr.com/65535/55338473060_a4826974a1_b.jpg" alt="Artwork Jeda Takdir Asmara" loading="lazy"><h4>Jeda Takdir Asmara</h4><iframe src="https://www.bandlab.com/embed/collection/?id=b751e25b-1d67-f111-ac9a-000d3a97cb17" title="Pemutar BandLab — Jeda Takdir Asmara" loading="lazy" allowfullscreen></iframe></article>
- <article class="album-card"><img src="https://live.staticflickr.com/65535/55338058156_525679fed2_b.jpg" alt="Artwork Kedaulatan Takdir" loading="lazy"><h4>Kedaulatan Takdir</h4><iframe src="https://www.bandlab.com/embed/collection/?id=6c935238-0d68-f111-ac9a-000d3a97cb17" title="Pemutar BandLab — Kedaulatan Takdir" loading="lazy" allowfullscreen></iframe></article>
- <article class="album-card"><img src="https://live.staticflickr.com/65535/55337129857_08fa61379d_b.jpg" alt="Artwork Bilik Gema" loading="lazy"><h4>Bilik Gema</h4><iframe src="https://www.bandlab.com/embed/collection/?id=cdc9be6e-0b69-f111-ac9a-000d3a97cb17" title="Pemutar BandLab — Bilik Gema" loading="lazy" allowfullscreen></iframe></article>
- </div>
- <p class="audio-gallery-note">Catatan: pemutar BandLab dan artwork Flickr merupakan konten eksternal. Tampilan atau pemutaran bergantung pada ketersediaan layanan sumber dan koneksi internet.</p>
- </section>
- <p class="no-fake-note">Catatan transparansi: ini adalah peta bidang dan gagasan kerja. Tambahkan hasil, cuplikan audio/video, studi kasus, dan metrik hanya setelah materi tersebut benar-benar tersedia dan siap dipublikasikan.</p>
- </div>
+  <div class="container">
+    <div class="section-heading"><div><span class="kicker">Selected disciplines</span><h2>Work in progress.<br>Ideas with direction.</h2></div><p>Portofolio ini dirancang untuk berkembang seiring karya nyata bertambah. Kartu berikut menunjukkan bidang kerja dan eksplorasi — bukan klaim proyek klien yang belum terverifikasi.</p></div>
+    <div class="pill-row" role="group" aria-label="Filter bidang portofolio">
+      <button class="filter-btn" data-filter="all" aria-pressed="true">Semua bidang</button><button class="filter-btn" data-filter="music" aria-pressed="false">Music & Audio</button><button class="filter-btn" data-filter="visual" aria-pressed="false">Visual & Film</button><button class="filter-btn" data-filter="ai" aria-pressed="false">AI Lab</button>
+    </div>
+    <div class="project-grid" id="projectGrid">
+      <article class="project-card" data-category="music"><div><div class="project-visual"><svg viewBox="0 0 100 90" fill="none" aria-hidden="true"><path d="M20 15V58C20 69 8 73 8 63C8 54 20 49 30 53V25L77 14V51C77 62 65 66 65 56C65 47 77 42 87 46V5L20 22" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 35L76 24" stroke="currentColor" stroke-width="2" opacity=".55"/><circle cx="20" cy="62" r="8" stroke="currentColor" stroke-width="2"/><circle cx="77" cy="55" r="8" stroke="currentColor" stroke-width="2"/></svg></div><span class="project-label">01 / Music & Audio</span><h3>Bass & Audio Craft</h3><p>Eksplorasi permainan bass, karakter tone, proses recording, editing, mixing, dan cara memperluas workflow musik dengan AI.</p><a class="project-open" href="50-wedding-songlist/Index_Songlist_50.html">Buka 50 Wedding Songlist <span aria-hidden="true">↗</span></a>
+      <a class="project-open" href="Daftar_Merek_%26_Karakter_Bass_Elektrik_Sesuai_Genre_Versi_Vina.html">Merek &amp; Karakter Bass Elektrik <span aria-hidden="true">↗</span></a>
+      <a class="project-open" href="ZOOM_B6_FX_Reference.html">ZOOM B6 FX &amp; DSP Reference <span aria-hidden="true">↗</span></a>
+      <a class="project-open" href="songlist-hits-2020-2026.html">Songlist Hits 2020–2026 <span aria-hidden="true">↗</span></a>
+      <a class="project-open" href="Perpustakaan-Digital/index.html">Perpustakaan Digital Bass &amp; Musik <span aria-hidden="true">↗</span></a></div><div class="project-foot"><span>Fondasi pengalaman</span><span class="status">Bidang aktif</span></div></article>
+      <article class="project-card" data-category="visual"><div><div class="project-visual"><svg viewBox="0 0 100 90" fill="none" aria-hidden="true"><rect x="12" y="14" width="76" height="62" rx="5" stroke="currentColor" stroke-width="2.5"/><circle cx="35" cy="34" r="7" stroke="currentColor" stroke-width="2.5"/><path d="M17 69L43 44L56 56L67 43L83 60" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 14V76" stroke="currentColor" stroke-width="1" stroke-dasharray="3 5" opacity=".5"/></svg></div><span class="project-label">02 / Visual & Film</span><h3>Visual Storytelling</h3><p>Fotografi, videografi, artwork, dan ide sinematik — dari komposisi dan mood hingga kemungkinan enhancement berbantuan AI.</p><a class="project-open" href="visual-film/pedang-nabi-digital-exhibition/index.html" aria-label="Buka pameran digital Pedang Nabi">Lihat Pameran Digital Pedang Nabi <span aria-hidden="true">↗</span></a></div><div class="project-foot"><span>Area pengembangan</span><span class="status">Eksplorasi</span></div></article>
+      <article class="project-card" data-category="ai"><div><div class="project-visual"><svg viewBox="0 0 100 90" fill="none" aria-hidden="true"><rect x="31" y="22" width="38" height="39" rx="6" stroke="currentColor" stroke-width="2.5"/><path d="M42 22V13M58 22V13M42 61V70M58 61V70M31 34H21M31 48H21M69 34H79M69 48H79" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="43" cy="38" r="3" fill="currentColor"/><circle cx="57" cy="38" r="3" fill="currentColor"/><path d="M41 49H59" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M13 18L21 10M79 10L87 18M13 68L21 76M79 76L87 68" stroke="currentColor" stroke-width="2" opacity=".6"/></svg></div><span class="project-label">03 / AI Lab</span><h3>Local AI Creative Lab</h3><p>Menguji workflow AI lokal untuk audio, generasi musik, visual, video, dan otomasi kreatif dengan perangkat yang tersedia.</p><a class="project-open" href="local-ai-creative-lab/k12-agent-dashboard.html">Lihat K12-Agent Dashboard <span aria-hidden="true">↗</span></a>
+      <a class="project-open" href="local-ai-creative-lab/smart_home_tt45.html">Lihat Smart Home TT45 <span aria-hidden="true">↗</span></a>
+      <a class="project-open" href="local-ai-creative-lab/k12_creative_checklist.html">Lihat K12 Creative Checklist <span aria-hidden="true">↗</span></a></div><div class="project-foot"><span>Eksperimen terarah</span><span class="status">Sedang dibangun</span></div></article>
+      <article class="project-card" data-category="ai"><div><div class="project-visual"><svg viewBox="0 0 100 90" fill="none" aria-hidden="true"><rect x="13" y="15" width="74" height="59" rx="5" stroke="currentColor" stroke-width="2.5"/><path d="M24 29H76M24 40H56M24 51H66M24 62H46" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="72" cy="61" r="10" fill="var(--panel)" stroke="currentColor" stroke-width="2.5"/><path d="M68 61L71 64L77 57" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="project-label">04 / Digital Solutions</span><h3>Chatbot & Workflow Ideas</h3><p>Belajar merancang chatbot dan otomasi sederhana yang praktis untuk kreator dan bisnis kecil, dengan fokus pada kebutuhan nyata.</p><button type="button" class="project-open" id="openMburLog" aria-expanded="false" aria-controls="mburLogPanel">Buka Daily AI Content Log <span aria-hidden="true">↘</span></button></div><div class="project-foot"><span>Roadmap layanan</span><span class="status">Tahap belajar</span></div></article>
+      <article class="project-card" data-category="music" data-project="audio-to-content"><div><div class="project-visual"><svg viewBox="0 0 100 90" fill="none" aria-hidden="true"><path d="M12 45H22L30 24L40 66L50 34L60 55L68 42H88" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 76H86M14 14H86" stroke="currentColor" stroke-width="1.5" opacity=".35" stroke-dasharray="4 5"/><circle cx="50" cy="34" r="4" fill="currentColor"/></svg></div><span class="project-label">05 / Audio Workflow</span><h3>Audio to Content</h3><p>Galeri rilisan dan koleksi musik yang terhubung ke BandLab, sebagai contoh bagaimana audio dapat disajikan bersama artwork dalam satu halaman.</p><button type="button" class="project-open" id="openAudioGallery" aria-expanded="false" aria-controls="audioToContentGallery">Buka galeri album <span aria-hidden="true">↘</span></button></div><div class="project-foot"><span>Album Gallery 2026</span><span class="status">Koleksi musik</span></div></article>
+      <article class="project-card" data-category="visual"><div><a class="project-video-thumb" href="ai-video-explorations/jejak-langkah-ruang-waktu/index.html" aria-label="Buka video Jejak Langkah &amp; Ruang Waktu">
+        <img src="https://img.youtube.com/vi/m52yFmdXOYs/hqdefault.jpg" alt="Thumbnail video Jejak Langkah &amp; Ruang Waktu — Angkatan 68 STT Duta Wacana" loading="lazy">
+        <span class="project-video-play" aria-hidden="true">▶</span>
+      </a><span class="project-label">06 / Cinematic AI</span><h3>AI Video Explorations</h3><p>Mengeksplorasi prompt, image-to-video, kontinuitas visual, dan storytelling untuk konsep konten sinematik pendek.</p><a class="project-open" href="ai-video-explorations/keluarga-petani.html">Lihat Keluarga Petani <span aria-hidden="true">↗</span></a>
+      <a class="project-open" href="ai-video-explorations/jejak-langkah-ruang-waktu/index.html">Lihat Jejak Langkah &amp; Ruang Waktu <span aria-hidden="true">↗</span></a></div><div class="project-foot"><span>Eksperimen visual</span><span class="status">Dalam proses</span></div></article>
+    </div>
+    <section class="mbur-log-panel" id="mburLogPanel" hidden aria-labelledby="mburLogTitle">
+      <div class="mbur-log-heading"><div><span class="kicker">Portfolio / AI Lab / Chatbot &amp; Workflow Ideas</span><h3 id="mburLogTitle">mbur-bot — Daily AI Content Log</h3></div><button type="button" class="button-secondary" id="closeMburLog">Tutup log ×</button></div>
+      <p class="mbur-log-intro">Arsip briefing pagi untuk ide konten video AI dan riset malam untuk prompt sinematik/VFX. Pilih tanggal dan kategori untuk membaca catatan yang telah diterbitkan dari K12.</p>
+      <div class="mbur-log-toolbar">
+        <div class="mbur-log-field"><label for="mburLogDate">Tanggal catatan</label><input type="date" id="mburLogDate" name="mburLogDate" required></div>
+        <div class="mbur-log-field"><label for="mburLogCategory">Kategori briefing</label><select id="mburLogCategory" name="mburLogCategory"><option value="pagi">Briefing Pagi — Ide Konten Video AI</option><option value="malam">Briefing Malam — Riset VFX &amp; Prompt AI</option></select></div>
+        <button type="button" class="button-primary" id="loadMburLog">Muat catatan</button>
+      </div>
+      <p class="mbur-log-status" id="mburLogStatus" role="status" aria-live="polite">Pilih tanggal dan kategori, lalu muat catatan.</p>
+      <article class="mbur-log-result" id="mburLogResult" hidden aria-live="polite">
+        <h4 id="mburLogEntryTitle"></h4><p class="mbur-log-meta" id="mburLogMeta"></p><pre class="mbur-log-content" id="mburLogContent"></pre>
+      </article>
+    </section>
+    <section class="audio-gallery-detail" id="audioToContentGallery" hidden aria-labelledby="audioGalleryTitle">
+      <div class="audio-gallery-heading"><div><span class="kicker">Portfolio / Music & Audio / Audio to Content</span><h3 id="audioGalleryTitle">Album Gallery 2026</h3></div><button type="button" class="button-secondary" id="closeAudioGallery">Tutup galeri ×</button></div>
+      <p class="audio-gallery-intro">Koleksi album dan proyek musik yang disusun bersama artwork dan pemutar BandLab. Pilih pemutar di tiap kartu untuk mendengarkan koleksi yang tersedia. Artwork dan koleksi eksternal dimuat dari sumber aslinya.</p>
+      <div class="album-grid">
+        <article class="album-card"><img src="https://live.staticflickr.com/65535/55338187763_ca94713324_b.jpg" alt="Artwork FILLTICO" loading="lazy"><h4>FILLTICO</h4><iframe src="https://www.bandlab.com/embed/collection/?id=d0482921-a257-f111-8fcb-000d3a3feeca" title="Pemutar BandLab — FILLTICO" loading="lazy" allowfullscreen></iframe></article>
+        <article class="album-card"><img src="https://live.staticflickr.com/65535/55338188068_42335e423e_b.jpg" alt="Artwork APJ &amp; Ngacapruk" loading="lazy"><h4>APJ &amp; Ngacapruk</h4><iframe src="https://www.bandlab.com/embed/collection/?id=2ac21080-a357-f111-8fcb-000d3a3feeca" title="Pemutar BandLab — APJ &amp; Ngacapruk" loading="lazy" allowfullscreen></iframe></article>
+        <article class="album-card"><img src="https://live.staticflickr.com/65535/55338045651_8ae2187f9d_b.jpg" alt="Artwork GKJ Bandung" loading="lazy"><h4>GKJ Bandung</h4><iframe src="https://www.bandlab.com/embed/collection/?id=08f31ebb-a557-f111-8fcb-000d3a3feeca" title="Pemutar BandLab — GKJ Bandung" loading="lazy" allowfullscreen></iframe></article>
+        <article class="album-card"><img src="https://live.staticflickr.com/65535/55338210768_5294c8ffde_b.jpg" alt="Artwork Rohani 2026" loading="lazy"><h4>Rohani 2026</h4><iframe src="https://www.bandlab.com/embed/collection/?id=b872d95e-a657-f111-8fcb-000d3a3feeca" title="Pemutar BandLab — Rohani 2026" loading="lazy" allowfullscreen></iframe></article>
+        <article class="album-card"><img src="https://live.staticflickr.com/65535/55337129827_2fe8b4a582_b.jpg" alt="Artwork Logika, Rasa, dan Waktu" loading="lazy"><h4>Logika, Rasa, dan Waktu</h4><iframe src="https://www.bandlab.com/embed/collection/?id=833ebcfb-f763-f111-8fcb-6045bd352b57" title="Pemutar BandLab — Logika, Rasa, dan Waktu" loading="lazy" allowfullscreen></iframe></article>
+        <article class="album-card"><img src="https://live.staticflickr.com/65535/55338207373_f7a16da745_b.jpg" alt="Artwork Frekuensi yang Terbungkam" loading="lazy"><h4>Frekuensi yang Terbungkam</h4><iframe src="https://www.bandlab.com/embed/collection/?id=1e17c52e-9265-f111-ac9a-000d3a97cb17" title="Pemutar BandLab — Frekuensi yang Terbungkam" loading="lazy" allowfullscreen></iframe></article>
+        <article class="album-card"><img src="https://live.staticflickr.com/65535/55338473055_9ba4abe62e_b.jpg" alt="Artwork Meluruh dalam Dekapan Malam" loading="lazy"><h4>Meluruh dalam Dekapan Malam</h4><iframe src="https://www.bandlab.com/embed/collection/?id=242afbe3-6766-f111-ac9a-000d3a97cb17" title="Pemutar BandLab — Meluruh dalam Dekapan Malam" loading="lazy" allowfullscreen></iframe></article>
+        <article class="album-card"><img src="https://live.staticflickr.com/65535/55338473060_a4826974a1_b.jpg" alt="Artwork Jeda Takdir Asmara" loading="lazy"><h4>Jeda Takdir Asmara</h4><iframe src="https://www.bandlab.com/embed/collection/?id=b751e25b-1d67-f111-ac9a-000d3a97cb17" title="Pemutar BandLab — Jeda Takdir Asmara" loading="lazy" allowfullscreen></iframe></article>
+        <article class="album-card"><img src="https://live.staticflickr.com/65535/55338058156_525679fed2_b.jpg" alt="Artwork Kedaulatan Takdir" loading="lazy"><h4>Kedaulatan Takdir</h4><iframe src="https://www.bandlab.com/embed/collection/?id=6c935238-0d68-f111-ac9a-000d3a97cb17" title="Pemutar BandLab — Kedaulatan Takdir" loading="lazy" allowfullscreen></iframe></article>
+        <article class="album-card"><img src="https://live.staticflickr.com/65535/55337129857_08fa61379d_b.jpg" alt="Artwork Bilik Gema" loading="lazy"><h4>Bilik Gema</h4><iframe src="https://www.bandlab.com/embed/collection/?id=cdc9be6e-0b69-f111-ac9a-000d3a97cb17" title="Pemutar BandLab — Bilik Gema" loading="lazy" allowfullscreen></iframe></article>
+      </div>
+      <p class="audio-gallery-note">Catatan: pemutar BandLab dan artwork Flickr merupakan konten eksternal. Tampilan atau pemutaran bergantung pada ketersediaan layanan sumber dan koneksi internet.</p>
+    </section>
+    <p class="no-fake-note">Catatan transparansi: ini adalah peta bidang dan gagasan kerja. Tambahkan hasil, cuplikan audio/video, studi kasus, dan metrik hanya setelah materi tersebut benar-benar tersedia dan siap dipublikasikan.</p>
+  </div>
 </section>
 <section class="section" id="about">
- <div class="container about-grid">
- <div class="about-quote"><span class="kicker">Creative principle</span><p>“AI bukan pusat. Kreator tetap pusatnya.”</p><small>Prinsip kerja MBUR Creative Studio</small></div>
- <div class="about-copy"><span class="kicker">About MBUR</span><h2>Built on craft.<br>Curious by design.</h2><p>Saya berangkat dari musik dan pengalaman sebagai pemain bass. Minat pada audio, fotografi, video, dan film kemudian bertemu dengan rasa ingin tahu terhadap AI sebagai alat bantu produksi dan pemecahan masalah.</p><p>Saat ini saya membangun workflow kreatif berbantuan AI secara bertahap, termasuk menguji tool lokal di workstation sendiri. Fokus saya bukan mengejar teknologi demi teknologi, melainkan mencari cara agar tools membantu proses kreatif menjadi lebih terarah, efisien, dan bisa diulang.</p><div class="about-values"><div class="value-item"><strong>Craft before hype</strong><span>Memulai dari kebutuhan dan dasar keterampilan yang nyata.</span></div><div class="value-item"><strong>Experiment transparently</strong><span>Membedakan pengalaman, eksperimen, dan layanan yang siap dijual.</span></div><div class="value-item"><strong>Practical by default</strong><span>Memprioritaskan workflow yang masuk akal dengan sumber daya tersedia.</span></div><div class="value-item"><strong>Keep learning</strong><span>Mengembangkan kemampuan lewat proyek kecil dan proses yang terdokumentasi.</span></div></div></div>
- </div>
+  <div class="container about-grid">
+    <div class="about-quote"><span class="kicker">Creative principle</span><p>“AI bukan pusat. Kreator tetap pusatnya.”</p><small>Prinsip kerja MBUR Creative Studio</small></div>
+    <div class="about-copy"><span class="kicker">About MBUR</span><h2>Built on craft.<br>Curious by design.</h2><p>Saya berangkat dari musik dan pengalaman sebagai pemain bass. Minat pada audio, fotografi, video, dan film kemudian bertemu dengan rasa ingin tahu terhadap AI sebagai alat bantu produksi dan pemecahan masalah.</p><p>Saat ini saya membangun workflow kreatif berbantuan AI secara bertahap, termasuk menguji tool lokal di workstation sendiri. Fokus saya bukan mengejar teknologi demi teknologi, melainkan mencari cara agar tools membantu proses kreatif menjadi lebih terarah, efisien, dan bisa diulang.</p><div class="about-values"><div class="value-item"><strong>Craft before hype</strong><span>Memulai dari kebutuhan dan dasar keterampilan yang nyata.</span></div><div class="value-item"><strong>Experiment transparently</strong><span>Membedakan pengalaman, eksperimen, dan layanan yang siap dijual.</span></div><div class="value-item"><strong>Practical by default</strong><span>Memprioritaskan workflow yang masuk akal dengan sumber daya tersedia.</span></div><div class="value-item"><strong>Keep learning</strong><span>Mengembangkan kemampuan lewat proyek kecil dan proses yang terdokumentasi.</span></div></div></div>
+  </div>
 </section>
 <section class="section section-alt" id="capabilities">
- <div class="container">
- <div class="section-heading"><div><span class="kicker">Skills & tools</span><h2>Different disciplines.<br>One creative mindset.</h2></div><p>Disiplin dan tools yang tercantum mencerminkan area pengalaman atau eksplorasi. Tingkat kesiapan berbeda dan tidak semuanya ditawarkan sebagai layanan siap pakai.</p></div>
- <div class="capability-grid">
- <article class="capability"><div class="cap-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div><h3>Music & Bass</h3><p>Electric bass, musikalitas, tone, aransemen, dan eksplorasi produksi musik.</p><span class="cap-state">Fondasi pengalaman</span></article>
- <article class="capability"><div class="cap-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 15l3-3 3 2 4-5 2 2"/></svg></div><h3>Visual & Editing</h3><p>Photography, videography, visual composition, GIMP, darktable, Shotcut, HandBrake.</p><span class="cap-state">Practice & production</span></article>
- <article class="capability"><div class="cap-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 8h10M7 12h3M7 16h10M15 11l2 2 3-4"/></svg></div><h3>AI Creative Tools</h3><p>ComfyUI, Ollama, generative audio workflows, local models, FFmpeg, and prompt iteration.</p><span class="cap-state">Eksperimen aktif</span></article>
- <article class="capability"><div class="cap-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><rect x="6" y="6" width="12" height="12" rx="3"/><path d="M9 10h6M9 14h6"/></svg></div><h3>Chatbot & Automation</h3><p>Konsep chatbot, integrasi sederhana, dokumentasi proses, dan solusi praktis untuk UMKM.</p><span class="cap-state">Sedang diperdalam</span></article>
- </div>
- </div>
+  <div class="container">
+    <div class="section-heading"><div><span class="kicker">Skills & tools</span><h2>Different disciplines.<br>One creative mindset.</h2></div><p>Disiplin dan tools yang tercantum mencerminkan area pengalaman atau eksplorasi. Tingkat kesiapan berbeda dan tidak semuanya ditawarkan sebagai layanan siap pakai.</p></div>
+    <div class="capability-grid">
+      <article class="capability"><div class="cap-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div><h3>Music & Bass</h3><p>Electric bass, musikalitas, tone, aransemen, dan eksplorasi produksi musik.</p><span class="cap-state">Fondasi pengalaman</span></article>
+      <article class="capability"><div class="cap-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 15l3-3 3 2 4-5 2 2"/></svg></div><h3>Visual & Editing</h3><p>Photography, videography, visual composition, GIMP, darktable, Shotcut, HandBrake.</p><span class="cap-state">Practice & production</span></article>
+      <article class="capability"><div class="cap-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 8h10M7 12h3M7 16h10M15 11l2 2 3-4"/></svg></div><h3>AI Creative Tools</h3><p>ComfyUI, Ollama, generative audio workflows, local models, FFmpeg, and prompt iteration.</p><span class="cap-state">Eksperimen aktif</span></article>
+      <article class="capability"><div class="cap-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><rect x="6" y="6" width="12" height="12" rx="3"/><path d="M9 10h6M9 14h6"/></svg></div><h3>Chatbot & Automation</h3><p>Konsep chatbot, integrasi sederhana, dokumentasi proses, dan solusi praktis untuk UMKM.</p><span class="cap-state">Sedang diperdalam</span></article>
+    </div>
+  </div>
 </section>
 <section class="section" id="services">
- <div class="container">
- <div class="section-heading"><div><span class="kicker">Collaboration options</span><h2>Good work starts<br>with a clear brief.</h2></div><p>Ini adalah rancangan awal layanan. Lingkup akhir, contoh hasil, harga, dan jadwal perlu disepakati setelah kemampuan dan kebutuhan proyek diperiksa.</p></div>
- <div class="service-grid">
- <article class="service"><div class="service-top"><span class="service-number">SERVICE / 01</span><span class="status">Area utama</span></div><h3>Audio & Music Support</h3><p>Dukungan workflow audio sesuai kebutuhan proyek: persiapan materi, pengorganisasian audio, editing dasar, dan eksplorasi pendekatan produksi.</p><span class="service-tag">Scope by brief</span></article>
- <article class="service"><div class="service-top"><span class="service-number">SERVICE / 02</span><span class="status">Area kreatif</span></div><h3>Visual Content Support</h3><p>Perencanaan dan pengerjaan materi visual atau konten pendek, dengan pendekatan yang disesuaikan pada bahan, perangkat, dan output yang disepakati.</p><span class="service-tag">Scope by brief</span></article>
- <article class="service"><div class="service-top"><span class="service-number">SERVICE / 03</span><span class="status">AI-assisted</span></div><h3>AI Workflow Exploration</h3><p>Membantu memetakan proses kreatif yang berpotensi dibantu AI, memilih langkah uji coba, serta mendokumentasikan workflow yang sesuai dengan kebutuhan.</p><span class="service-tag">Pilot / konsultasi awal</span></article>
- <article class="service"><div class="service-top"><span class="service-number">SERVICE / 04</span><span class="status">Tahap pengembangan</span></div><h3>Simple Chatbot & Automation</h3><p>Ruang kolaborasi untuk kebutuhan chatbot atau otomasi sederhana. Setiap proyek dimulai dengan pemeriksaan kelayakan, batasan, dan prototipe yang realistis.</p><span class="service-tag">Discovery first</span></article>
- </div>
- <p class="service-draft">Layanan chatbot/otomasi dan workflow AI diposisikan secara jujur sebagai area yang sedang dikembangkan. Website tidak mencantumkan harga, testimoni, klien, atau garansi hasil yang belum tersedia.</p>
- </div>
+  <div class="container">
+    <div class="section-heading"><div><span class="kicker">Collaboration options</span><h2>Good work starts<br>with a clear brief.</h2></div><p>Ini adalah rancangan awal layanan. Lingkup akhir, contoh hasil, harga, dan jadwal perlu disepakati setelah kemampuan dan kebutuhan proyek diperiksa.</p></div>
+    <div class="service-grid">
+      <article class="service"><div class="service-top"><span class="service-number">SERVICE / 01</span><span class="status">Area utama</span></div><h3>Audio & Music Support</h3><p>Dukungan workflow audio sesuai kebutuhan proyek: persiapan materi, pengorganisasian audio, editing dasar, dan eksplorasi pendekatan produksi.</p><span class="service-tag">Scope by brief</span></article>
+      <article class="service"><div class="service-top"><span class="service-number">SERVICE / 02</span><span class="status">Area kreatif</span></div><h3>Visual Content Support</h3><p>Perencanaan dan pengerjaan materi visual atau konten pendek, dengan pendekatan yang disesuaikan pada bahan, perangkat, dan output yang disepakati.</p><span class="service-tag">Scope by brief</span></article>
+      <article class="service"><div class="service-top"><span class="service-number">SERVICE / 03</span><span class="status">AI-assisted</span></div><h3>AI Workflow Exploration</h3><p>Membantu memetakan proses kreatif yang berpotensi dibantu AI, memilih langkah uji coba, serta mendokumentasikan workflow yang sesuai dengan kebutuhan.</p><span class="service-tag">Pilot / konsultasi awal</span></article>
+      <article class="service"><div class="service-top"><span class="service-number">SERVICE / 04</span><span class="status">Tahap pengembangan</span></div><h3>Simple Chatbot & Automation</h3><p>Ruang kolaborasi untuk kebutuhan chatbot atau otomasi sederhana. Setiap proyek dimulai dengan pemeriksaan kelayakan, batasan, dan prototipe yang realistis.</p><span class="service-tag">Discovery first</span></article>
+    </div>
+    <p class="service-draft">Layanan chatbot/otomasi dan workflow AI diposisikan secara jujur sebagai area yang sedang dikembangkan. Website tidak mencantumkan harga, testimoni, klien, atau garansi hasil yang belum tersedia.</p>
+  </div>
 </section>
 <section class="section section-alt" id="process">
- <div class="container">
- <div class="section-heading"><div><span class="kicker">How I approach a project</span><h2>Clear steps.<br>Honest progress.</h2></div><p>Metode kerja awal untuk menjaga proyek tetap terarah dan menghindari janji yang terlalu besar sebelum kebutuhan dipahami.</p></div>
- <div class="workflow">
- <div class="step"><span class="step-index">01 / LISTEN</span><h3>Understand the need</h3><p>Memahami tujuan, audiens, materi yang tersedia, batas waktu, dan kriteria selesai.</p></div>
- <div class="step"><span class="step-index">02 / MAP</span><h3>Map the workflow</h3><p>Menentukan ruang lingkup dan langkah manual atau berbantuan AI yang masuk akal.</p></div>
- <div class="step"><span class="step-index">03 / TEST</span><h3>Prototype & review</h3><p>Menguji pendekatan kecil terlebih dahulu, lalu meninjau hasil sebelum memperluas pekerjaan.</p></div>
- <div class="step"><span class="step-index">04 / DELIVER</span><h3>Document the result</h3><p>Menyerahkan hasil sesuai kesepakatan dan mencatat batasan atau langkah berikutnya.</p></div>
- </div>
- </div>
+  <div class="container">
+    <div class="section-heading"><div><span class="kicker">How I approach a project</span><h2>Clear steps.<br>Honest progress.</h2></div><p>Metode kerja awal untuk menjaga proyek tetap terarah dan menghindari janji yang terlalu besar sebelum kebutuhan dipahami.</p></div>
+    <div class="workflow">
+      <div class="step"><span class="step-index">01 / LISTEN</span><h3>Understand the need</h3><p>Memahami tujuan, audiens, materi yang tersedia, batas waktu, dan kriteria selesai.</p></div>
+      <div class="step"><span class="step-index">02 / MAP</span><h3>Map the workflow</h3><p>Menentukan ruang lingkup dan langkah manual atau berbantuan AI yang masuk akal.</p></div>
+      <div class="step"><span class="step-index">03 / TEST</span><h3>Prototype & review</h3><p>Menguji pendekatan kecil terlebih dahulu, lalu meninjau hasil sebelum memperluas pekerjaan.</p></div>
+      <div class="step"><span class="step-index">04 / DELIVER</span><h3>Document the result</h3><p>Menyerahkan hasil sesuai kesepakatan dan mencatat batasan atau langkah berikutnya.</p></div>
+    </div>
+  </div>
 </section>
 <section class="section" id="contact">
- <div class="container contact-grid">
- <div class="contact-copy"><span class="kicker">Contact & collaboration</span><h2>Have a project<br>in mind?</h2><p>Ceritakan kebutuhan atau ide awalmu. Gunakan formulir ini untuk menyusun brief kolaborasi yang bisa kamu salin dan kirim melalui kanal kontak pilihanmu.</p><div class="contact-note"><strong>Contact details belum ditambahkan.</strong><br>Untuk menghindari informasi palsu, email, nomor WhatsApp, dan tautan sosial akan diisi setelah data kontak publik dipilih.</div></div>
- <form class="brief-form" id="briefForm">
- <div class="form-grid">
- <div class="field"><label for="clientName">Nama / nama usaha</label><input id="clientName" name="clientName" placeholder="Nama kamu atau brand" required></div>
- <div class="field"><label for="clientContact">Kontak (opsional)</label><input id="clientContact" name="clientContact" placeholder="Email / WhatsApp"></div>
- <div class="field"><label for="serviceChoice">Bidang yang dibutuhkan</label><select id="serviceChoice" name="serviceChoice"><option>Audio & Music Support</option><option>Visual Content Support</option><option>AI Workflow Exploration</option><option>Simple Chatbot & Automation</option><option>Belum yakin — ingin diskusi</option></select></div>
- <div class="field"><label for="timeline">Perkiraan waktu</label><select id="timeline" name="timeline"><option>Fleksibel / diskusi dulu</option><option>Dalam 1 minggu</option><option>Dalam 2–4 minggu</option><option>Lebih dari 1 bulan</option></select></div>
- <div class="field full"><label for="projectBrief">Ceritakan kebutuhanmu</label><textarea id="projectBrief" name="projectBrief" placeholder="Tujuan proyek, bahan yang tersedia, output yang dibayangkan, atau masalah yang ingin diselesaikan…" required></textarea></div>
- </div>
- <div class="form-actions"><button type="submit" class="button-primary">Susun brief <span aria-hidden="true">↗</span></button><button type="reset" class="button-secondary">Reset</button></div>
- <div class="brief-output" id="briefOutput" aria-live="polite"><h3>Brief kolaborasi kamu</h3><p id="briefText"></p><button type="button" class="button-secondary" id="copyBrief">Salin brief</button></div>
- </form>
- </div>
+  <div class="container contact-grid">
+    <div class="contact-copy"><span class="kicker">Contact & collaboration</span><h2>Have a project<br>in mind?</h2><p>Ceritakan kebutuhan atau ide awalmu. Gunakan formulir ini untuk menyusun brief kolaborasi yang bisa kamu salin dan kirim melalui kanal kontak pilihanmu.</p><div class="contact-note"><strong>Contact details belum ditambahkan.</strong><br>Untuk menghindari informasi palsu, email, nomor WhatsApp, dan tautan sosial akan diisi setelah data kontak publik dipilih.</div></div>
+    <form class="brief-form" id="briefForm">
+      <div class="form-grid">
+        <div class="field"><label for="clientName">Nama / nama usaha</label><input id="clientName" name="clientName" placeholder="Nama kamu atau brand" required></div>
+        <div class="field"><label for="clientContact">Kontak (opsional)</label><input id="clientContact" name="clientContact" placeholder="Email / WhatsApp"></div>
+        <div class="field"><label for="serviceChoice">Bidang yang dibutuhkan</label><select id="serviceChoice" name="serviceChoice"><option>Audio & Music Support</option><option>Visual Content Support</option><option>AI Workflow Exploration</option><option>Simple Chatbot & Automation</option><option>Belum yakin — ingin diskusi</option></select></div>
+        <div class="field"><label for="timeline">Perkiraan waktu</label><select id="timeline" name="timeline"><option>Fleksibel / diskusi dulu</option><option>Dalam 1 minggu</option><option>Dalam 2–4 minggu</option><option>Lebih dari 1 bulan</option></select></div>
+        <div class="field full"><label for="projectBrief">Ceritakan kebutuhanmu</label><textarea id="projectBrief" name="projectBrief" placeholder="Tujuan proyek, bahan yang tersedia, output yang dibayangkan, atau masalah yang ingin diselesaikan…" required></textarea></div>
+      </div>
+      <div class="form-actions"><button type="submit" class="button-primary">Susun brief <span aria-hidden="true">↗</span></button><button type="reset" class="button-secondary">Reset</button></div>
+      <div class="brief-output" id="briefOutput" aria-live="polite"><h3>Brief kolaborasi kamu</h3><p id="briefText"></p><button type="button" class="button-secondary" id="copyBrief">Salin brief</button></div>
+    </form>
+  </div>
 </section>
 </main>
 <footer class="footer"><div class="container footer-inner"><div><p><strong>MBUR Creative Studio</strong> · Craft, curiosity, and useful technology.</p><small>© <span id="year">2026</span> MBUR. Personal portfolio concept.</small></div><div class="footer-links"><a href="#home">Back to top ↑</a><a href="#portfolio">Portfolio</a><a href="#contact">Collaboration</a></div></div></footer>
@@ -413,241 +413,233 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 </div>
 <script>
 (function () {
- const menuToggle = document.getElementById('menuToggle');
- const navLinks = document.getElementById('navLinks');
- const toast = document.getElementById('toast');
- let toastTimer;
- function announce(message) {
- toast.textContent = message;
- toast.classList.add('show');
- clearTimeout(toastTimer);
- toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
- }
- menuToggle.addEventListener('click', () => {
- const open = navLinks.classList.toggle('open');
- menuToggle.setAttribute('aria-expanded', String(open));
- menuToggle.setAttribute('aria-label', open ? 'Tutup menu navigasi' : 'Buka menu navigasi');
- menuToggle.textContent = open ? '✕' : '☰';
- });
- navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
- navLinks.classList.remove('open');
- menuToggle.setAttribute('aria-expanded', 'false');
- menuToggle.textContent = '☰';
- }));
- document.querySelectorAll('.filter-btn').forEach(button => {
- button.addEventListener('click', () => {
- const filter = button.dataset.filter;
- document.querySelectorAll('.filter-btn').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
- document.querySelectorAll('.project-card').forEach(card => {
- card.hidden = !(filter === 'all' || card.dataset.category === filter);
- });
- });
- });
- const audioGallery = document.getElementById('audioToContentGallery');
- const openAudioGallery = document.getElementById('openAudioGallery');
- const closeAudioGallery = document.getElementById('closeAudioGallery');
- function setAudioGalleryOpen(isOpen) {
- audioGallery.hidden = !isOpen;
- openAudioGallery.setAttribute('aria-expanded', String(isOpen));
- openAudioGallery.innerHTML = isOpen ? 'Tutup galeri album <span aria-hidden="true">↗</span>' : 'Buka galeri album <span aria-hidden="true">↘</span>';
- if (isOpen) audioGallery.scrollIntoView({ behavior: 'smooth', block: 'start' });
- else document.querySelector('[data-project="audio-to-content"]').scrollIntoView({ behavior: 'smooth', block: 'center' });
- }
- openAudioGallery.addEventListener('click', () => setAudioGalleryOpen(audioGallery.hidden));
- closeAudioGallery.addEventListener('click', () => setAudioGalleryOpen(false));
- 
- // mbur-bot public log viewer (mendukung ./data/catatan_YYYY-MM-DD.txt, ./logs/mbur-bot/YYYY-MM-DD.json, dan Netlify Function)
- const mburLogPanel = document.getElementById('mburLogPanel');
- const openMburLog = document.getElementById('openMburLog');
- const closeMburLog = document.getElementById('closeMburLog');
- const mburLogDate = document.getElementById('mburLogDate');
- const mburLogCategory = document.getElementById('mburLogCategory');
- const loadMburLog = document.getElementById('loadMburLog');
- const mburLogStatus = document.getElementById('mburLogStatus');
- const mburLogResult = document.getElementById('mburLogResult');
- const mburLogEntryTitle = document.getElementById('mburLogEntryTitle');
- const mburLogMeta = document.getElementById('mburLogMeta');
- const mburLogContent = document.getElementById('mburLogContent');
- 
- function jakartaToday() {
- const parts = new Intl.DateTimeFormat('en-CA', {
- timeZone: 'Asia/Jakarta', year: 'numeric', month: '2-digit', day: '2-digit'
- }).formatToParts(new Date());
- const values = Object.fromEntries(parts.map(part => [part.type, part.value]));
- return `${values.year}-${values.month}-${values.day}`;
- }
- 
- function parseCatatanTxt(rawText, category) {
- const targetTag = category.toUpperCase();
-<<<<<<< HEAD
- const lines = rawText.replace(/
-=======
- const lines = rawText.replace(/
->>>>>>> e82eaab (Tambah K12 Creative Checklist ke 03 / AI Lab)
-/g, '
-').split('
-');
- const headerRegex = /^===\s*\[(PAGI|MALAM)\]\s*(.+?)\s*(?:\(([^)]+)\))?\s*===$/i;
- const separatorRegex = /^={10,}\s*$/;
- 
- let capturing = false;
- let title = '';
- let updatedAt = '';
- const bodyLines = [];
- 
- for (const line of lines) {
- const match = line.trim().match(headerRegex);
- if (match) {
- if (capturing) break;
- if (match[1].toUpperCase() === targetTag) {
- capturing = true;
- title = match[2].trim();
- updatedAt = match[3] ? match[3].trim() : '';
- }
- continue;
- }
- if (capturing) {
- if (separatorRegex.test(line.trim())) break;
- bodyLines.push(line);
- }
- }
- 
- if (!capturing) return null;
- return {
- title: title || (targetTag === 'PAGI' ? 'BRIEFING PAGI - IDE KONTEN VIDEO AI' : 'BRIEFING MALAM - RISET VFX & PROMPT AI'),
- content: bodyLines.join('
-').trim(),
- updatedAt
- };
- }
- 
- function extractLogFromJson(rawJson, category) {
- if (!rawJson || typeof rawJson !== 'object') return null;
- if (rawJson.ok === true && rawJson.log) return rawJson.log;
- if (rawJson.sessions && rawJson.sessions[category]) return rawJson.sessions[category];
- if (rawJson[category] && typeof rawJson[category] === 'object') return rawJson[category];
- if (rawJson.title || rawJson.content) return rawJson;
- return null;
- }
- 
- function formatUpdatedLabel(rawValue) {
- if (!rawValue) return 'Waktu pembaruan tidak tersedia';
- const str = String(rawValue).trim();
- const parsed = new Date(str);
- if (!Number.isNaN(parsed.getTime()) && str.includes('T')) {
- return `Diperbarui ${parsed.toLocaleString('id-ID', {
- timeZone: 'Asia/Jakarta', dateStyle: 'medium', timeStyle: 'short'
- })} WIB`;
- }
- return str.toUpperCase().includes('WIB') ? `Diperbarui ${str}` : `Diperbarui ${str} WIB`;
- }
- 
- async function fetchMburLog() {
- const date = mburLogDate.value;
- const category = mburLogCategory.value;
- mburLogResult.hidden = true;
- mburLogStatus.textContent = 'Memuat catatan…';
- loadMburLog.disabled = true;
- 
- if (!date || !['pagi', 'malam'].includes(category)) {
- mburLogStatus.textContent = 'Pilih tanggal dan kategori yang valid.';
- loadMburLog.disabled = false;
- return;
- }
- 
- const query = new URLSearchParams({ date, category });
- const isNetlify = window.location.hostname.endsWith('netlify.app');
- const candidates = [
- { type: 'txt', url: `./data/catatan_${encodeURIComponent(date)}.txt` },
- { type: 'json', url: `./logs/mbur-bot/${encodeURIComponent(date)}.json` },
- { type: 'json', url: `./data/${encodeURIComponent(date)}.json` },
- ...(isNetlify ? [{ type: 'json', url: `/.netlify/functions/mbur-log?${query.toString()}` }] : []),
- { type: 'txt', url: `https://raw.githubusercontent.com/cakardewa/cakardewa-portfolio/main/data/catatan_${encodeURIComponent(date)}.txt` }
- ];
- 
- let foundLog = null;
- let lastError = null;
- 
- for (const candidate of candidates) {
- try {
- const res = await fetch(candidate.url, { cache: 'no-store' });
- if (res.status === 404) continue;
- if (!res.ok) {
- lastError = new Error(`Gagal memuat sumber (HTTP ${res.status}).`);
- continue;
- }
- 
- if (candidate.type === 'txt') {
- const text = await res.text();
- const parsed = parseCatatanTxt(text, category);
- if (parsed) {
- foundLog = parsed;
- break;
- }
- } else {
- const json = await res.json();
- const extracted = extractLogFromJson(json, category);
- if (extracted) {
- foundLog = extracted;
- break;
- }
- }
- } catch (err) {
- lastError = err;
- }
- }
- 
- if (!foundLog) {
- mburLogStatus.textContent = lastError
- ? `Gagal memuat catatan: ${lastError.message}`
- : `Belum ada catatan ${category === 'pagi' ? 'Briefing Pagi' : 'Briefing Malam'} untuk tanggal ${date}.`;
- loadMburLog.disabled = false;
- return;
- }
- 
- mburLogEntryTitle.textContent = foundLog.title || 'Daily AI Content Log';
- mburLogContent.textContent = typeof foundLog.content === 'string' ? foundLog.content : '';
- mburLogMeta.textContent = `${date} · ${category === 'pagi' ? 'Briefing Pagi' : 'Riset VFX Malam'} · ${formatUpdatedLabel(foundLog.updatedAt)}`;
- mburLogResult.hidden = false;
- mburLogStatus.textContent = 'Catatan berhasil dimuat.';
- loadMburLog.disabled = false;
- }
- 
- mburLogDate.value = jakartaToday();
- function closeMburLogPanel() {
- mburLogPanel.hidden = true;
- openMburLog.setAttribute('aria-expanded', 'false');
- openMburLog.innerHTML = 'Buka Daily AI Content Log <span aria-hidden="true">↘</span>';
- document.querySelectorAll('.project-card[data-category="ai"]')[1]?.scrollIntoView({ behavior: 'smooth', block: 'center' });
- }
- openMburLog.addEventListener('click', () => {
- if (!mburLogPanel.hidden) {
- closeMburLogPanel();
- return;
- }
- mburLogPanel.hidden = false;
- openMburLog.setAttribute('aria-expanded', 'true');
- openMburLog.innerHTML = 'Tutup Daily AI Content Log <span aria-hidden="true">↗</span>';
- mburLogPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
- fetchMburLog();
- });
- closeMburLog.addEventListener('click', closeMburLogPanel);
- loadMburLog.addEventListener('click', fetchMburLog);
- mburLogDate.addEventListener('change', fetchMburLog);
- mburLogCategory.addEventListener('change', fetchMburLog);
- const form = document.getElementById('briefForm');
- const output = document.getElementById('briefOutput');
- const briefText = document.getElementById('briefText');
- let latestBrief = '';
- form.addEventListener('submit', event => {
- event.preventDefault();
- if (!form.reportValidity()) return;
- const name = document.getElementById('clientName').value.trim();
- const contact = document.getElementById('clientContact').value.trim() || 'Belum dicantumkan';
- const service = document.getElementById('serviceChoice').value;
- const timeline = document.getElementById('timeline').value;
- const brief = document.getElementById('projectBrief').value.trim();
- latestBrief = `BRIEF KOLABORASI — MBUR CREATIVE STUDIO
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  const toast = document.getElementById('toast');
+  let toastTimer;
+  function announce(message) {
+    toast.textContent = message;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+  }
+  menuToggle.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', String(open));
+    menuToggle.setAttribute('aria-label', open ? 'Tutup menu navigasi' : 'Buka menu navigasi');
+    menuToggle.textContent = open ? '✕' : '☰';
+  });
+  navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.textContent = '☰';
+  }));
+  document.querySelectorAll('.filter-btn').forEach(button => {
+    button.addEventListener('click', () => {
+      const filter = button.dataset.filter;
+      document.querySelectorAll('.filter-btn').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+      document.querySelectorAll('.project-card').forEach(card => {
+        card.hidden = !(filter === 'all' || card.dataset.category === filter);
+      });
+    });
+  });
+  const audioGallery = document.getElementById('audioToContentGallery');
+  const openAudioGallery = document.getElementById('openAudioGallery');
+  const closeAudioGallery = document.getElementById('closeAudioGallery');
+  function setAudioGalleryOpen(isOpen) {
+    audioGallery.hidden = !isOpen;
+    openAudioGallery.setAttribute('aria-expanded', String(isOpen));
+    openAudioGallery.innerHTML = isOpen ? 'Tutup galeri album <span aria-hidden="true">↗</span>' : 'Buka galeri album <span aria-hidden="true">↘</span>';
+    if (isOpen) audioGallery.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    else document.querySelector('[data-project="audio-to-content"]').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  openAudioGallery.addEventListener('click', () => setAudioGalleryOpen(audioGallery.hidden));
+  closeAudioGallery.addEventListener('click', () => setAudioGalleryOpen(false));
+
+  // mbur-bot public log viewer (mendukung ./data/catatan_YYYY-MM-DD.txt, ./logs/mbur-bot/YYYY-MM-DD.json, dan Netlify Function)
+  const mburLogPanel = document.getElementById('mburLogPanel');
+  const openMburLog = document.getElementById('openMburLog');
+  const closeMburLog = document.getElementById('closeMburLog');
+  const mburLogDate = document.getElementById('mburLogDate');
+  const mburLogCategory = document.getElementById('mburLogCategory');
+  const loadMburLog = document.getElementById('loadMburLog');
+  const mburLogStatus = document.getElementById('mburLogStatus');
+  const mburLogResult = document.getElementById('mburLogResult');
+  const mburLogEntryTitle = document.getElementById('mburLogEntryTitle');
+  const mburLogMeta = document.getElementById('mburLogMeta');
+  const mburLogContent = document.getElementById('mburLogContent');
+
+  function jakartaToday() {
+    const parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Jakarta', year: 'numeric', month: '2-digit', day: '2-digit'
+    }).formatToParts(new Date());
+    const values = Object.fromEntries(parts.map(part => [part.type, part.value]));
+    return `${values.year}-${values.month}-${values.day}`;
+  }
+
+  function parseCatatanTxt(rawText, category) {
+    const targetTag = category.toUpperCase();
+    const lines = rawText.replace(/\r\n/g, '\n').split('\n');
+    const headerRegex = /^===\s*\[(PAGI|MALAM)\]\s*(.+?)\s*(?:\(([^)]+)\))?\s*===$/i;
+    const separatorRegex = /^={10,}\s*$/;
+
+    let capturing = false;
+    let title = '';
+    let updatedAt = '';
+    const bodyLines = [];
+
+    for (const line of lines) {
+      const match = line.trim().match(headerRegex);
+      if (match) {
+        if (capturing) break;
+        if (match[1].toUpperCase() === targetTag) {
+          capturing = true;
+          title = match[2].trim();
+          updatedAt = match[3] ? match[3].trim() : '';
+        }
+        continue;
+      }
+      if (capturing) {
+        if (separatorRegex.test(line.trim())) break;
+        bodyLines.push(line);
+      }
+    }
+
+    if (!capturing) return null;
+    return {
+      title: title || (targetTag === 'PAGI' ? 'BRIEFING PAGI - IDE KONTEN VIDEO AI' : 'BRIEFING MALAM - RISET VFX & PROMPT AI'),
+      content: bodyLines.join('\n').trim(),
+      updatedAt
+    };
+  }
+
+  function extractLogFromJson(rawJson, category) {
+    if (!rawJson || typeof rawJson !== 'object') return null;
+    if (rawJson.ok === true && rawJson.log) return rawJson.log;
+    if (rawJson.sessions && rawJson.sessions[category]) return rawJson.sessions[category];
+    if (rawJson[category] && typeof rawJson[category] === 'object') return rawJson[category];
+    if (rawJson.title || rawJson.content) return rawJson;
+    return null;
+  }
+
+  function formatUpdatedLabel(rawValue) {
+    if (!rawValue) return 'Waktu pembaruan tidak tersedia';
+    const str = String(rawValue).trim();
+    const parsed = new Date(str);
+    if (!Number.isNaN(parsed.getTime()) && str.includes('T')) {
+      return `Diperbarui ${parsed.toLocaleString('id-ID', {
+        timeZone: 'Asia/Jakarta', dateStyle: 'medium', timeStyle: 'short'
+      })} WIB`;
+    }
+    return str.toUpperCase().includes('WIB') ? `Diperbarui ${str}` : `Diperbarui ${str} WIB`;
+  }
+
+  async function fetchMburLog() {
+    const date = mburLogDate.value;
+    const category = mburLogCategory.value;
+    mburLogResult.hidden = true;
+    mburLogStatus.textContent = 'Memuat catatan…';
+    loadMburLog.disabled = true;
+
+    if (!date || !['pagi', 'malam'].includes(category)) {
+      mburLogStatus.textContent = 'Pilih tanggal dan kategori yang valid.';
+      loadMburLog.disabled = false;
+      return;
+    }
+
+    const query = new URLSearchParams({ date, category });
+    const isNetlify = window.location.hostname.endsWith('netlify.app');
+    const candidates = [
+      { type: 'txt', url: `./data/catatan_${encodeURIComponent(date)}.txt` },
+      { type: 'json', url: `./logs/mbur-bot/${encodeURIComponent(date)}.json` },
+      { type: 'json', url: `./data/${encodeURIComponent(date)}.json` },
+      ...(isNetlify ? [{ type: 'json', url: `/.netlify/functions/mbur-log?${query.toString()}` }] : []),
+      { type: 'txt', url: `https://raw.githubusercontent.com/cakardewa/cakardewa-portfolio/main/data/catatan_${encodeURIComponent(date)}.txt` }
+    ];
+
+    let foundLog = null;
+    let lastError = null;
+
+    for (const candidate of candidates) {
+      try {
+        const res = await fetch(candidate.url, { cache: 'no-store' });
+        if (res.status === 404) continue;
+        if (!res.ok) {
+          lastError = new Error(`Gagal memuat sumber (HTTP ${res.status}).`);
+          continue;
+        }
+
+        if (candidate.type === 'txt') {
+          const text = await res.text();
+          const parsed = parseCatatanTxt(text, category);
+          if (parsed) {
+            foundLog = parsed;
+            break;
+          }
+        } else {
+          const json = await res.json();
+          const extracted = extractLogFromJson(json, category);
+          if (extracted) {
+            foundLog = extracted;
+            break;
+          }
+        }
+      } catch (err) {
+        lastError = err;
+      }
+    }
+
+    if (!foundLog) {
+      mburLogStatus.textContent = lastError
+        ? `Gagal memuat catatan: ${lastError.message}`
+        : `Belum ada catatan ${category === 'pagi' ? 'Briefing Pagi' : 'Briefing Malam'} untuk tanggal ${date}.`;
+      loadMburLog.disabled = false;
+      return;
+    }
+
+    mburLogEntryTitle.textContent = foundLog.title || 'Daily AI Content Log';
+    mburLogContent.textContent = typeof foundLog.content === 'string' ? foundLog.content : '';
+    mburLogMeta.textContent = `${date} · ${category === 'pagi' ? 'Briefing Pagi' : 'Riset VFX Malam'} · ${formatUpdatedLabel(foundLog.updatedAt)}`;
+    mburLogResult.hidden = false;
+    mburLogStatus.textContent = 'Catatan berhasil dimuat.';
+    loadMburLog.disabled = false;
+  }
+
+  mburLogDate.value = jakartaToday();
+  function closeMburLogPanel() {
+    mburLogPanel.hidden = true;
+    openMburLog.setAttribute('aria-expanded', 'false');
+    openMburLog.innerHTML = 'Buka Daily AI Content Log <span aria-hidden="true">↘</span>';
+    document.querySelectorAll('.project-card[data-category="ai"]')[1]?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  openMburLog.addEventListener('click', () => {
+    if (!mburLogPanel.hidden) {
+      closeMburLogPanel();
+      return;
+    }
+    mburLogPanel.hidden = false;
+    openMburLog.setAttribute('aria-expanded', 'true');
+    openMburLog.innerHTML = 'Tutup Daily AI Content Log <span aria-hidden="true">↗</span>';
+    mburLogPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    fetchMburLog();
+  });
+  closeMburLog.addEventListener('click', closeMburLogPanel);
+  loadMburLog.addEventListener('click', fetchMburLog);
+  mburLogDate.addEventListener('change', fetchMburLog);
+  mburLogCategory.addEventListener('change', fetchMburLog);
+  const form = document.getElementById('briefForm');
+  const output = document.getElementById('briefOutput');
+  const briefText = document.getElementById('briefText');
+  let latestBrief = '';
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    const name = document.getElementById('clientName').value.trim();
+    const contact = document.getElementById('clientContact').value.trim() || 'Belum dicantumkan';
+    const service = document.getElementById('serviceChoice').value;
+    const timeline = document.getElementById('timeline').value;
+    const brief = document.getElementById('projectBrief').value.trim();
+    latestBrief = `BRIEF KOLABORASI — MBUR CREATIVE STUDIO
 
 Nama / usaha: ${name}
 Kontak: ${contact}
@@ -658,37 +650,37 @@ Kebutuhan proyek:
 ${brief}
 
 Mohon diskusikan ruang lingkup, output, estimasi biaya, dan jadwal setelah kebutuhan ditinjau.`;
- briefText.textContent = latestBrief;
- output.classList.add('visible');
- announce('Brief berhasil disusun. Kamu bisa menyalinnya.');
- });
- form.addEventListener('reset', () => {
- output.classList.remove('visible');
- latestBrief = '';
- });
- document.getElementById('copyBrief').addEventListener('click', async () => {
- if (!latestBrief) return;
- try {
- if (navigator.clipboard && navigator.clipboard.writeText) {
- await navigator.clipboard.writeText(latestBrief);
- } else {
- const area = document.createElement('textarea');
- area.value = latestBrief;
- area.setAttribute('readonly', '');
- area.style.position = 'fixed';
- area.style.opacity = '0';
- document.body.appendChild(area);
- area.select();
- const success = document.execCommand('copy');
- area.remove();
- if (!success) throw new Error('copy unavailable');
- }
- announce('Brief tersalin ke clipboard.');
- } catch (error) {
- announce('Salin otomatis tidak tersedia. Pilih dan salin teks brief secara manual.');
- }
- });
- document.getElementById('year').textContent = new Date().getFullYear();
+    briefText.textContent = latestBrief;
+    output.classList.add('visible');
+    announce('Brief berhasil disusun. Kamu bisa menyalinnya.');
+  });
+  form.addEventListener('reset', () => {
+    output.classList.remove('visible');
+    latestBrief = '';
+  });
+  document.getElementById('copyBrief').addEventListener('click', async () => {
+    if (!latestBrief) return;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(latestBrief);
+      } else {
+        const area = document.createElement('textarea');
+        area.value = latestBrief;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.select();
+        const success = document.execCommand('copy');
+        area.remove();
+        if (!success) throw new Error('copy unavailable');
+      }
+      announce('Brief tersalin ke clipboard.');
+    } catch (error) {
+      announce('Salin otomatis tidak tersedia. Pilih dan salin teks brief secara manual.');
+    }
+  });
+  document.getElementById('year').textContent = new Date().getFullYear();
 })();
 </script>
 </body>
