@@ -1,0 +1,46 @@
+﻿{
+  "date": "2026-12-21",
+  "timezone": "Asia/Jakarta",
+  "channel": "mb.studio",
+  "visibility": "public",
+  "source_of_truth": "github-pages",
+  "viewer_target": "https://cakardewa.github.io/cakardewa-portfolio/",
+  "sync_status": {
+    "source_folder": "D:\\K12 DRIVE\\Materi Website Baru\\cakardewa-portfolio\\data",
+    "output_file": "data/daily-log-latest.json",
+    "rejected_extensions": [".paper", ".tmp", ".log", ".bak"],
+    "private_excluded": true
+  },
+  "entries": [
+    {
+      "id": "log-20261221-01",
+      "division": "Produksi",
+      "category": "ai-influencer",
+      "title": "Kurasi aset karakter pilot dan handoff lintas AI",
+      "tools": ["Google Flow", "Higgsfield", "K12_MCP_SHARED"],
+      "status": "in-progress",
+      "provenance": {
+        "author": "cakardewa",
+        "bot": "mbur-bot",
+        "generator": "Gemini / K12_MCP_SHARED"
+      }
+    },
+    {
+      "id": "log-20261221-02",
+      "division": "Pengembangan",
+      "category": "portfolio-sync",
+      "title": "Standarisasi schema Daily AI Content Log untuk GitHub Pages",
+      "tools": ["Python 3.13", "GitHub Pages"],
+      "status": "active",
+      "provenance": {
+        "author": "cakardewa",
+        "bot": "mbur-bot",
+        "generator": "mbur-bot"
+      }
+    }
+  ],
+  "ops_notes": [
+    "Gunakan data/daily-log-latest.json sebagai sumber utama viewer tanpa endpoint Netlify atau parse catatan_YYYY-MM-DD.txt.",
+    "Pastikan catatan_keluarga_*.txt, .env*, dan kredensial tetap dikecualikan dari commit."
+  ]
+}
