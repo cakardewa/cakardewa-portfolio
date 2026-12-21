@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-21",
+  "timezone": "Asia/Jakarta",
+  "channel": "mb.studio",
+  "visibility": "public",
+  "sync_status": {
+    "source_folder": "D:\\K12 DRIVE\\Materi Website Baru\\cakardewa-portfolio\\data",
+    "rejected_extensions": [".paper", ".tmp"],
+    "private_excluded": true
+  },
+  "entries": [
+    {
+      "id": "log-20261221-01",
+      "division": "Produksi",
+      "category": "ai-influencer",
+      "title": "Kurasi aset karakter pilot & handoff",
+      "tools": ["Google Flow", "Higgsfield"],
+      "status": "in-progress",
+      "provenance": {
+        "author": "cakardewa",
+        "bot": "mbur-bot",
+        "generator": "Gemini / K12_MCP_SHARED"
+      }
+    }
+  ],
+  "ops_notes": [
+    "Verifikasi jalur publikasi GitHub Pages tanpa endpoint dinamis Netlify"
+  ]
+}
